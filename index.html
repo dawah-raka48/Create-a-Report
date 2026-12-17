@@ -197,6 +197,10 @@ fieldset#edfs:disabled .add,fieldset#edfs:disabled .x,fieldset#edfs:disabled .ad
 .btn-ok{background:#1e8a5a;color:#fff}.btn-ok:hover{background:#176d47}
 .btn-bad{background:#c0392b;color:#fff}.btn-bad:hover{background:#a02f23}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+.bulk{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:13.5px}
+.bulk label{display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}
+.bulk .btn{margin-inline-start:auto}
+.tbl input[type=checkbox],.bulk input{width:17px;height:17px;accent-color:var(--blue)}
 .b-sign img.stamp{display:block;width:220px;height:110px;margin:2px auto 0}
 .read{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
 .read .side{position:sticky;top:90px}
@@ -277,7 +281,7 @@ fieldset#edfs:disabled .add,fieldset#edfs:disabled .x,fieldset#edfs:disabled .ad
 
   <div class="view hidden" id="v-read"><div class="wrap">
     <div class="ph"><button class="btn btn-ghost btn-sm" id="readBack">→ رجوع</button><h2 id="readTitle"></h2><span id="readSt"></span>
-      <button class="btn btn-ghost btn-sm" id="readPdf">⬇ PDF</button><button class="btn btn-gold btn-sm" id="readWord">⬇ Word</button></div>
+      <button class="btn btn-ghost btn-sm" id="readPdf">⬇ PDF</button><button class="btn btn-gold btn-sm" id="readWord">⬇ Word</button><button class="btn btn-bad btn-sm hidden" id="readDel">🗑 حذف</button></div>
     <div class="read"><div id="readPages" style="display:flex;flex-direction:column;align-items:center;gap:18px"></div><aside class="side" id="readSide"></aside></div>
   </div></div>
 
@@ -31768,7 +31772,7 @@ const ERR = {
   AUTH_REQUIRED:'انتهت الجلسة، سجّل الدخول مرة أخرى', REPORT_LOCKED:'التقرير مُرسل ولا يمكن تعديله', FORBIDDEN:'ليست لديك صلاحية لهذا الإجراء',
   NOT_FOUND:'التقرير غير موجود أو ليس لديك صلاحية لعرضه', NOTE_REQUIRED:'اكتب ملاحظة توضح سبب الإعادة', NOT_PENDING:'تمت مراجعة هذا التقرير بالفعل',
   DEPT_HAS_USERS:'لا يمكن حذف قسم به موظفون', LAST_ADMIN:'لا يمكن إزالة صلاحية آخر مسؤول للمنصة', MANAGER_NEEDS_DEPT:'مدير القسم يجب أن يُربط بقسم',
-  NAME_REQUIRED:'الاسم مطلوب', BAD_ROLE:'صلاحية غير صحيحة',
+  NAME_REQUIRED:'الاسم مطلوب', BAD_ROLE:'صلاحية غير صحيحة', DELETE_FORBIDDEN:'ليست لديك صلاحية لحذف هذا التقرير',
 };
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -32146,13 +32150,13 @@ async function loadMine(){
     if (!list.length) { box.innerHTML = `<div class="empty">لا توجد تقارير بعد.<br><br><button class="btn btn-blue" data-go="new">+ ابدأ أول تقرير</button></div>`; return; }
     box.innerHTML = `<table class="tbl"><thead><tr><th>العنوان</th><th>النوع</th><th>الحالة</th><th>آخر تحديث</th><th style="width:120px"></th></tr></thead><tbody>` +
       list.map(r => `<tr class="click" data-open="${r.id}"><td><b>${esc(r.title || r.type)}</b>${r.status==='returned'&&r.review_note?`<div class="muted">ملاحظة: ${esc(r.review_note)}</div>`:''}</td><td class="muted">${esc(r.type||'')}</td><td>${stBadge(r.status)}</td>
-        <td class="muted">${esc(fmtDT(r.submitted_at || r.updated_at))}</td><td>${r.status==='draft'?`<button class="btn btn-ghost btn-sm" data-del="${r.id}">حذف</button>`:''}</td></tr>`).join('') + `</tbody></table>`;
+        <td class="muted">${esc(fmtDT(r.submitted_at || r.updated_at))}</td><td>${['draft','returned'].includes(r.status)?`<button class="btn btn-ghost btn-sm" data-del="${r.id}">حذف</button>`:''}</td></tr>`).join('') + `</tbody></table>`;
   } catch (e) { box.className = 'empty'; box.textContent = errText(e); }
 }
 $('#mineList').addEventListener('click', async (e) => {
   const del = e.target.closest('[data-del]');
-  if (del) { e.stopPropagation(); if (!confirm('حذف هذه المسودة نهائياً؟')) return;
-    try { await rpc('rpt_delete_report', T({ p_id: del.dataset.del })); toast('تم حذف المسودة'); loadMine(); } catch (er) { toast(errText(er), true); } return; }
+  if (del) { e.stopPropagation(); if (!confirm('حذف هذا التقرير نهائياً؟')) return;
+    try { await rpc('rpt_delete_report', T({ p_id: del.dataset.del })); toast('تم حذف التقرير'); loadMine(); } catch (er) { toast(errText(er), true); } return; }
   const row = e.target.closest('[data-open]'); if (!row) return;
   try { busy(true, 'جارٍ فتح التقرير…'); const R = fromServer(await rpc('rpt_get_report', T({ p_id: row.dataset.open }))); busy(false);
     if (['draft','returned'].includes(R.status)) go('editor', R); else go('read', R); } catch (er) { busy(false); toast(errText(er), true); }
@@ -32172,12 +32176,30 @@ async function loadReview(){
     const list = await rpc('rpt_list_reports', T({ p_status: $('#fStatus').value || null, p_dept: $('#fDept').value ? +$('#fDept').value : null, p_from: from, p_to: to }));
     box.className = '';
     if (!list.length) { box.innerHTML = `<div class="empty">لا توجد تقارير بهذه الشروط</div>`; return; }
-    box.innerHTML = `<table class="tbl"><thead><tr><th>الموظف</th><th>القسم</th><th>العنوان</th><th>تاريخ الإرسال</th><th>الحالة</th></tr></thead><tbody>` +
-      list.map(r => `<tr class="click" data-open="${r.id}"><td><b>${esc(r.author_name)}</b></td><td class="muted">${esc(r.dept_name||'—')}</td><td>${esc(r.title || r.type)}<div class="muted">${esc(r.type||'')}</div></td><td class="muted">${esc(fmtDT(r.submitted_at))}</td><td>${stBadge(r.status)}</td></tr>`).join('') + `</tbody></table>`;
+    const adm = isAdmin;
+    box.innerHTML = (adm ? `<div class="bulk"><label><input type="checkbox" id="selAll"> تحديد الكل</label><span class="muted">تم تحديد <b id="selN">0</b></span><button class="btn btn-bad btn-sm" id="bulkDel" disabled>🗑 حذف المحدد</button></div>` : '') +
+      `<table class="tbl"><thead><tr>${adm?'<th style="width:36px"></th>':''}<th>الموظف</th><th>القسم</th><th>العنوان</th><th>تاريخ الإرسال</th><th>الحالة</th>${adm?'<th style="width:70px"></th>':''}</tr></thead><tbody>` +
+      list.map(r => `<tr class="click" data-open="${r.id}">${adm?`<td><input type="checkbox" class="sel" value="${r.id}" aria-label="تحديد"></td>`:''}<td><b>${esc(r.author_name)}</b></td><td class="muted">${esc(r.dept_name||'—')}</td><td>${esc(r.title || r.type)}<div class="muted">${esc(r.type||'')}</div></td><td class="muted">${esc(fmtDT(r.submitted_at))}</td><td>${stBadge(r.status)}</td>${adm?`<td><button class="btn btn-ghost btn-sm" data-del="${r.id}" title="حذف التقرير">حذف</button></td>`:''}</tr>`).join('') + `</tbody></table>`;
   } catch (e) { box.className = 'empty'; box.textContent = errText(e); }
 }
 ['#fStatus','#fDept','#fMonth'].forEach(s => $(s).addEventListener('change', loadReview));
+const selected = () => $$('#revList .sel:checked').map(x => x.value);
+function updSel(){ const n = selected().length; const sn = $('#selN'); if (sn) sn.textContent = n; const b = $('#bulkDel'); if (b) b.disabled = !n; }
+async function deleteReports(ids){
+  let ok = 0, fail = 0; busy(true, 'جارٍ الحذف…');
+  for (const id of ids) { try { await rpc('rpt_delete_report', T({ p_id: id })); ok++; } catch (e) { fail++; } }
+  busy(false); toast(fail ? `تم حذف ${ok} وتعذّر حذف ${fail}` : (ok === 1 ? 'تم حذف التقرير' : `تم حذف ${ok} تقارير`), !!fail); refreshBadge();
+}
+$('#revList').addEventListener('change', (e) => {
+  if (e.target.id === 'selAll') { $$('#revList .sel').forEach(x => x.checked = e.target.checked); }
+  updSel();
+});
 $('#revList').addEventListener('click', async (e) => {
+  if (e.target.closest('.sel, .bulk label, #selAll')) { e.stopPropagation(); return; }
+  if (e.target.closest('#bulkDel')) { const ids = selected(); if (!ids.length) return;
+    if (!confirm(`حذف ${ids.length} ${ids.length === 1 ? 'تقرير' : 'تقارير'} نهائياً؟`)) return; await deleteReports(ids); loadReview(); return; }
+  const del = e.target.closest('[data-del]');
+  if (del) { if (!confirm('حذف هذا التقرير نهائياً؟')) return; await deleteReports([del.dataset.del]); loadReview(); return; }
   const row = e.target.closest('[data-open]'); if (!row) return;
   try { busy(true, 'جارٍ فتح التقرير…'); const R = fromServer(await rpc('rpt_get_report', T({ p_id: row.dataset.open }))); busy(false); go('read', R); }
   catch (er) { busy(false); toast(errText(er), true); }
@@ -32188,6 +32210,7 @@ let RR = null, readFrom = 'review';
 async function openRead(R){
   RR = R; readFrom = R.mine ? 'mine' : 'review';
   $('#readTitle').textContent = (R.title || R.type); $('#readSt').innerHTML = stBadge(R.status);
+  $('#readDel').classList.toggle('hidden', S.user.role !== 'admin');
   const canReview = ['manager','admin'].includes(S.user.role) && R.status === 'submitted' && !R.mine;
   $('#readSide').innerHTML = `<div class="card"><div class="card-h"><span class="t">بيانات التقرير</span></div><div class="card-b"><div class="kv">
       <span>الموظف</span><b>${esc(R.author.name)}</b><span>القسم</span><b>${esc(R.author.dept||'—')}</b><span>المسمى</span><b>${esc(R.author.job||'—')}</b>
@@ -32211,6 +32234,7 @@ async function review(decision){
 }
 $('#readBack').onclick = () => go(readFrom);
 $('#readPdf').onclick = () => exportPDF(RR);
+$('#readDel').onclick = async () => { if (!confirm('حذف هذا التقرير نهائياً؟')) return; await deleteReports([RR.id]); go(readFrom); };
 $('#readWord').onclick = () => exportWord(RR);
 
 /* ---------------- dashboard ---------------- */
