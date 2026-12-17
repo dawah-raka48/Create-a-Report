@@ -188,6 +188,7 @@ table.emp td .inp{padding:7px 9px}
 .banner b{font-family:Messiri}
 .banner.submitted{background:#fff8e6;border-color:#f0d48a;color:#7a5600}
 .banner.approved{background:#eaf6f0;border-color:#a9dcc3;color:#17653f}
+.banner.copy{background:#eef4fb;border-color:#bcd3ec;color:#1b4f8a}
 .banner.returned{background:#fdf0ee;border-color:#efbcb5;color:#962d22}
 .banner .note{background:#fff;border-radius:9px;padding:8px 11px;margin-top:6px;color:var(--text)}
 fieldset#edfs{border:0;margin:0;padding:0;min-width:0}
@@ -281,7 +282,7 @@ fieldset#edfs:disabled .add,fieldset#edfs:disabled .x,fieldset#edfs:disabled .ad
 
   <div class="view hidden" id="v-read"><div class="wrap">
     <div class="ph"><button class="btn btn-ghost btn-sm" id="readBack">→ رجوع</button><h2 id="readTitle"></h2><span id="readSt"></span>
-      <button class="btn btn-ghost btn-sm" id="readPdf">⬇ PDF</button><button class="btn btn-gold btn-sm" id="readWord">⬇ Word</button><button class="btn btn-bad btn-sm hidden" id="readDel">🗑 حذف</button></div>
+      <button class="btn btn-ghost btn-sm" id="readPdf">⬇ PDF</button><button class="btn btn-gold btn-sm" id="readWord">⬇ Word</button><button class="btn btn-blue btn-sm hidden" id="readDup">⧉ إنشاء نسخة</button><button class="btn btn-bad btn-sm hidden" id="readDel">🗑 حذف</button></div>
     <div class="read"><div id="readPages" style="display:flex;flex-direction:column;align-items:center;gap:18px"></div><aside class="side" id="readSide"></aside></div>
   </div></div>
 
@@ -31841,6 +31842,29 @@ function newReport(){
   return { id:null, status:'draft', orient:'portrait', cal:'greg', type:TYPES[0], title:'', from:'', to:'', sections:defaultSections(),
            author:{ name:S.user.name, dept:S.user.dept_name || '', job:S.user.job || '' }, mine:true };
 }
+const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+// next period of the same length: a week becomes the following week, a month-long range the following range
+function nextPeriod(from, to){
+  if (!from && !to) return { from:'', to:'' };
+  const f = isoToDate(from || to), t = isoToDate(to || from);
+  const days = Math.round((t - f) / 864e5) + 1;
+  const nf = new Date(t); nf.setDate(nf.getDate() + 1);
+  const nt = new Date(nf); nt.setDate(nt.getDate() + days - 1);
+  return { from: from ? isoDay(nf) : '', to: to ? isoDay(nt) : '' };
+}
+async function duplicateReport(id){
+  try {
+    busy(true, 'جارٍ إنشاء نسخة…');
+    const src = fromServer(await rpc('rpt_get_report', T({ p_id: id })));
+    const p = nextPeriod(src.from, src.to);
+    const copy = Object.assign(newReport(), { orient:src.orient, cal:src.cal, type:src.type, title:src.title, from:p.from, to:p.to,
+      sections: JSON.parse(JSON.stringify(src.sections)), copiedFrom: (src.title || src.type), periodMoved: !!(src.from || src.to) });
+    busy(false);
+    await go('editor', copy);
+    dirty = true; await saveNow();
+    toast('تم إنشاء نسخة جديدة ✓ عدّل ما يلزم ثم أرسل');
+  } catch (e) { busy(false); toast(errText(e), true); }
+}
 function fromServer(x){
   return { id:x.id, user_id:x.user_id, status:x.status, orient:x.orient || 'portrait', cal:x.cal || 'greg', type:x.type || TYPES[0], title:x.title || '',
     from:x.period_from || '', to:x.period_to || '', sections:(x.sections && x.sections.length) ? x.sections : defaultSections(),
@@ -32041,14 +32065,16 @@ const ICON_L = '<svg width="32" height="22" viewBox="0 0 32 22"><rect x="1" y="1
 async function openEditor(arg){
   if (arg === 'new' || !arg) { M = newReport(); }
   else if (typeof arg === 'object') { M = arg; }
-  drawEditor(); renderPreview(); setSaved(M.id ? 'محفوظ على الخادم ✓' : 'سيتم الحفظ تلقائياً عند بدء الكتابة');
+  drawEditor(); $('.editor').scrollTop = 0; renderPreview(); setSaved(M.id ? 'محفوظ على الخادم ✓' : 'سيتم الحفظ تلقائياً عند بدء الكتابة');
 }
 function drawBanner(){
   const b = $('#edBanner');
   if (M.status === 'submitted') b.innerHTML = `<div class="banner submitted"><b>تم إرسال التقرير ✓</b> — بانتظار اعتماد الإدارة. لا يمكن تعديله الآن، ويمكنك تنزيله PDF أو Word.</div>`;
   else if (M.status === 'approved') b.innerHTML = `<div class="banner approved"><b>تم اعتماد التقرير ✓</b> — اعتمده ${esc(M.reviewer_name || '')} في ${esc(fmtDT(M.reviewed_at))}.${M.review_note ? `<div class="note">${esc(M.review_note)}</div>` : ''}</div>`;
   else if (M.status === 'returned') b.innerHTML = `<div class="banner returned"><b>أُعيد التقرير للتعديل</b> من ${esc(M.reviewer_name || 'الإدارة')}. عدّل ما يلزم ثم أعد الإرسال.<div class="note">${esc(M.review_note || '')}</div></div>`;
+  else if (M.copiedFrom) b.innerHTML = `<div class="banner copy"><b>نسخة جديدة</b> من تقرير «${esc(M.copiedFrom)}». ${M.periodMoved ? 'تم نقل الفترة تلقائياً للفترة التالية، ' : ''}عدّل الأرقام والبنود حسب الحاجة ثم أرسل التقرير.</div>`;
   else b.innerHTML = '';
+  if (locked() && M.id) b.insertAdjacentHTML('beforeend', `<button class="btn btn-blue btn-sm" data-dup-current style="margin:-4px 0 14px">⧉ إنشاء نسخة من هذا التقرير للفترة التالية</button>`);
   $('#edfs').disabled = locked();
   $('#submit').classList.toggle('hidden', locked());
   $('#submit').textContent = M.status === 'returned' ? 'إعادة إرسال التقرير ➤' : 'إرسال التقرير للإدارة ➤';
@@ -32127,6 +32153,7 @@ $('#ed').addEventListener('click', (e) => {
 window.addEventListener('resize', () => { if (view === 'editor') { clearTimeout(renderTimer); renderTimer = setTimeout(renderPreview, 250); } });
 window.addEventListener('beforeunload', (e) => { if (dirty) { saveNow(); e.preventDefault(); e.returnValue = ''; } });
 
+$('#edBanner').addEventListener('click', (e) => { if (e.target.closest('[data-dup-current]')) duplicateReport(M.id); });
 $('#pdf').onclick = () => exportPDF(M);
 $('#word').onclick = () => exportWord(M);
 $('#submit').onclick = async () => {
@@ -32148,12 +32175,14 @@ async function loadMine(){
     const list = await rpc('rpt_my_reports', T());
     box.className = '';
     if (!list.length) { box.innerHTML = `<div class="empty">لا توجد تقارير بعد.<br><br><button class="btn btn-blue" data-go="new">+ ابدأ أول تقرير</button></div>`; return; }
-    box.innerHTML = `<table class="tbl"><thead><tr><th>العنوان</th><th>النوع</th><th>الحالة</th><th>آخر تحديث</th><th style="width:120px"></th></tr></thead><tbody>` +
+    box.innerHTML = `<table class="tbl"><thead><tr><th>العنوان</th><th>النوع</th><th>الحالة</th><th>آخر تحديث</th><th style="width:150px"></th></tr></thead><tbody>` +
       list.map(r => `<tr class="click" data-open="${r.id}"><td><b>${esc(r.title || r.type)}</b>${r.status==='returned'&&r.review_note?`<div class="muted">ملاحظة: ${esc(r.review_note)}</div>`:''}</td><td class="muted">${esc(r.type||'')}</td><td>${stBadge(r.status)}</td>
-        <td class="muted">${esc(fmtDT(r.submitted_at || r.updated_at))}</td><td>${['draft','returned'].includes(r.status)?`<button class="btn btn-ghost btn-sm" data-del="${r.id}">حذف</button>`:''}</td></tr>`).join('') + `</tbody></table>`;
+        <td class="muted">${esc(fmtDT(r.submitted_at || r.updated_at))}</td><td style="white-space:nowrap"><button class="btn btn-ghost btn-sm" data-dup="${r.id}" title="إنشاء نسخة للفترة التالية">⧉ نسخ</button> ${['draft','returned'].includes(r.status)?`<button class="btn btn-ghost btn-sm" data-del="${r.id}">حذف</button>`:''}</td></tr>`).join('') + `</tbody></table>`;
   } catch (e) { box.className = 'empty'; box.textContent = errText(e); }
 }
 $('#mineList').addEventListener('click', async (e) => {
+  const dup = e.target.closest('[data-dup]');
+  if (dup) { e.stopPropagation(); duplicateReport(dup.dataset.dup); return; }
   const del = e.target.closest('[data-del]');
   if (del) { e.stopPropagation(); if (!confirm('حذف هذا التقرير نهائياً؟')) return;
     try { await rpc('rpt_delete_report', T({ p_id: del.dataset.del })); toast('تم حذف التقرير'); loadMine(); } catch (er) { toast(errText(er), true); } return; }
@@ -32211,6 +32240,7 @@ async function openRead(R){
   RR = R; readFrom = R.mine ? 'mine' : 'review';
   $('#readTitle').textContent = (R.title || R.type); $('#readSt').innerHTML = stBadge(R.status);
   $('#readDel').classList.toggle('hidden', S.user.role !== 'admin');
+  $('#readDup').classList.toggle('hidden', !R.mine);
   const canReview = ['manager','admin'].includes(S.user.role) && R.status === 'submitted' && !R.mine;
   $('#readSide').innerHTML = `<div class="card"><div class="card-h"><span class="t">بيانات التقرير</span></div><div class="card-b"><div class="kv">
       <span>الموظف</span><b>${esc(R.author.name)}</b><span>القسم</span><b>${esc(R.author.dept||'—')}</b><span>المسمى</span><b>${esc(R.author.job||'—')}</b>
@@ -32234,6 +32264,7 @@ async function review(decision){
 }
 $('#readBack').onclick = () => go(readFrom);
 $('#readPdf').onclick = () => exportPDF(RR);
+$('#readDup').onclick = () => duplicateReport(RR.id);
 $('#readDel').onclick = async () => { if (!confirm('حذف هذا التقرير نهائياً؟')) return; await deleteReports([RR.id]); go(readFrom); };
 $('#readWord').onclick = () => exportWord(RR);
 
