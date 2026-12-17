@@ -32516,7 +32516,7 @@ function drawAdmin(){
   groups.push({ id:null, name:'بدون قسم', list: users.filter(u => !AD.departments.some(d => d.id === u.dept_id)) });
   const row = (u) => `<tr data-u="${u.id}" style="${u.active?'':'opacity:.55'}"><td><input class="inp" data-k="name" value="${esc(u.name)}"></td><td><input class="inp" data-k="job" value="${esc(u.job||'')}"></td>
       <td><select class="inp" data-k="dept_id">${deptOpts(u.dept_id)}</select></td><td><select class="inp" data-k="role">${Object.entries(ROLES).map(([k,v]) => `<option value="${k}" ${u.role===k?'selected':''}>${v}</option>`).join('')}</select></td>
-      <td><label class="sw"><input type="checkbox" data-k="active" ${u.active?'checked':''}><span></span></label></td><td class="muted">${u.last_login ? esc(fmtDT(u.last_login)) : 'لم يدخل بعد'}</td>
+      <td>${u.role === 'admin' ? '<span class="st approved" title="حساب مسؤول المنصة لا يمكن إيقافه">دائماً نشط</span>' : `<label class="sw"><input type="checkbox" data-k="active" ${u.active?'checked':''}><span></span></label>`}</td><td class="muted">${u.last_login ? esc(fmtDT(u.last_login)) : 'لم يدخل بعد'}</td>
       <td style="white-space:nowrap"><button class="btn btn-blue btn-sm" data-save disabled>حفظ</button> <button class="btn btn-ghost btn-sm" data-reset>كود جديد</button></td></tr>`;
   const shown = groups.filter(g => g.list.length);
   $('#usersBox').innerHTML = shown.length ? shown.map(g => {
@@ -32544,7 +32544,7 @@ $('#usersBox').addEventListener('change', e => { const tr = e.target.closest('tr
 $('#usersBox').addEventListener('click', async e => {
   const tr = e.target.closest('tr[data-u]'); if (!tr) return; const id = tr.dataset.u; const u = AD.users.find(x => x.id === id);
   if (e.target.closest('[data-save]')) {
-    const data = { name: $('[data-k="name"]', tr).value, job: $('[data-k="job"]', tr).value, dept_id: $('[data-k="dept_id"]', tr).value, role: $('[data-k="role"]', tr).value, active: $('[data-k="active"]', tr).checked };
+    const data = { name: $('[data-k="name"]', tr).value, job: $('[data-k="job"]', tr).value, dept_id: $('[data-k="dept_id"]', tr).value, role: $('[data-k="role"]', tr).value, active: $('[data-k="role"]', tr).value === 'admin' || !$('[data-k="active"]', tr) || $('[data-k="active"]', tr).checked };
     try { await rpc('rpt_admin_save_user', T({ p_id: id, p_data: data })); toast('تم حفظ بيانات الموظف ✓'); if (id === S.user.id) { S.user = await rpc('rpt_me', T()); } loadAdmin(); } catch (er) { toast(errText(er), true); }
   }
   if (e.target.closest('[data-reset]')) {
