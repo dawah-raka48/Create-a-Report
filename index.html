@@ -198,6 +198,32 @@ fieldset#edfs:disabled .add,fieldset#edfs:disabled .x,fieldset#edfs:disabled .ad
 .btn-ok{background:#1e8a5a;color:#fff}.btn-ok:hover{background:#176d47}
 .btn-bad{background:#c0392b;color:#fff}.btn-bad:hover{background:#a02f23}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+.trow{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;background:#fcfdff}
+.trow-h{display:flex;gap:8px;align-items:flex-start}.trow-h .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font:700 12px/24px Taj;text-align:center;margin-top:8px}
+.trow-h textarea{min-height:40px;height:42px;font-weight:700;resize:vertical}.trow-h .x{margin-top:5px}
+.tcells{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:8px}
+.tc span{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:3px}.tc .inp{padding:7px 9px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;user-select:none;background:#fff}
+.chip input{display:none}.chip.on{background:#e6f5ee;border-color:#9fd6bb;color:#1e8a5a}.chip.on:before{content:'✓'}
+.cols{background:var(--gold-s);border-radius:12px;padding:10px;margin-bottom:12px}.cols .t{font-weight:700;font-size:12.5px;color:#8f7226;margin-bottom:8px}
+.col-r{display:grid;grid-template-columns:1fr 92px 96px 30px;gap:6px;margin-bottom:6px;align-items:center}.col-r .inp{padding:7px 8px}.col-r .x{margin-top:0}
+.modal .box.wide{width:min(620px,100%)}
+.tpl-pick{display:grid;gap:10px;max-height:60vh;overflow:auto;text-align:right}
+.tpl-card{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;text-align:right;position:relative;font-family:inherit}
+.tpl-card:hover{border-color:var(--gold);background:#fffdf7}.tpl-card b{display:block;font:700 15px Messiri;color:var(--blue)}.tpl-card span{font-size:12.5px;color:var(--muted)}
+.tpl-card em{position:absolute;left:12px;top:12px;font-style:normal;background:#e6f5ee;color:#1e8a5a;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:20px}
+.tpl-card.blank{border-style:dashed}
+h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
+.b-tr{display:grid;font-size:11.5px;border:1px solid #e9ddb6;border-top:0}
+.b-tr>div{padding:3px 6px;border-left:1px solid #e9ddb6;display:flex;align-items:center;line-height:1.35;overflow-wrap:anywhere;min-height:22px}
+.b-tr>div:last-child{border-left:0}.b-tr .c{justify-content:center;text-align:center}
+.b-tr.h{background:var(--blue);color:#fff;font-weight:700;border-color:var(--blue);border-radius:8px 8px 0 0;margin-top:4px;font-size:11px}
+.b-tr.h>div{border-left-color:rgba(255,255,255,.25)}.b-tr.z{background:var(--soft)}.b-tr .ck{color:#1e8a5a;font-weight:700;font-size:15px}
+.landscape .b-title{padding:6px 0 0}.landscape .b-title span{font-size:20px;padding-bottom:5px}
+.landscape .b-h{margin:8px 0 4px;padding:3px 12px;font-size:14.5px}
+.landscape .b-sign{margin-top:12px;gap:30px}.landscape .b-sign img.stamp{width:180px;height:90px}
+.b-note{font-size:11.5px;color:#6b5a1e;margin:12px 2px 0;padding:7px 12px;border-right:3px solid var(--gold);background:#fbf8ef;border-radius:6px 0 0 6px}
 .bulk{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:13.5px}
 .bulk label{display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}
 .bulk .btn{margin-inline-start:auto}
@@ -289,6 +315,12 @@ fieldset#edfs:disabled .add,fieldset#edfs:disabled .x,fieldset#edfs:disabled .ad
   <div class="view hidden" id="v-dash"><div class="wrap">
     <div class="ph"><h2>لوحة المتابعة</h2><div class="fld" style="margin:0"><input type="month" class="inp" id="dMonth"></div></div>
     <div id="dashBody" class="loading">جارٍ التحميل…</div>
+  </div></div>
+
+  <div class="view hidden" id="v-tpls"><div class="wrap">
+    <div class="ph"><h2>نماذج التقارير</h2><button class="btn btn-blue" id="tplNew">+ نموذج جديد</button></div>
+    <div class="note" style="margin-bottom:14px">النموذج هو الشكل الجاهز اللي يبدأ منه الموظف تقريره: الأقسام والجداول والمهام الثابتة. لما الموظف يدوس «تقرير جديد» يظهرله نماذج قسمه، والنموذج المطابق لوظيفته يظهر أولاً.</div>
+    <div id="tplList" class="loading">جارٍ التحميل…</div>
   </div></div>
 
   <div class="view hidden" id="v-admin"><div class="wrap">
@@ -31682,7 +31714,25 @@ MAX: 9026 };
         border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: GOLD, space: 2 } } });
 
     model.sections.forEach((s) => {
+      if (s.kind === 'note') { body.push(para([run(s.text, { size: 18, color: '6B5A1E' })], { shade: 'FBF8EF', before: 240 })); return; }
       body.push(heading(s.heading));
+      if (s.kind === 'table') {
+        const ws = [0.6, ...s.cols.map((c) => +c.w || 1)], tot = ws.reduce((a, b) => a + b, 0);
+        const widths = ws.map((w) => Math.max(3, Math.round(w / tot * 100)));
+        const sz = 17;
+        const hr = new TableRow({ tableHeader: true, children: ['م', ...s.cols.map((c) => c.label)].map((h, i) =>
+          cell(para([run(h, { size: sz, bold: true, color: 'FFFFFF' })], { align: AlignmentType.CENTER, before: 0, after: 0, line: 240 }), { fill: BLUE, w: widths[i] })) });
+        const dr = s.rows.map((r, i) => new TableRow({ cantSplit: true, children: [
+          cell(para([run(String(i + 1), { size: sz, bold: true, color: BLUE })], { align: AlignmentType.CENTER, before: 0, after: 0, line: 240 }), { w: widths[0], fill: i % 2 ? 'FFFFFF' : SOFT }),
+          ...s.cols.map((c, ci) => { const v = r[c.k];
+            const txt = c.type === 'check' ? (v ? '✓' : '') : (v == null ? '' : String(v));
+            return cell(para([run(txt, { size: c.type === 'check' ? 22 : sz, bold: c.type === 'check', color: c.type === 'check' ? '1E8A5A' : TEXT })],
+              { align: c.type === 'text' ? undefined : AlignmentType.CENTER, before: 0, after: 0, line: 240 }), { w: widths[ci + 1], fill: i % 2 ? 'FFFFFF' : SOFT }); }),
+        ] }));
+        body.push(new Table({ rows: [hr, ...dr], visuallyRightToLeft: true, width: { size: 100, type: WidthType.PERCENTAGE }, layout: TableLayoutType.FIXED,
+          borders: { ...allBorders(line(GOLD_L, 8)), insideHorizontal: line(GOLD_L, 4), insideVertical: line(GOLD_L, 4) } }));
+        return;
+      }
       if (s.kind === 'text') {
         s.paragraphs.forEach((p) => body.push(para([run(p)], { align: AlignmentType.BOTH })));
       } else if (s.kind === 'list') {
@@ -31766,7 +31816,7 @@ const LAYOUT = {
   landscape: { W: 1123, H: 794,  content: { top: 212, height: 494, side: 52 } },
 };
 const DATEBOX = { x: 36, y: 120, w: 205, h: 32, label: 66 };
-const TYPES = ['تقرير إنجاز شهري','تقرير إنجاز ربع سنوي','تقرير إنجاز سنوي','تقرير متابعة برنامج / نشاط','تقرير زيارة ميدانية','تقرير قياس رضا المستفيدين','تقرير خاص'];
+const TYPES = ['التقرير والخطة الأسبوعية','تقرير إنجاز شهري','تقرير إنجاز ربع سنوي','تقرير إنجاز سنوي','تقرير متابعة برنامج / نشاط','تقرير زيارة ميدانية','تقرير قياس رضا المستفيدين','تقرير خاص'];
 const STATUS = { draft:'مسودة', submitted:'بانتظار الاعتماد', approved:'معتمد', returned:'مُعاد للتعديل' };
 const ROLES = { employee:'موظف', manager:'مدير قسم', admin:'مسؤول المنصة' };
 const ERR = {
@@ -31827,7 +31877,12 @@ function pct(r){
   const v = Math.round(a / t * 100);
   return { txt: v + '%', v, color: v >= 100 ? '#1e8a5a' : v >= 75 ? '#b8963a' : '#c0392b' };
 }
-const filled = (s) => s.on && (s.kind === 'text' ? (s.text||'').trim() : s.kind === 'list' ? (s.items||[]).some(i => i.trim()) : (s.rows||[]).some(r => r.name.trim()));
+const cellVal = (v) => v === true || (typeof v === 'number') || (typeof v === 'string' && v.trim() !== '');
+const filled = (s) => s.on && (
+  s.kind === 'text' || s.kind === 'note' ? (s.text || '').trim() :
+  s.kind === 'list' ? (s.items || []).some(i => i.trim()) :
+  s.kind === 'table' ? (s.rows || []).some(r => (s.cols || []).some(c => cellVal(r[c.k]))) :
+  (s.rows || []).some(r => (r.name || '').trim()));
 function defaultSections(){ return [
   { id:'summary', kind:'text', heading:'ملخص التقرير', on:true, text:'' },
   { id:'goals', kind:'list', heading:'الأهداف', on:true, items:[''] },
@@ -31879,6 +31934,8 @@ function exportModel(R){
   const sections = R.sections.filter(filled).map(s => {
     if (s.kind === 'text') return { kind:'text', heading:s.heading, paragraphs: s.text.split(/\n+/).map(x => x.trim()).filter(Boolean) };
     if (s.kind === 'list') return { kind:'list', heading:s.heading, items: s.items.map(x => x.trim()).filter(Boolean) };
+    if (s.kind === 'note') return { kind:'note', heading:s.heading, text: s.text.trim() };
+    if (s.kind === 'table') return { kind:'table', heading:s.heading, cols: s.cols, rows: s.rows.filter(r => s.cols.some(c => cellVal(r[c.k]))) };
     return { kind:'kpi', heading:s.heading, rows: s.rows.filter(r => r.name.trim()).map(r => { const p = pct(r); return { name:r.name, target:r.target || '—', actual:r.actual || '—', pct:p.txt, pctColor:p.color.slice(1).toUpperCase() }; }) };
   });
   const approval = R.status === 'approved' && R._stamp ? R._stamp : null;
@@ -31943,11 +32000,19 @@ function blocks(em){
   B.push({ cls:'b-info', html: em.info.map(([k,v]) => `<div class="it"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('') });
   B.push({ cls:'b-title', html:`<span>${esc(em.title)}</span>` });
   em.sections.forEach(s => {
+    if (s.kind === 'note') { B.push({ cls:'b-note', html: esc(s.text) }); return; }
     B.push({ cls:'b-h', html: esc(s.heading), keep:true });
+    if (s.kind === 'table') {
+      const grid = '26px ' + s.cols.map(c => `${+c.w || 1}fr`).join(' ');
+      const head = { cls:'b-tr h', keep:true, kpiHead:true, grid, html: '<div class="c">م</div>' + s.cols.map(c => `<div class="${c.type === 'text' ? '' : 'c'}">${esc(c.label)}</div>`).join('') };
+      B.push(head);
+      s.rows.forEach((r, i) => B.push({ cls:'b-tr' + (i % 2 ? '' : ' z'), grid, repeatHead: head, html: `<div class="c"><b>${i+1}</b></div>` +
+        s.cols.map(c => c.type === 'check' ? `<div class="c">${r[c.k] ? '<span class="ck">✓</span>' : ''}</div>` : `<div class="${c.type === 'num' ? 'c' : ''}">${esc(r[c.k] ?? '')}</div>`).join('') }));
+    }
     if (s.kind === 'text') s.paragraphs.forEach(p => B.push({ cls:'b-p', para:true, text:p }));
     if (s.kind === 'list') s.items.forEach((it, i) => B.push({ cls:'b-li', html:`<span class="n">${i+1}</span><span>${esc(it)}</span>` }));
     if (s.kind === 'kpi') { B.push(kpiHead()); s.rows.forEach((r, i) => { const w = r.pct === '—' ? 0 : Math.min(100, parseInt(r.pct));
-      B.push({ cls:'b-kr' + (i % 2 ? '' : ' z'), kpiRow:true, html:`<div class="c"><b>${i+1}</b></div><div>${esc(r.name)}</div><div class="c">${esc(r.target)}</div><div class="c">${esc(r.actual)}</div>` +
+      B.push({ cls:'b-kr' + (i % 2 ? '' : ' z'), repeatHead: kpiHead(), html:`<div class="c"><b>${i+1}</b></div><div>${esc(r.name)}</div><div class="c">${esc(r.target)}</div><div class="c">${esc(r.actual)}</div>` +
         `<div class="c"><span class="bar"><i style="width:${w}%;background:#${r.pctColor}"></i></span><b style="color:#${r.pctColor}">${esc(r.pct)}</b></div>` }); }); }
   });
   B.push({ cls:'b-sign', html: (em.submission ? `<div><div class="l">مُعدّ التقرير</div><img class="stamp" src="${em.submission.url}" alt="تم الإرسال"></div>`
@@ -31955,7 +32020,7 @@ function blocks(em){
         : `<div><div class="l">اعتماد مدير القسم</div><div class="nm"></div><div class="s">التوقيع: ....................................</div></div>`) });
   return B;
 }
-function mk(b){ const d = document.createElement('div'); d.className = b.cls; if (b.para) d.textContent = b.text; else d.innerHTML = b.html; if (b.keep) d.dataset.keep = '1'; if (b.kpiHead) d.dataset.kh = '1'; return d; }
+function mk(b){ const d = document.createElement('div'); d.className = b.cls; if (b.para) d.textContent = b.text; else d.innerHTML = b.html; if (b.grid) d.style.gridTemplateColumns = b.grid; if (b.keep) d.dataset.keep = '1'; if (b.kpiHead) d.dataset.kh = '1'; return d; }
 function paginate(container, B, orient, bgUrl){
   container.innerHTML = '';
   const newPage = () => { const p = document.createElement('div'); p.className = 'page ' + orient; p.style.backgroundImage = `url(${bgUrl})`;
@@ -31970,7 +32035,7 @@ function paginate(container, B, orient, bgUrl){
     el.remove();
     if (!c.children.length) { c.appendChild(el); c = newPage(); continue; }
     const carry = []; while (c.lastElementChild && c.lastElementChild.dataset.keep === '1' && c.children.length > 1) { carry.unshift(c.lastElementChild); c.lastElementChild.remove(); }
-    c = newPage(); carry.forEach(x => c.appendChild(x)); if (b.kpiRow && !carry.some(x => x.dataset.kh)) c.appendChild(mk(kpiHead())); q.unshift(b);
+    c = newPage(); carry.forEach(x => c.appendChild(x)); if (b.repeatHead && !carry.some(x => x.dataset.kh)) c.appendChild(mk(b.repeatHead)); q.unshift(b);
   }
   const pages = [...container.querySelectorAll('.page')];
   if (pages.length > 1 && !pages[pages.length-1].querySelector('.content').children.length) pages.pop().remove();
@@ -32034,7 +32099,7 @@ let view = null;
 function navItems(){
   const r = S.user.role, items = [['editor','تقرير جديد'], ['mine','تقاريري']];
   if (r === 'manager') items.push(['review','تقارير القسم'], ['dash','لوحة المتابعة']);
-  if (r === 'admin') items.push(['review','جميع التقارير'], ['dash','لوحة المتابعة'], ['admin','الموظفون والأقسام']);
+  if (r === 'admin') items.push(['review','جميع التقارير'], ['dash','لوحة المتابعة'], ['tpls','نماذج التقارير'], ['admin','الموظفون والأقسام']);
   return items;
 }
 function drawNav(){ $('#nav').innerHTML = navItems().map(([k, t]) => `<button data-nav="${k}" class="${view===k?'on':''}">${t}${k==='review'?'<span class="badge hidden" id="pendBadge"></span>':''}</button>`).join(''); refreshBadge(); }
@@ -32043,35 +32108,114 @@ async function refreshBadge(){
   try { const l = await rpc('rpt_list_reports', T({ p_status:'submitted' })); const b = $('#pendBadge'); if (b) { b.textContent = l.length; b.classList.toggle('hidden', !l.length); } } catch(e){}
 }
 async function go(v, arg){
+  if (view === 'editor' && MODE === 'template' && tplDirty && !confirm('في تغييرات على النموذج لم تُحفظ. الخروج بدون حفظ؟')) return;
   if (view === 'editor' && v !== 'editor') await flushSave();
+  tplDirty = false;
   view = v; $$('.view').forEach(x => x.classList.add('hidden')); $('#v-' + v).classList.remove('hidden'); drawNav();
   if (v === 'editor') openEditor(arg);
   if (v === 'mine') loadMine();
   if (v === 'review') loadReview();
   if (v === 'dash') loadDash();
   if (v === 'admin') loadAdmin();
+  if (v === 'tpls') loadTpls();
   if (v === 'read') openRead(arg);
   window.scrollTo(0, 0);
 }
-$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-nav]'); if (!b) return; go(b.dataset.nav, b.dataset.nav === 'editor' ? 'new' : undefined); });
-document.addEventListener('click', e => { const b = e.target.closest('[data-go="new"]'); if (b) go('editor', 'new'); });
+$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-nav]'); if (!b) return; if (b.dataset.nav === 'editor') startNew(); else go(b.dataset.nav); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-go="new"]'); if (b) startNew(); });
+
+/* ---------------- templates: choose one when starting a report ---------------- */
+const jobMatch = (job, t) => { job = (job || '').trim(); const tj = (t.job || '').trim(); return !!(job && tj && (job.includes(tj) || tj.includes(job))); };
+function fromTemplate(t){
+  return Object.assign(newReport(), { orient: t.orient || 'landscape', type: t.type || TYPES[0], title: t.title || '',
+    sections: JSON.parse(JSON.stringify(t.sections || [])), fromTemplate: t.name });
+}
+async function startNew(){
+  let list = [];
+  try { busy(true, 'جارٍ تحميل النماذج…'); list = await rpc('rpt_templates', T()); } catch(e){}
+  busy(false);
+  if (!list.length) return go('editor', 'new');
+  list.sort((a, b) => jobMatch(S.user.job, b) - jobMatch(S.user.job, a));
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="box wide"><h3>اختر نموذج التقرير</h3><div class="tpl-pick">` +
+    list.map((t, i) => `<button class="tpl-card" data-i="${i}"><b>${esc(t.name)}</b><span>${esc(t.dept_name || 'عام')}${t.job ? ' · ' + esc(t.job) : ''} · ${t.orient === 'portrait' ? 'طولي' : 'عرضي'}</span>${jobMatch(S.user.job, t) ? '<em>مقترح لك</em>' : ''}</button>`).join('') +
+    `<button class="tpl-card blank" data-i="blank"><b>تقرير عام</b><span>بدون نموذج — أقسام عامة تختارها بنفسك</span></button></div>
+    <button class="btn btn-ghost" data-close style="margin-top:12px">إلغاء</button></div>`;
+  document.body.appendChild(m);
+  m.addEventListener('click', (e) => {
+    if (e.target === m || e.target.closest('[data-close]')) { m.remove(); return; }
+    const c = e.target.closest('.tpl-card'); if (!c) return; m.remove();
+    go('editor', c.dataset.i === 'blank' ? 'new' : fromTemplate(list[+c.dataset.i]));
+  });
+}
+
+/* ---------------- templates: admin page ---------------- */
+let TPLS = [];
+function tplToEditor(t){
+  return { isTemplate:true, id:t.id || null, name:t.name, dept_id:t.dept_id ?? null, job:t.job || '', type:t.type || TYPES[0], title:t.title || '',
+    orient:t.orient || 'landscape', cal:'greg', from:'', to:'', status:'draft', active: t.active !== false, sort:t.sort || 0,
+    sections: JSON.parse(JSON.stringify(t.sections || [])), author:{ name:'اسم الموظف', dept: t.dept_name || '', job: t.job || '' } };
+}
+const NEW_TABLE = () => ({ id:'t'+Date.now(), kind:'table', heading:'مهام الأسبوع', on:true, custom:true,
+  cols:[{k:'task',label:'المهمة',type:'text',w:3},{k:'days',label:'الأيام',type:'text',w:1.2},{k:'done',label:'أنجزت',type:'check',w:.8},{k:'notdone',label:'لم تنجز',type:'check',w:.8},{k:'why',label:'الأسباب',type:'text',w:1.4},{k:'count',label:'العدد',type:'num',w:.9}],
+  rows:[{}] });
+async function loadTpls(){
+  const box = $('#tplList'); box.className = 'loading'; box.textContent = 'جارٍ التحميل…';
+  try {
+    TPLS = await rpc('rpt_admin_templates', T()); if (!depts.length) await loadDepts();
+    box.className = '';
+    if (!TPLS.length) { box.innerHTML = '<div class="empty">لا توجد نماذج بعد</div>'; return; }
+    const groups = {}; TPLS.forEach((t, i) => { const g = t.dept_name || 'عام لكل الأقسام'; (groups[g] = groups[g] || []).push([t, i]); });
+    box.innerHTML = Object.entries(groups).map(([g, arr]) => `<h3 class="grp">${esc(g)}</h3><table class="tbl"><thead><tr><th>النموذج</th><th>الوظيفة المقترحة</th><th>الأقسام</th><th>الاتجاه</th><th>الحالة</th><th style="width:250px"></th></tr></thead><tbody>` +
+      arr.map(([t, i]) => { const tbl = (t.sections || []).find(x => x.kind === 'table');
+        return `<tr style="${t.active ? '' : 'opacity:.55'}"><td><b>${esc(t.name)}</b></td><td class="muted">${esc(t.job || '—')}</td>
+        <td class="muted">${(t.sections || []).length} أقسام${tbl ? ` · ${tbl.rows.length} مهام` : ''}</td><td class="muted">${t.orient === 'portrait' ? 'طولي' : 'عرضي'}</td>
+        <td>${t.active ? '<span class="st approved">مفعّل</span>' : '<span class="st draft">موقوف</span>'}</td>
+        <td style="white-space:nowrap"><button class="btn btn-blue btn-sm" data-te="${i}">تعديل</button> <button class="btn btn-ghost btn-sm" data-tc="${i}">نسخ</button> <button class="btn btn-ghost btn-sm" data-ta="${i}">${t.active ? 'إيقاف' : 'تفعيل'}</button></td></tr>`; }).join('') + `</tbody></table>`).join('');
+  } catch (e) { box.className = 'empty'; box.textContent = errText(e); }
+}
+$('#tplList').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-te],[data-tc],[data-ta]'); if (!b) return;
+  if (b.dataset.te) return go('editor', tplToEditor(TPLS[+b.dataset.te]));
+  if (b.dataset.tc) { const t = TPLS[+b.dataset.tc]; return go('editor', tplToEditor({ ...t, id:null, name: t.name + ' (نسخة)' })); }
+  const t = TPLS[+b.dataset.ta];
+  try { await rpc('rpt_admin_save_template', T({ p_id: t.id, p_data: { ...t, active: !t.active } })); toast(t.active ? 'تم إيقاف النموذج' : 'تم تفعيل النموذج ✓'); loadTpls(); } catch (er) { toast(errText(er), true); }
+});
+$('#tplNew').onclick = async () => { if (!depts.length) await loadDepts();
+  go('editor', tplToEditor({ name:'نموذج جديد', orient:'landscape', type:TYPES[0], title:'', active:true,
+    sections:[NEW_TABLE(), { id:'other', kind:'list', heading:'أعمال أخرى', on:true, items:[''] }] })); };
+async function saveTemplate(){
+  if (!(M.name || '').trim()) { toast('اكتب اسم النموذج', true); return; }
+  try { busy(true, 'جارٍ حفظ النموذج…');
+    const r = await rpc('rpt_admin_save_template', T({ p_id: M.id, p_data: { name:M.name, dept_id:M.dept_id, job:M.job, type:M.type, title:M.title, orient:M.orient, sections:M.sections, active:M.active, sort:M.sort } }));
+    M.id = r.id; tplDirty = false; busy(false); setSaved('تم حفظ النموذج ✓'); toast('تم حفظ النموذج ✓ — يظهر الآن للموظفين' + (M.active ? '' : ' بعد تفعيله'));
+  } catch (e) { busy(false); toast(errText(e), true); }
+}
 
 /* ---------------- editor ---------------- */
-let M = null, renderTimer = null, saveTimer = null, saving = null, dirty = false;
-const locked = () => ['submitted','approved'].includes(M.status);
+let M = null, renderTimer = null, saveTimer = null, saving = null, dirty = false, MODE = 'report', tplDirty = false;
+const locked = () => MODE === 'report' && ['submitted','approved'].includes(M.status);
 const ICON_P = '<svg width="22" height="30" viewBox="0 0 22 30"><rect x="1" y="1" width="20" height="28" rx="2" fill="#fff" stroke="currentColor" stroke-width="2"/><rect x="1" y="1" width="20" height="6" fill="currentColor"/></svg>';
 const ICON_L = '<svg width="32" height="22" viewBox="0 0 32 22"><rect x="1" y="1" width="30" height="20" rx="2" fill="#fff" stroke="currentColor" stroke-width="2"/><rect x="1" y="1" width="30" height="5" fill="currentColor"/></svg>';
 
 async function openEditor(arg){
   if (arg === 'new' || !arg) { M = newReport(); }
   else if (typeof arg === 'object') { M = arg; }
-  drawEditor(); $('.editor').scrollTop = 0; renderPreview(); setSaved(M.id ? 'محفوظ على الخادم ✓' : 'سيتم الحفظ تلقائياً عند بدء الكتابة');
+  MODE = M.isTemplate ? 'template' : 'report'; tplDirty = false;
+  $('#pdf').classList.toggle('hidden', MODE === 'template'); $('#word').classList.toggle('hidden', MODE === 'template');
+  drawEditor(); $('.editor').scrollTop = 0; renderPreview();
+  setSaved(MODE === 'template' ? (M.id ? 'النموذج محفوظ' : 'نموذج جديد — لم يُحفظ بعد') : M.id ? 'محفوظ على الخادم ✓' : 'سيتم الحفظ تلقائياً عند بدء الكتابة');
 }
 function drawBanner(){
   const b = $('#edBanner');
+  if (MODE === 'template') {
+    b.innerHTML = `<div class="banner copy"><b>تعديل نموذج</b> — رتّب الأقسام والأعمدة والمهام كما يجب أن تظهر للموظف، ثم اضغط «حفظ النموذج». المعاينة تعرض شكل التقرير الفارغ.</div>`;
+    $('#edfs').disabled = false; $('#submit').classList.remove('hidden'); $('#submit').textContent = '💾 حفظ النموذج'; return;
+  }
   if (M.status === 'submitted') b.innerHTML = `<div class="banner submitted"><b>تم إرسال التقرير ✓</b> — بانتظار اعتماد الإدارة. لا يمكن تعديله الآن، ويمكنك تنزيله PDF أو Word.</div>`;
   else if (M.status === 'approved') b.innerHTML = `<div class="banner approved"><b>تم اعتماد التقرير ✓</b> — اعتمده ${esc(M.reviewer_name || '')} في ${esc(fmtDT(M.reviewed_at))}.${M.review_note ? `<div class="note">${esc(M.review_note)}</div>` : ''}</div>`;
   else if (M.status === 'returned') b.innerHTML = `<div class="banner returned"><b>أُعيد التقرير للتعديل</b> من ${esc(M.reviewer_name || 'الإدارة')}. عدّل ما يلزم ثم أعد الإرسال.<div class="note">${esc(M.review_note || '')}</div></div>`;
+  else if (M.fromTemplate && !M.id) b.innerHTML = `<div class="banner copy"><b>تقرير جديد</b> من نموذج «${esc(M.fromTemplate)}». املأ الخانات وعلّم المهام المنجزة، وتقدر تضيف صفوف أو أقسام، ثم أرسل التقرير.</div>`;
   else if (M.copiedFrom) b.innerHTML = `<div class="banner copy"><b>نسخة جديدة</b> من تقرير «${esc(M.copiedFrom)}». ${M.periodMoved ? 'تم نقل الفترة تلقائياً للفترة التالية، ' : ''}عدّل الأرقام والبنود حسب الحاجة ثم أرسل التقرير.</div>`;
   else b.innerHTML = '';
   if (locked() && M.id) b.insertAdjacentHTML('beforeend', `<button class="btn btn-blue btn-sm" data-dup-current style="margin:-4px 0 14px">⧉ إنشاء نسخة من هذا التقرير للفترة التالية</button>`);
@@ -32079,9 +32223,46 @@ function drawBanner(){
   $('#submit').classList.toggle('hidden', locked());
   $('#submit').textContent = M.status === 'returned' ? 'إعادة إرسال التقرير ➤' : 'إرسال التقرير للإدارة ➤';
 }
+const COLTYPES = { text:'نص', num:'رقم', check:'علامة ✓' };
+const COLW = [[.8,'ضيق'],[1.2,'متوسط'],[2,'عريض'],[3,'عريض جداً']];
+function tplHead(){
+  return `<div class="card"><div class="card-h"><span class="t">بيانات النموذج</span></div><div class="card-b">
+    <div class="fld"><label>اسم النموذج</label><input class="inp" data-f="name" value="${esc(M.name)}"></div>
+    <div class="row2"><div class="fld"><label>القسم</label><select class="inp" data-f="dept_id"><option value="">عام لكل الأقسام</option>${depts.map(d => `<option value="${d.id}" ${String(d.id) === String(M.dept_id ?? '') ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></div>
+      <div class="fld"><label>الوظيفة المقترحة (اختياري)</label><input class="inp" data-f="job" value="${esc(M.job)}" placeholder="مثال: مصمم"></div></div>
+    <div class="fld"><label style="display:flex;align-items:center;gap:10px;cursor:pointer"><span class="sw"><input type="checkbox" data-f="active" ${M.active ? 'checked' : ''}><span></span></span>النموذج مفعّل ويظهر للموظفين</label></div>
+    <div class="fld"><label>اتجاه التقرير</label><div class="orient">
+      <div class="opt ${M.orient==='portrait'?'on':''}" data-act="orient" data-v="portrait">${ICON_P}<span>طولي</span></div>
+      <div class="opt ${M.orient==='landscape'?'on':''}" data-act="orient" data-v="landscape">${ICON_L}<span>عرضي</span></div></div></div>
+    <div class="fld"><label>نوع التقرير</label><select class="inp" data-f="type">${TYPES.concat(TYPES.includes(M.type)?[]:[M.type]).map(t => `<option ${t===M.type?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+    <div class="fld"><label>عنوان التقرير</label><input class="inp" data-f="title" value="${esc(M.title)}" placeholder="${esc(M.type)}"></div>
+  </div></div>`;
+}
+function tableEd(s, si){
+  let h = '';
+  if (MODE === 'template') {
+    h += `<div class="cols"><div class="t">أعمدة الجدول (يظهر رقم المهمة تلقائياً قبلها)</div>` + s.cols.map((c, ci) => `<div class="col-r">
+      <input class="inp" data-s="${si}" data-c="${ci}" data-ck="label" value="${esc(c.label)}">
+      <select class="inp" data-s="${si}" data-c="${ci}" data-ck="type">${Object.entries(COLTYPES).map(([k, v]) => `<option value="${k}" ${c.type===k?'selected':''}>${v}</option>`).join('')}</select>
+      <select class="inp" data-s="${si}" data-c="${ci}" data-ck="w">${COLW.map(([w, l]) => `<option value="${w}" ${Math.abs((+c.w||1) - w) < .25 ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      ${s.cols.length > 1 ? `<button type="button" class="x" data-act="delcol" data-s="${si}" data-c="${ci}">✕</button>` : '<span></span>'}</div>`).join('') +
+      `<button type="button" class="add" data-act="addcol" data-s="${si}">+ إضافة عمود</button></div>`;
+  }
+  const [first, ...rest] = s.cols;
+  s.rows.forEach((r, ri) => {
+    h += `<div class="trow"><div class="trow-h"><span class="n">${ri+1}</span>
+      <textarea class="inp" data-s="${si}" data-r="${ri}" data-tk="${first.k}" placeholder="${esc(first.label)}">${esc(r[first.k] ?? '')}</textarea>
+      ${s.rows.length > 1 ? `<button type="button" class="x" data-act="deltrow" data-s="${si}" data-r="${ri}">✕</button>` : ''}</div>`;
+    const checks = rest.filter(c => c.type === 'check'), fields = rest.filter(c => c.type !== 'check');
+    if (fields.length) h += `<div class="tcells">` + fields.map(c => `<label class="tc"><span>${esc(c.label)}</span><input class="inp" ${c.type==='num'?'inputmode="decimal"':''} data-s="${si}" data-r="${ri}" data-tk="${c.k}" value="${esc(r[c.k] ?? '')}"></label>`).join('') + `</div>`;
+    if (checks.length) h += `<div class="chips">` + checks.map(c => `<label class="chip ${r[c.k] ? 'on' : ''}"><input type="checkbox" data-s="${si}" data-r="${ri}" data-tk="${c.k}" ${r[c.k] ? 'checked' : ''}>${esc(c.label)}</label>`).join('') + `</div>`;
+    h += `</div>`;
+  });
+  return h + `<button type="button" class="add" data-act="addtrow" data-s="${si}">+ إضافة ${s.cols[0] && /مهمة|المهمة/.test(s.cols[0].label) ? 'مهمة' : 'صف'}</button>`;
+}
 function edHTML(){
   const u = M.author;
-  let h = `<div class="card"><div class="card-h"><span class="t">بيانات التقرير</span></div><div class="card-b">
+  let h = MODE === 'template' ? tplHead() : `<div class="card"><div class="card-h"><span class="t">بيانات التقرير</span></div><div class="card-b">
     <div class="who"><div><small>اسم الموظف</small><b>${esc(u.name)}</b></div><div><small>القسم</small><b>${esc(u.dept || '—')}</b></div>
       <div><small>المسمى الوظيفي</small><b>${esc(u.job || '—')}</b></div><div><small>تاريخ الرفع</small><b>${esc(uploadDate(M))}</b></div>
       <div class="auto">✓ تمت تعبئة هذه البيانات تلقائياً من حسابك</div></div>
@@ -32094,10 +32275,14 @@ function edHTML(){
     <div class="fld"><label>عنوان التقرير</label><input class="inp" data-f="title" value="${esc(M.title)}" placeholder="${esc(M.type)}"></div>
     <div class="row2"><div class="fld"><label>الفترة من</label><input type="date" class="inp" data-f="from" value="${esc(M.from)}"></div><div class="fld"><label>إلى</label><input type="date" class="inp" data-f="to" value="${esc(M.to)}"></div></div>
   </div></div>`;
+  const canDel = (sec) => sec.custom || MODE === 'template';
   M.sections.forEach((s, si) => {
     h += `<div class="card ${s.on?'':'off'}"><div class="card-h"><label class="sw" title="إظهار/إخفاء القسم"><input type="checkbox" data-act="toggle" data-s="${si}" ${s.on?'checked':''}><span></span></label>
-      <input class="hd" data-s="${si}" data-f="heading" value="${esc(s.heading)}">${s.custom ? `<button type="button" class="x" data-act="delsec" data-s="${si}" title="حذف القسم">✕</button>` : ''}</div><div class="card-b">`;
+      <input class="hd" data-s="${si}" data-f="heading" value="${esc(s.heading)}">${canDel(s) ? `<button type="button" class="x" data-act="delsec" data-s="${si}" title="حذف القسم">✕</button>` : ''}</div><div class="card-b">`;
     if (s.kind === 'text') h += `<textarea class="inp" data-s="${si}" data-f="text" placeholder="اكتب هنا… (كل سطر جديد = فقرة جديدة)">${esc(s.text)}</textarea>`;
+    if (s.kind === 'note') h += MODE === 'template' ? `<textarea class="inp" data-s="${si}" data-f="text" placeholder="نص التنبيه الذي يُطبع أسفل التقرير">${esc(s.text)}</textarea>`
+      : `<div class="muted" style="font-size:13px;line-height:1.8">${esc(s.text)}</div>`;
+    if (s.kind === 'table') h += tableEd(s, si);
     if (s.kind === 'list') { s.items.forEach((it, ii) => h += `<div class="item"><span class="n">${ii+1}</span><textarea class="inp" data-s="${si}" data-i="${ii}" placeholder="اكتب البند…">${esc(it)}</textarea>${s.items.length>1?`<button type="button" class="x" data-act="delitem" data-s="${si}" data-i="${ii}">✕</button>`:''}</div>`);
       h += `<button type="button" class="add" data-act="additem" data-s="${si}">+ إضافة بند</button>`; }
     if (s.kind === 'kpi') { h += `<div class="kpi-r h"><span>المؤشر</span><span>المستهدف</span><span>المتحقق</span><span style="text-align:center">النسبة</span><span></span></div>`;
@@ -32107,17 +32292,20 @@ function edHTML(){
       h += `<button type="button" class="add" data-act="addrow" data-s="${si}">+ إضافة مؤشر</button>`; }
     h += `</div></div>`;
   });
-  h += `<div class="addsec"><button type="button" class="add" data-act="addsec" data-v="text">+ قسم نصي جديد</button><button type="button" class="add" data-act="addsec" data-v="list">+ قسم نقاط جديد</button></div>`;
+  h += `<div class="addsec"><button type="button" class="add" data-act="addsec" data-v="text">+ قسم نصي جديد</button><button type="button" class="add" data-act="addsec" data-v="list">+ قسم نقاط جديد</button>` +
+    (MODE === 'template' ? `<button type="button" class="add" data-act="addsec" data-v="table">+ جدول</button><button type="button" class="add" data-act="addsec" data-v="kpi">+ مؤشرات أداء</button><button type="button" class="add" data-act="addsec" data-v="note">+ تنبيه أسفل التقرير</button>` : '') + `</div>`;
   return h;
 }
 function drawEditor(){ $('#ed').innerHTML = edHTML(); drawBanner(); }
-function changed(){ clearTimeout(renderTimer); renderTimer = setTimeout(renderPreview, 280); if (!locked()) { dirty = true; setSaved('جارٍ الحفظ…'); clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 1200); } }
+function changed(){ clearTimeout(renderTimer); renderTimer = setTimeout(renderPreview, 280);
+  if (MODE === 'template') { tplDirty = true; setSaved('تغييرات غير محفوظة — اضغط «حفظ النموذج»'); return; }
+  if (!locked()) { dirty = true; setSaved('جارٍ الحفظ…'); clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 1200); } }
 async function renderPreview(){ if (!M || view !== 'editor') return; const pages = await renderInto(M, $('#pages'), $('.preview').clientWidth - 60);
   $('#pcount').textContent = `${pages.length} ${pages.length === 1 ? 'صفحة' : pages.length === 2 ? 'صفحتان' : 'صفحات'} · ${M.orient === 'portrait' ? 'طولي' : 'عرضي'} · A4`; }
 function setSaved(t){ $('#saved').textContent = t; }
 async function saveNow(){
   if (saving) { await saving; }
-  if (!dirty || !M || locked()) return;
+  if (!dirty || !M || locked() || MODE === 'template') return;
   dirty = false; const target = M;
   saving = (async () => {
     try { const r = await rpc('rpt_save_report', T({ p_id: target.id, p_data: payload(target) })); target.id = r.id; target.updated_at = r.updated_at;
@@ -32130,12 +32318,21 @@ async function flushSave(){ clearTimeout(saveTimer); if (dirty) await saveNow();
 
 $('#ed').addEventListener('input', (e) => {
   const t = e.target, d = t.dataset;
-  if (d.f && d.s === undefined) { M[d.f] = t.value; if (d.f === 'type') { const ti = $('[data-f="title"]'); if (ti) ti.placeholder = t.value; } }
+  if (d.f && d.s === undefined) {
+    let v = t.type === 'checkbox' ? t.checked : t.value;
+    if (d.f === 'dept_id') { v = v ? +v : null; const dd = depts.find(x => x.id === v); M.author.dept = dd ? dd.name : ''; }
+    if (d.f === 'job' && MODE === 'template') M.author.job = v;
+    M[d.f] = v; if (d.f === 'type') { const ti = $('[data-f="title"]'); if (ti) ti.placeholder = t.value; } }
   else if (d.s !== undefined) { const s = M.sections[+d.s];
-    if (d.f) s[d.f] = t.value; else if (d.i !== undefined) s.items[+d.i] = t.value;
+    if (d.tk) { s.rows[+d.r][d.tk] = t.type === 'checkbox' ? t.checked : t.value; if (t.type === 'checkbox') t.closest('.chip').classList.toggle('on', t.checked); }
+    else if (d.ck) { s.cols[+d.c][d.ck] = d.ck === 'w' ? +t.value : t.value; }
+    else if (d.f) s[d.f] = t.value; else if (d.i !== undefined) s.items[+d.i] = t.value;
     else if (d.r !== undefined) { s.rows[+d.r][d.k] = t.value; const p = pct(s.rows[+d.r]); const el = $(`#pct-${d.s}-${d.r}`); if (el) { el.textContent = p.txt; el.style.color = p.color; } } }
   else return;
   changed();
+});
+$('#ed').addEventListener('change', (e) => { // column type/width changes reshape the row editors
+  if (e.target.dataset.ck) { const y = $('.editor').scrollTop; drawEditor(); $('.editor').scrollTop = y; }
 });
 $('#ed').addEventListener('click', (e) => {
   const t = e.target.closest('[data-act]'); if (!t || locked()) return;
@@ -32143,20 +32340,29 @@ $('#ed').addEventListener('click', (e) => {
   if (a === 'orient') M.orient = t.dataset.v; else if (a === 'cal') M.cal = t.dataset.v; else if (a === 'toggle') s.on = t.checked;
   else if (a === 'additem') s.items.push(''); else if (a === 'delitem') s.items.splice(+t.dataset.i, 1);
   else if (a === 'addrow') s.rows.push({ name:'', target:'', actual:'' }); else if (a === 'delrow') s.rows.splice(+t.dataset.r, 1);
-  else if (a === 'addsec') M.sections.push(t.dataset.v === 'text' ? { id:'c'+Date.now(), kind:'text', heading:'قسم جديد', on:true, text:'', custom:true } : { id:'c'+Date.now(), kind:'list', heading:'قسم جديد', on:true, items:[''], custom:true });
+  else if (a === 'addtrow') s.rows.push({}); else if (a === 'deltrow') s.rows.splice(+t.dataset.r, 1);
+  else if (a === 'addcol') s.cols.push({ k:'c' + Date.now(), label:'عمود جديد', type:'text', w:1.2 });
+  else if (a === 'delcol') { if (!confirm('حذف هذا العمود؟')) return; s.cols.splice(+t.dataset.c, 1); }
+  else if (a === 'addsec') { const v = t.dataset.v, id = 'c' + Date.now();
+    M.sections.push(v === 'text' ? { id, kind:'text', heading:'قسم جديد', on:true, text:'', custom:true }
+      : v === 'list' ? { id, kind:'list', heading:'قسم جديد', on:true, items:[''], custom:true }
+      : v === 'table' ? NEW_TABLE()
+      : v === 'kpi' ? { id, kind:'kpi', heading:'مؤشرات الأداء', on:true, rows:[{ name:'', target:'', actual:'' }], custom:true }
+      : { id, kind:'note', heading:'تنبيه', on:true, text:'', custom:true }); }
   else if (a === 'delsec') { if (!confirm('حذف هذا القسم؟')) return; M.sections.splice(+t.dataset.s, 1); }
   else return;
   const y = $('.editor').scrollTop; drawEditor(); $('.editor').scrollTop = y;
-  if (a === 'additem' || a === 'addrow') { const last = $$(`[data-s="${t.dataset.s}"][data-${a==='additem'?'i':'r'}]`).pop(); if (last) last.focus(); }
+  if (a === 'additem' || a === 'addrow' || a === 'addtrow') { const last = $$(`[data-s="${t.dataset.s}"][data-${a==='additem'?'i':'r'}]`).pop(); if (last) last.focus(); }
   changed();
 });
 window.addEventListener('resize', () => { if (view === 'editor') { clearTimeout(renderTimer); renderTimer = setTimeout(renderPreview, 250); } });
-window.addEventListener('beforeunload', (e) => { if (dirty) { saveNow(); e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', (e) => { if (dirty || tplDirty) { saveNow(); e.preventDefault(); e.returnValue = ''; } });
 
 $('#edBanner').addEventListener('click', (e) => { if (e.target.closest('[data-dup-current]')) duplicateReport(M.id); });
 $('#pdf').onclick = () => exportPDF(M);
 $('#word').onclick = () => exportWord(M);
 $('#submit').onclick = async () => {
+  if (MODE === 'template') return saveTemplate();
   if (!M.sections.some(filled)) return toast('أضف محتوى لقسم واحد على الأقل قبل الإرسال', true);
   if (!confirm('إرسال التقرير للإدارة؟ لن تتمكن من تعديله إلا إذا أُعيد إليك.')) return;
   busy(true, 'جارٍ إرسال التقرير…');
