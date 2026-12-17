@@ -31707,14 +31707,13 @@ MAX: 9026 };
       para([run(name || ' ', { size: 22 })], { align: AlignmentType.CENTER }),
       para([run('التوقيع: ....................................', { size: 20, color: '6B7A8C' })], { align: AlignmentType.CENTER, before: 200 }),
     ], { w: 50, top: true, borders: allBorders(none) });
+    const stampCell = (label, st) => cell([para([run(label, { size: 22, bold: true, color: BLUE })], { align: AlignmentType.CENTER }),
+      new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: 'png', data: st.bytes, transformation: { width: st.w, height: st.h } })] })],
+      { w: 50, top: true, borders: allBorders(none) });
     body.push(para([run('')], { before: 300 }));
     body.push(new Table({ rows: [new TableRow({ children: [
-      sigCell('مُعدّ التقرير', model.employeeName),
-      model.approval && model.approval.bytes
-        ? cell([para([run('اعتماد مدير القسم', { size: 22, bold: true, color: BLUE })], { align: AlignmentType.CENTER }),
-                new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: 'png', data: model.approval.bytes,
-                  transformation: { width: model.approval.w, height: model.approval.h } })] })], { w: 50, top: true, borders: allBorders(none) })
-        : sigCell('اعتماد مدير القسم', ' ') ] })],
+      model.submission && model.submission.bytes ? stampCell('مُعدّ التقرير', model.submission) : sigCell('مُعدّ التقرير', model.employeeName),
+      model.approval && model.approval.bytes ? stampCell('اعتماد مدير القسم', model.approval) : sigCell('اعتماد مدير القسم', ' ') ] })],
       visuallyRightToLeft: true, width: { size: 100, type: WidthType.PERCENTAGE },
       borders: { ...allBorders(none), insideHorizontal: none, insideVertical: none } }));
 
@@ -31855,37 +31854,42 @@ function exportModel(R){
     return { kind:'kpi', heading:s.heading, rows: s.rows.filter(r => r.name.trim()).map(r => { const p = pct(r); return { name:r.name, target:r.target || '—', actual:r.actual || '—', pct:p.txt, pctColor:p.color.slice(1).toUpperCase() }; }) };
   });
   const approval = R.status === 'approved' && R._stamp ? R._stamp : null;
-  return { title, info, sections, employeeName: R.author.name, approval };
+  const submission = R._sentStamp || null;
+  return { title, info, sections, employeeName: R.author.name, approval, submission };
 }
 
 /* ---------------- approval stamp (drawn once per reviewer + date) ---------------- */
 const stampCache = {};
-async function makeStamp(name, dateStr){
-  const key = name + '|' + dateStr; if (stampCache[key]) return stampCache[key];
-  try { await document.fonts.load('700 24px Messiri', 'تم الاعتماد'); await document.fonts.load('700 15px Taj', name || 'م'); } catch(e){}
-  const W = 300, H = 150, k = 3, color = '#1d7a4c';
+async function makeStamp(title, name, dateStr, color, deg){
+  const key = [title, name, dateStr, color, deg].join('|'); if (stampCache[key]) return stampCache[key];
+  try { await document.fonts.load('700 24px Messiri', title); await document.fonts.load('700 15px Taj', name || 'م'); } catch(e){}
+  const W = 300, H = 150, k = 3;
   const cv = document.createElement('canvas'); cv.width = W * k; cv.height = H * k;
-  const ctx = cv.getContext('2d'); ctx.scale(k, k); ctx.translate(W / 2, H / 2); ctx.rotate(-6 * Math.PI / 180);
+  const ctx = cv.getContext('2d'); ctx.scale(k, k); ctx.translate(W / 2, H / 2); ctx.rotate(deg * Math.PI / 180);
   const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
   ctx.strokeStyle = color; ctx.fillStyle = color;
   ctx.lineWidth = 3.4; rr(-122, -54, 244, 108, 16); ctx.stroke();
   ctx.lineWidth = 1.2; rr(-115, -47, 230, 94, 11); ctx.stroke();
   ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = '700 25px Messiri, Taj, sans-serif'; ctx.fillText('تم الاعتماد ✓', 0, -21);
+  ctx.font = '700 25px Messiri, Taj, sans-serif'; ctx.fillText(title, 0, -21);
   ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-78, 0); ctx.lineTo(78, 0); ctx.stroke();
   let fs = 15; do { ctx.font = `700 ${fs}px Taj, sans-serif`; fs -= 0.5; } while (ctx.measureText(name).width > 200 && fs > 9);
   ctx.fillText(name, 0, 17);
   ctx.font = '500 12.5px Taj, sans-serif'; ctx.fillText(dateStr, 0, 36);
   // worn rubber-ink look
   ctx.globalCompositeOperation = 'destination-out';
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let seed = 1009 + Math.round(deg * 10); const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 1400; i++) { ctx.globalAlpha = 0.25 + rnd() * 0.5; ctx.beginPath(); ctx.arc(-125 + rnd() * 250, -57 + rnd() * 114, 0.3 + rnd() * 1.1, 0, 7); ctx.fill(); }
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   return (stampCache[key] = { canvas: cv, url: cv.toDataURL('image/png'), w: 220, h: 110 });
 }
 async function prepStamp(R){
-  if (R.status === 'approved') R._stamp = await makeStamp(R.reviewer_name || 'مدير القسم', fmtDate(new Date(R.reviewed_at || Date.now()), R.cal));
-  else R._stamp = null;
+  // blue stamp: the employee sent it (shown while it is with the manager and after approval)
+  R._sentStamp = ['submitted','approved'].includes(R.status) && R.submitted_at
+    ? await makeStamp('تم الإرسال ✓', R.author.name, fmtDate(new Date(R.submitted_at), R.cal), '#1b4f8a', 5) : null;
+  // green stamp: the manager approved it
+  R._stamp = R.status === 'approved'
+    ? await makeStamp('تم الاعتماد ✓', R.reviewer_name || 'مدير القسم', fmtDate(new Date(R.reviewed_at || Date.now()), R.cal), '#1d7a4c', -6) : null;
 }
 
 /* ---------------- letterhead with the date in its box ---------------- */
@@ -31918,7 +31922,8 @@ function blocks(em){
       B.push({ cls:'b-kr' + (i % 2 ? '' : ' z'), kpiRow:true, html:`<div class="c"><b>${i+1}</b></div><div>${esc(r.name)}</div><div class="c">${esc(r.target)}</div><div class="c">${esc(r.actual)}</div>` +
         `<div class="c"><span class="bar"><i style="width:${w}%;background:#${r.pctColor}"></i></span><b style="color:#${r.pctColor}">${esc(r.pct)}</b></div>` }); }); }
   });
-  B.push({ cls:'b-sign', html:`<div><div class="l">مُعدّ التقرير</div><div class="nm">${esc(em.employeeName)}</div><div class="s">التوقيع: ....................................</div></div>` + (em.approval ? `<div><div class="l">اعتماد مدير القسم</div><img class="stamp" src="${em.approval.url}" alt="تم الاعتماد"></div>`
+  B.push({ cls:'b-sign', html: (em.submission ? `<div><div class="l">مُعدّ التقرير</div><img class="stamp" src="${em.submission.url}" alt="تم الإرسال"></div>`
+        : `<div><div class="l">مُعدّ التقرير</div><div class="nm">${esc(em.employeeName)}</div><div class="s">التوقيع: ....................................</div></div>`) + (em.approval ? `<div><div class="l">اعتماد مدير القسم</div><img class="stamp" src="${em.approval.url}" alt="تم الاعتماد"></div>`
         : `<div><div class="l">اعتماد مدير القسم</div><div class="nm"></div><div class="s">التوقيع: ....................................</div></div>`) });
   return B;
 }
@@ -31989,7 +31994,7 @@ async function exportWord(R){
     const bg = await composedBg(R.orient, uploadDate(R));
     const blob = await new Promise(r => bg.canvas.toBlob(r, 'image/jpeg', 0.9));
     await prepStamp(R); const em = exportModel(R);
-    if (em.approval) { const sb = await new Promise(r => em.approval.canvas.toBlob(r, 'image/png')); em.approval = { ...em.approval, bytes: new Uint8Array(await sb.arrayBuffer()) }; }
+    for (const k of ['approval', 'submission']) if (em[k]) { const sb = await new Promise(r => em[k].canvas.toBlob(r, 'image/png')); em[k] = { ...em[k], bytes: new Uint8Array(await sb.arrayBuffer()) }; }
     const doc = window.buildReportDocx(window.docx, em, new Uint8Array(await blob.arrayBuffer()), LAYOUT[R.orient]);
     download(await window.docx.Packer.toBlob(doc), fileName(R) + '.docx'); toast('تم تنزيل ملف Word ✓');
   } catch (e) { console.error(e); toast('حدث خطأ أثناء إنشاء ملف Word', true); }
