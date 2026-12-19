@@ -198,6 +198,16 @@ fieldset#edfs:disabled .add,fieldset#edfs:disabled .x,fieldset#edfs:disabled .ad
 .btn-ok{background:#1e8a5a;color:#fff}.btn-ok:hover{background:#176d47}
 .btn-bad{background:#c0392b;color:#fff}.btn-bad:hover{background:#a02f23}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+.mw{position:relative;display:block;flex:1;min-width:0}.mw>.inp{padding-left:40px}
+.mic{position:absolute;left:5px;top:5px;width:30px;height:30px;border:0;border-radius:50%;background:var(--soft);color:var(--blue);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mic:hover{background:var(--gold-s);color:#8f7226}
+.mic.on{background:#c0392b;color:#fff;animation:pulse 1.1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(192,57,43,.55)}70%{box-shadow:0 0 0 9px rgba(192,57,43,0)}100%{box-shadow:0 0 0 0 rgba(192,57,43,0)}}
+@media (prefers-reduced-motion:reduce){.mic.on{animation:none}}
+.tips{display:flex;flex-direction:column;gap:4px;background:var(--gold-s);border-radius:10px;padding:9px 12px;margin-bottom:14px;font-size:12.5px;color:#6b5a1e}
+.banner.smart{background:#eef6ff;border-color:#b9d4f3;color:#17426b}.banner.smart ul{margin:6px 0 0;padding-inline-start:20px}.banner.smart li{margin:2px 0}
+.tpl-card.smart{border-color:#b9d4f3;background:#f4f9ff}.tpl-card.smart em{background:#e3efff;color:#1b4f8a}
+.pick-sep{font-size:12px;color:var(--muted);text-align:center;margin:2px 0}
 .sw{display:inline-block;vertical-align:middle}
 .dgroup{margin-bottom:22px}.dgroup:last-child{margin-bottom:0}
 .dgroup-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid var(--gold-l)}
@@ -31913,17 +31923,35 @@ function nextPeriod(from, to){
   const nt = new Date(nf); nt.setDate(nt.getDate() + days - 1);
   return { from: from ? isoDay(nf) : '', to: to ? isoDay(nt) : '' };
 }
+// what is kept when a new week starts from the previous report: names of tasks/programs and the fixed schedule
+const KEEP_COL = /^(المهمة|المهام|البرنامج|البرامج|الأعمال|المعلم|الأيام|اليوم|التوقيت|المستهدف|قناة التنفيذ|المستوى|صباحاً|مساءً|بعد المغرب)/;
+function smartCarry(prev, t){
+  const secs = JSON.parse(JSON.stringify(prev.sections || []));
+  const plan = secs.find(x => x.kind === 'list' && x.id === 'plan');
+  const planned = plan ? plan.items.map(x => x.trim()).filter(x => x && !/ما يستجد/.test(x)) : [];
+  let moved = 0;
+  secs.forEach(x => {
+    if (x.kind === 'table') {
+      x.rows.forEach(r => x.cols.forEach((c, ci) => { const keep = (ci === 0 && c.type === 'text') || (c.type !== 'check' && KEEP_COL.test(c.label)); if (!keep) delete r[c.k]; }));
+      if (x.id === 'done' && planned.length) { const k = x.cols[0].k; x.rows = planned.map(p => ({ [k]: p })); moved = planned.length; }
+      if (!x.rows.length) x.rows = [{}];
+    } else if (x.kind === 'kpi') x.rows.forEach(r => r.actual = '');
+    else if (x.kind === 'text') x.text = '';
+    else if (x.kind === 'list') { if (x.id === 'plan') x.items = ['', 'ما يستجد من أعمال.']; else if (x.id !== 'goals') x.items = ['']; }
+  });
+  const p = nextPeriod(prev.from, prev.to);
+  return Object.assign(newReport(), { orient: prev.orient, cal: prev.cal, type: prev.type, title: prev.title, from: p.from, to: p.to, sections: secs,
+    smartFrom: { title: prev.title || prev.type, period: period(prev), moved } });
+}
 async function duplicateReport(id){
   try {
-    busy(true, 'جارٍ إنشاء نسخة…');
+    busy(true, 'جارٍ تجهيز تقرير الأسبوع الجديد…');
     const src = fromServer(await rpc('rpt_get_report', T({ p_id: id })));
-    const p = nextPeriod(src.from, src.to);
-    const copy = Object.assign(newReport(), { orient:src.orient, cal:src.cal, type:src.type, title:src.title, from:p.from, to:p.to,
-      sections: JSON.parse(JSON.stringify(src.sections)), copiedFrom: (src.title || src.type), periodMoved: !!(src.from || src.to) });
+    const copy = smartCarry(src); copy.smartFresh = true;
     busy(false);
     await go('editor', copy);
     dirty = true; await saveNow();
-    toast('تم إنشاء نسخة جديدة ✓ عدّل ما يلزم ثم أرسل');
+    toast('تم تجهيز تقرير الأسبوع الجديد ✓');
   } catch (e) { busy(false); toast(errText(e), true); }
 }
 function fromServer(x){
@@ -32115,7 +32143,7 @@ async function refreshBadge(){
 }
 async function go(v, arg){
   if (view === 'editor' && MODE === 'template' && tplDirty && !confirm('في تغييرات على النموذج لم تُحفظ. الخروج بدون حفظ؟')) return;
-  if (view === 'editor' && v !== 'editor') await flushSave();
+  if (view === 'editor' && v !== 'editor') { await flushSave(); if (M) M.smartFresh = false; }
   tplDirty = false;
   view = v; $$('.view').forEach(x => x.classList.add('hidden')); $('#v-' + v).classList.remove('hidden'); drawNav();
   if (v === 'editor') openEditor(arg);
@@ -32137,13 +32165,16 @@ function fromTemplate(t){
     sections: JSON.parse(JSON.stringify(t.sections || [])), fromTemplate: t.name });
 }
 async function startNew(){
-  let list = [];
-  try { busy(true, 'جارٍ تحميل النماذج…'); list = await rpc('rpt_templates', T()); } catch(e){}
+  let list = [], mine = [];
+  try { busy(true, 'جارٍ تحميل النماذج…'); [list, mine] = await Promise.all([rpc('rpt_templates', T()), rpc('rpt_my_reports', T()).catch(() => [])]); } catch(e){}
   busy(false);
-  if (!list.length) return go('editor', 'new');
+  const last = mine.slice().sort((a, b) => String(b.period_to || b.updated_at || '').localeCompare(String(a.period_to || a.updated_at || '')))[0];
+  if (!list.length && !last) return go('editor', 'new');
   list.sort((a, b) => jobMatch(S.user.job, b) - jobMatch(S.user.job, a));
   const m = document.createElement('div'); m.className = 'modal';
-  m.innerHTML = `<div class="box wide"><h3>اختر نموذج التقرير</h3><div class="tpl-pick">` +
+  m.innerHTML = `<div class="box wide"><h3>تقرير جديد</h3><div class="tpl-pick">` +
+    (last ? `<button class="tpl-card smart" data-i="last"><b>↻ ابدأ من آخر تقرير لك</b><span>«${esc(last.title || last.type)}»${last.period_from ? ' · ' + esc(fmtDate(isoToDate(last.period_from), 'greg')) + ' – ' + esc(fmtDate(isoToDate(last.period_to), 'greg')) : ''} — المهام موجودة، والأعمال المخطط لها تبقى أعمال الأسبوع ده</span><em>الأسهل</em></button>
+      <div class="pick-sep">أو ابدأ من نموذج</div>` : '') +
     list.map((t, i) => `<button class="tpl-card" data-i="${i}"><b>${esc(t.name)}</b><span>${esc(t.dept_name || 'عام')}${t.job ? ' · ' + esc(t.job) : ''} · ${t.orient === 'portrait' ? 'طولي' : 'عرضي'}</span>${jobMatch(S.user.job, t) ? '<em>مقترح لك</em>' : ''}</button>`).join('') +
     `<button class="tpl-card blank" data-i="blank"><b>تقرير عام</b><span>بدون نموذج — أقسام عامة تختارها بنفسك</span></button></div>
     <button class="btn btn-ghost" data-close style="margin-top:12px">إلغاء</button></div>`;
@@ -32151,6 +32182,7 @@ async function startNew(){
   m.addEventListener('click', (e) => {
     if (e.target === m || e.target.closest('[data-close]')) { m.remove(); return; }
     const c = e.target.closest('.tpl-card'); if (!c) return; m.remove();
+    if (c.dataset.i === 'last') return duplicateReport(last.id);
     go('editor', c.dataset.i === 'blank' ? 'new' : fromTemplate(list[+c.dataset.i]));
   });
 }
@@ -32221,6 +32253,9 @@ function drawBanner(){
   if (M.status === 'submitted') b.innerHTML = `<div class="banner submitted"><b>تم إرسال التقرير ✓</b> — بانتظار اعتماد الإدارة. لا يمكن تعديله الآن، ويمكنك تنزيله PDF أو Word.</div>`;
   else if (M.status === 'approved') b.innerHTML = `<div class="banner approved"><b>تم اعتماد التقرير ✓</b> — اعتمده ${esc(M.reviewer_name || '')} في ${esc(fmtDT(M.reviewed_at))}.${M.review_note ? `<div class="note">${esc(M.review_note)}</div>` : ''}</div>`;
   else if (M.status === 'returned') b.innerHTML = `<div class="banner returned"><b>أُعيد التقرير للتعديل</b> من ${esc(M.reviewer_name || 'الإدارة')}. عدّل ما يلزم ثم أعد الإرسال.<div class="note">${esc(M.review_note || '')}</div></div>`;
+  else if (M.smartFrom && M.smartFresh) b.innerHTML = `<div class="banner smart"><b>✨ بدأنا من تقريرك السابق</b> «${esc(M.smartFrom.title)}»${M.smartFrom.period ? ' (' + esc(M.smartFrom.period) + ')' : ''}.
+      <ul><li>المهام والبرامج والمواعيد الثابتة موجودة زي ما هي</li><li>علامات التنفيذ والأرقام اتمسحت عشان تكتب أرقام الأسبوع ده</li>
+      ${M.smartFrom.moved ? `<li>${M.smartFrom.moved} بند من «الأعمال المخطط لها» اتحولوا لجدول أعمال الأسبوع — علّم اللي اتنفذ</li>` : ''}<li>الفترة اتنقلت للأسبوع اللي بعده</li></ul></div>`;
   else if (M.fromTemplate && !M.id) b.innerHTML = `<div class="banner copy"><b>تقرير جديد</b> من نموذج «${esc(M.fromTemplate)}». املأ الخانات وعلّم المهام المنجزة، وتقدر تضيف صفوف أو أقسام، ثم أرسل التقرير.</div>`;
   else if (M.copiedFrom) b.innerHTML = `<div class="banner copy"><b>نسخة جديدة</b> من تقرير «${esc(M.copiedFrom)}». ${M.periodMoved ? 'تم نقل الفترة تلقائياً للفترة التالية، ' : ''}عدّل الأرقام والبنود حسب الحاجة ثم أرسل التقرير.</div>`;
   else b.innerHTML = '';
@@ -32272,6 +32307,7 @@ function edHTML(){
     <div class="who"><div><small>اسم الموظف</small><b>${esc(u.name)}</b></div><div><small>القسم</small><b>${esc(u.dept || '—')}</b></div>
       <div><small>المسمى الوظيفي</small><b>${esc(u.job || '—')}</b></div><div><small>تاريخ الرفع</small><b>${esc(uploadDate(M))}</b></div>
       <div class="auto">✓ تمت تعبئة هذه البيانات تلقائياً من حسابك</div></div>
+    ${SR ? '<div class="tips"><span>🎤 اضغط الميكروفون جنب أي خانة واتكلم بدل الكتابة</span></div>' : '<div class="tips"><span>🎤 للإملاء بالصوت استخدم ميكروفون لوحة المفاتيح في الموبايل، أو افتح المنصة من Chrome</span></div>'}
     <div class="fld"><label>اتجاه التقرير</label><div class="orient">
       <div class="opt ${M.orient==='portrait'?'on':''}" data-act="orient" data-v="portrait">${ICON_P}<span>طولي</span></div>
       <div class="opt ${M.orient==='landscape'?'on':''}" data-act="orient" data-v="landscape">${ICON_L}<span>عرضي</span></div></div></div>
@@ -32302,7 +32338,7 @@ function edHTML(){
     (MODE === 'template' ? `<button type="button" class="add" data-act="addsec" data-v="table">+ جدول</button><button type="button" class="add" data-act="addsec" data-v="kpi">+ مؤشرات أداء</button><button type="button" class="add" data-act="addsec" data-v="note">+ تنبيه أسفل التقرير</button>` : '') + `</div>`;
   return h;
 }
-function drawEditor(){ $('#ed').innerHTML = edHTML(); drawBanner(); }
+function drawEditor(){ stopMic(); $('#ed').innerHTML = edHTML(); drawBanner(); addMics(); }
 function changed(){ clearTimeout(renderTimer); renderTimer = setTimeout(renderPreview, 280);
   if (MODE === 'template') { tplDirty = true; setSaved('تغييرات غير محفوظة — اضغط «حفظ النموذج»'); return; }
   if (!locked()) { dirty = true; setSaved('جارٍ الحفظ…'); clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 1200); } }
@@ -32361,6 +32397,36 @@ $('#ed').addEventListener('click', (e) => {
   if (a === 'additem' || a === 'addrow' || a === 'addtrow') { const last = $$(`[data-s="${t.dataset.s}"][data-${a==='additem'?'i':'r'}]`).pop(); if (last) last.focus(); }
   changed();
 });
+/* ---------------- voice dictation (Arabic) ---------------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recBtn = null;
+function addMics(){
+  if (!SR || locked()) return;
+  $$('#ed textarea.inp, #ed input.inp[data-f="title"], #ed input.inp[data-tk]:not([inputmode])').forEach(el => {
+    if (el.parentElement.classList.contains('mw')) return;
+    const w = document.createElement('span'); w.className = 'mw'; el.parentNode.insertBefore(w, el); w.appendChild(el);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mic'; b.title = 'اضغط وتكلّم — اضغط مرة تانية للإيقاف'; b.setAttribute('aria-label', 'إملاء بالصوت');
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>';
+    w.appendChild(b);
+  });
+}
+function stopMic(){ if (rec) { try { rec.stop(); } catch(e){} } }
+function startMic(el, btn){
+  stopMic();
+  const r = new SR(); r.lang = 'ar-SA'; r.interimResults = true; r.continuous = true;
+  const base = el.value ? el.value.replace(/\s*$/, ' ') : ''; let fin = '';
+  r.onresult = (e) => { let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) { const tx = e.results[i][0].transcript; if (e.results[i].isFinal) fin += tx.trim() + ' '; else interim += tx; }
+    el.value = (base + fin + interim).replace(/\s+$/, interim ? '' : ' ').trimStart(); el.dispatchEvent(new Event('input', { bubbles: true })); };
+  r.onerror = (e) => { toast(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'اسمح للمتصفح باستخدام الميكروفون من علامة القفل بجانب الرابط' : e.error === 'no-speech' ? 'مسمعتش صوت — جرّب تاني' : 'تعذّر الإملاء الصوتي', true); };
+  r.onend = () => { btn.classList.remove('on'); if (rec === r) { rec = null; recBtn = null; } el.value = el.value.trim(); el.dispatchEvent(new Event('input', { bubbles: true })); };
+  rec = r; recBtn = btn; btn.classList.add('on'); el.focus();
+  try { r.start(); toast('🎤 اتكلم دلوقتي… واضغط الميكروفون تاني لما تخلص'); } catch(e){ btn.classList.remove('on'); }
+}
+$('#ed').addEventListener('mousedown', (e) => { if (e.target.closest('.mic')) e.preventDefault(); });
+$('#ed').addEventListener('click', (e) => { const b = e.target.closest('.mic'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  if (recBtn === b) { stopMic(); return; } startMic(b.parentElement.querySelector('textarea, input'), b); }, true);
+
 window.addEventListener('resize', () => { if (view === 'editor') { clearTimeout(renderTimer); renderTimer = setTimeout(renderPreview, 250); } });
 window.addEventListener('beforeunload', (e) => { if (dirty || tplDirty) { saveNow(); e.preventDefault(); e.returnValue = ''; } });
 
