@@ -192,11 +192,12 @@ table.emp td .inp{padding:7px 9px}
   body.tabs .nav,body.tabs #logout,body.tabs #appBtn{display:none!important}
   body.tabs .top{flex-wrap:nowrap;padding:8px 14px;gap:10px}
   body.tabs .top .brand img{height:34px}body.tabs .top .brand b{font-size:15px}body.tabs .top .brand small{font-size:11px}
-  body.tabs .top .chip{padding:3px 3px 3px 10px}body.tabs .top .chip .nm{font-size:12px;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.tabs .top .chip{padding:3px 3px 3px 10px;cursor:pointer}body.tabs .top .chip .nm{font-size:12px;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   body.tabs #app{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   .tabbar{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:45;grid-template-columns:repeat(5,1fr);align-items:end;height:calc(66px + env(safe-area-inset-bottom));padding:0 6px env(safe-area-inset-bottom);
     background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(11,37,65,.13);border-top:1px solid var(--line)}
-  .tabbar.n3{grid-template-columns:1fr 1.1fr 1fr}
+  .tabbar.n3{grid-template-columns:1fr 1.1fr 1fr}.tabbar.n4{grid-template-columns:1fr 1.15fr 1fr 1fr}
+  .tabbar .fab .bdg{top:-22px;left:calc(50% + 14px);z-index:2}
   .tabbar button{position:relative;border:0;background:transparent;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8a97a8;font:700 11px Taj;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0}
   .tabbar button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
   .tabbar button.on{color:var(--blue)}.tabbar button.on svg{transform:translateY(-1px)}
@@ -600,7 +601,7 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
   <div class="view hidden" id="v-review"><div class="wrap">
     <div class="ph"><h2 id="revTitle">تقارير القسم</h2></div>
     <div class="filters">
-      <div class="fld"><label>الحالة</label><select class="inp" id="fStatus"><option value="submitted">بانتظار الاعتماد</option><option value="">الكل</option><option value="approved">معتمد</option><option value="returned">مُعاد للتعديل</option></select></div>
+      <div class="fld" id="fStatusWrap"><label>الحالة</label><select class="inp" id="fStatus"><option value="submitted">بانتظار الاعتماد</option><option value="">الكل</option><option value="approved">معتمد</option><option value="returned">مُعاد للتعديل</option></select></div>
       <div class="fld" id="fDeptWrap"><label>القسم</label><select class="inp" id="fDept"><option value="">كل الأقسام</option></select></div>
       <div class="fld"><label>شهر الإرسال</label><input type="month" class="inp" id="fMonth"></div>
     </div>
@@ -32451,15 +32452,20 @@ async function exportWord(R){
 
 /* ---------------- navigation ---------------- */
 let view = null;
+let revMode = 'all';
+const navKey = () => view === 'review' && S.user.role === 'manager' && revMode === 'pending' ? 'pending' : view;
 function navItems(){
-  const r = S.user.role, items = [['editor','تقرير جديد'], ['mine','تقاريري']];
-  if (r === 'manager') items.push(['review','تقارير القسم'], ['dash','📊 الإحصائيات']);
+  const r = S.user.role;
+  // department managers review and follow up — they don't write reports
+  if (r === 'manager') return [['pending','⏳ مطلوب للاعتماد'], ['review','تقارير القسم'], ['dash','📊 الإحصائيات']];
+  const items = [['editor','تقرير جديد'], ['mine','تقاريري']];
   if (r === 'admin') items.push(['review','جميع التقارير'], ['dash','📊 الإحصائيات']);
   return items;
 }
 const ADMIN_MENU = [['admin','👥 الموظفون والأقسام'], ['tpls','🧩 نماذج التقارير'], ['settings','⚙ الإعدادات والتنبيهات']];
 function drawNav(){
-  $('#nav').innerHTML = navItems().map(([k, t]) => `<button data-nav="${k}" class="${view===k?'on':''}">${t}${k==='review'?'<span class="badge hidden" id="pendBadge"></span>':''}</button>`).join('') +
+  const bk = S.user.role === 'manager' ? 'pending' : 'review', nk = navKey();
+  $('#nav').innerHTML = navItems().map(([k, t]) => `<button data-nav="${k}" class="${nk===k?'on':''}">${t}${k===bk?'<span class="badge hidden" id="pendBadge"></span>':''}</button>`).join('') +
     (S.user.role === 'admin' ? `<div class="nav-more ${ADMIN_MENU.some(([k]) => k === view) ? 'on' : ''}"><button type="button" data-more>⚙ الإدارة ▾</button>
       <div class="nav-menu">${ADMIN_MENU.map(([k, t]) => `<button data-nav="${k}" class="${view===k?'on':''}">${t}</button>`).join('')}</div></div>` : '');
   drawTabs(); refreshBadge();
@@ -32471,6 +32477,7 @@ const IC = {
   dash:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   review:'<svg viewBox="0 0 24 24"><path d="M4 13l2.5-7h11L20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 13h4.5l1.5 2.5h4l1.5-2.5H20"/></svg>',
   plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   admin:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
   users:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>',
@@ -32483,10 +32490,14 @@ function drawTabs(){
   const tb = $('#tabbar'); if (!tb || !S.user) return; const r = S.user.role, mgr = r === 'manager' || r === 'admin';
   const on = (k) => view === k || (k === 'more' && ['admin','tpls','settings'].includes(view)) ? 'on' : '';
   // right → left (RTL): my reports · statistics · NEW (centre) · all reports · admin / account
-  const items = mgr ? [['mine','تقاريري',IC.mine], ['dash','الإحصائيات',IC.dash], ['editor','تقرير جديد',IC.plus,'fab'], ['review', r === 'admin' ? 'جميع التقارير' : 'تقارير القسم', IC.review], ['more', r === 'admin' ? 'الإدارة' : 'حسابي', r === 'admin' ? IC.admin : IC.me]]
+  const isM = r === 'manager';
+  const items = isM ? [['review','تقارير القسم',IC.review], ['pending','مطلوب للاعتماد',IC.check,'fab'], ['dash','الإحصائيات',IC.dash]]
+    : mgr ? [['mine','تقاريري',IC.mine], ['dash','الإحصائيات',IC.dash], ['editor','تقرير جديد',IC.plus,'fab'], ['review', r === 'admin' ? 'جميع التقارير' : 'تقارير القسم', IC.review], ['more', r === 'admin' ? 'الإدارة' : 'حسابي', r === 'admin' ? IC.admin : IC.me]]
                     : [['mine','تقاريري',IC.mine], ['editor','تقرير جديد',IC.plus,'fab'], ['more','حسابي',IC.me]];
-  tb.className = 'tabbar' + (items.length === 3 ? ' n3' : '');
-  tb.innerHTML = items.map(([k, t, ic, cls]) => `<button type="button" data-tab="${k}" class="${cls || ''} ${cls === 'fab' ? (['editor','canvas'].includes(view) ? 'on' : '') : on(k)}">${cls === 'fab' ? `<i>${ic}</i>` : ic}<span>${t}</span>${k === 'review' ? '<em class="bdg hidden" id="pendBadge2"></em>' : ''}</button>`).join('');
+  tb.className = 'tabbar' + (items.length === 3 ? ' n3' : items.length === 4 ? ' n4' : '');
+  const nk = navKey(), bk = isM ? 'pending' : 'review';
+  const fabOn = isM ? nk === 'pending' : ['editor','canvas'].includes(view);
+  tb.innerHTML = items.map(([k, t, ic, cls]) => `<button type="button" data-tab="${k}" class="${cls || ''} ${cls === 'fab' ? (fabOn ? 'on' : '') : (k === 'more' ? on(k) : nk === k ? 'on' : '')}">${cls === 'fab' ? `<i>${ic}</i>` : ic}<span>${t}</span>${k === bk ? '<em class="bdg hidden" id="pendBadge2"></em>' : ''}</button>`).join('');
   document.body.classList.add('tabs');
 }
 function moreSheet(){
@@ -32500,6 +32511,7 @@ function moreSheet(){
   m.addEventListener('click', (e) => { if (e.target === m) return m.remove(); const b = e.target.closest('[data-k]'); if (!b) return; m.remove();
     const k = b.dataset.k; if (k === 'out') return $('#logout').click(); if (k === 'app') return PWA.install(); go(k); });
 }
+$('.top .chip').addEventListener('click', () => { if (document.body.classList.contains('tabs') && innerWidth <= 760) moreSheet(); });
 $('#tabbar').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (!b) return; const k = b.dataset.tab;
   if (k === 'more') return moreSheet(); if (k === 'editor') return startNew(); go(k); });
 // hide the bar while typing on the report page so the keyboard has room
@@ -32512,6 +32524,8 @@ async function refreshBadge(){
 }
 async function go(v, arg){
   if (view === 'editor' && MODE === 'template' && tplDirty && !confirm('في تغييرات على النموذج لم تُحفظ. الخروج بدون حفظ؟')) return;
+  if (v === 'pending') { revMode = 'pending'; v = 'review'; } else if (v === 'review' && !(arg && arg.keep)) revMode = 'all';
+  if (S.user && S.user.role === 'manager' && ['editor','canvas','mine'].includes(v) && !(arg && typeof arg === 'object' && arg.id)) { v = 'review'; revMode = 'pending'; }
   if (view === 'canvas' && v !== 'canvas') await cvFlush();
   if (v === 'editor' && arg && typeof arg === 'object' && isCanvas(arg)) v = 'canvas';
   if (view === 'editor' && v !== 'editor') { await flushSave(); if (M) M.smartFresh = false; }
@@ -32921,7 +32935,9 @@ let depts = [];
 async function loadDepts(){ try { depts = (await rpc('rpt_admin_data', T())).departments || []; } catch(e){ depts = []; } }
 async function loadReview(){
   const isAdmin = S.user.role === 'admin';
-  $('#revTitle').textContent = isAdmin ? 'جميع التقارير' : 'تقارير القسم'; $('#fDeptWrap').classList.toggle('hidden', !isAdmin);
+  const pend = !isAdmin && revMode === 'pending';
+  $('#revTitle').textContent = isAdmin ? 'جميع التقارير' : pend ? 'مطلوب للاعتماد' : 'تقارير القسم'; $('#fDeptWrap').classList.toggle('hidden', !isAdmin);
+  if (!isAdmin) { $('#fStatusWrap').classList.toggle('hidden', pend); if (pend) $('#fStatus').value = 'submitted'; else if ($('#fStatus').dataset.mode !== 'all') $('#fStatus').value = ''; $('#fStatus').dataset.mode = pend ? 'pending' : 'all'; }
   if (isAdmin && $('#fDept').options.length <= 1) { await loadDepts(); $('#fDept').innerHTML = '<option value="">كل الأقسام</option>' + depts.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join(''); }
   const box = $('#revList'); box.className = 'loading'; box.textContent = 'جارٍ التحميل…';
   const m = $('#fMonth').value; let from = null, to = null;
@@ -32929,7 +32945,7 @@ async function loadReview(){
   try {
     const list = await rpc('rpt_list_reports', T({ p_status: $('#fStatus').value || null, p_dept: $('#fDept').value ? +$('#fDept').value : null, p_from: from, p_to: to }));
     box.className = '';
-    if (!list.length) { box.innerHTML = `<div class="empty">لا توجد تقارير بهذه الشروط</div>`; return; }
+    if (!list.length) { box.innerHTML = `<div class="empty">${!isAdmin && revMode === 'pending' ? '✅ مفيش تقارير مستنية اعتمادك دلوقتي' : 'لا توجد تقارير بهذه الشروط'}</div>`; return; }
     const adm = isAdmin;
     box.innerHTML = (adm ? `<div class="bulk"><label><input type="checkbox" id="selAll"> تحديد الكل</label><span class="muted">تم تحديد <b id="selN">0</b></span><button class="btn btn-bad btn-sm" id="bulkDel" disabled>🗑 حذف المحدد</button></div>` : '') +
       `<table class="tbl"><thead><tr>${adm?'<th style="width:36px"></th>':''}<th>الموظف</th><th>القسم</th><th>العنوان</th><th>تاريخ الإرسال</th><th>الحالة</th>${adm?'<th style="width:70px"></th>':''}</tr></thead><tbody>` +
@@ -32988,10 +33004,10 @@ async function review(decision){
     toast(decision === 'approved' ? 'تم اعتماد التقرير ✓' : 'تمت إعادة التقرير للموظف'); go('review'); }
   catch (e) { busy(false); toast(errText(e), true); }
 }
-$('#readBack').onclick = () => go(readFrom);
+$('#readBack').onclick = () => go(readFrom === 'review' && revMode === 'pending' ? 'pending' : readFrom);
 $('#readPdf').onclick = () => exportPDF(RR);
 $('#readDup').onclick = () => duplicateReport(RR.id);
-$('#readDel').onclick = async () => { if (!confirm('حذف هذا التقرير نهائياً؟')) return; await deleteReports([RR.id]); go(readFrom); };
+$('#readDel').onclick = async () => { if (!confirm('حذف هذا التقرير نهائياً؟')) return; await deleteReports([RR.id]); go(readFrom === 'review' && revMode === 'pending' ? 'pending' : readFrom); };
 $('#readWord').onclick = () => exportWord(RR);
 
 /* ---------------- dashboard ---------------- */
@@ -33597,7 +33613,7 @@ function enter(user){
   S.user = user; $('#uName').textContent = user.name; $('#uDept').textContent = (user.dept_name || '') + ' · ' + ROLES[user.role];
   $('#uAv').textContent = (user.name.trim()[0] || '؟'); show('app'); view = null;
   loadWin().then(() => { paintWin(); if (view === 'mine') mineWinCard(); });
-  go(['manager','admin'].includes(user.role) ? 'review' : 'mine');
+  go(user.role === 'manager' ? 'pending' : user.role === 'admin' ? 'review' : 'mine');
 }
 function endSession(){ document.body.classList.remove('tabs', 'typing'); $('#tabbar').innerHTML = ''; S = { token:null, user:null }; ls.del('rpt_token'); M = null; dirty = false; $('#code').value = ''; show('login'); }
 async function login(){
