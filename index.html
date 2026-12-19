@@ -248,7 +248,9 @@ table.emp td .inp{padding:7px 9px}
 .cover{display:flex;align-items:center;gap:10px;font-size:13px;margin:6px 0 2px}.cover .bar{flex:1;margin:0;height:8px}
 @media (max-width:980px){.lbs{grid-template-columns:1fr 1fr}.stats.s6{grid-template-columns:1fr 1fr 1fr}.set-grid{grid-template-columns:1fr}}
 @media (max-width:760px){.lbs{grid-template-columns:1fr}.stats.s6{grid-template-columns:1fr 1fr}.set-row{grid-template-columns:1fr 1fr}
-  .nav-menu{right:auto;left:0}.win-card{padding:10px 12px}.ph{flex-wrap:wrap;gap:10px}}
+  .nav-more{position:static}.nav{position:relative}
+  .nav-menu{position:absolute;right:0;left:auto;top:calc(100% + 4px);width:min(280px,calc(100vw - 24px))}
+  .nav-menu button{font-size:15px;padding:13px 14px!important}.win-card{padding:10px 12px}.ph{flex-wrap:wrap;gap:10px}}
 
 @media (max-width:760px){
   #readPages,.cv-pv-b{overflow-x:auto;-webkit-overflow-scrolling:touch}
