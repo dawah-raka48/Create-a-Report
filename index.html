@@ -2,7 +2,16 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17426b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="منصة التقارير">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="منصة التقارير">
 <title>منصة التقارير | إدارة التقويم والمتابعة</title>
 <style>
 
@@ -177,6 +186,26 @@ table.emp td .inp{padding:7px 9px}
 .tbl td{padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px;vertical-align:middle}
 .tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#fbf8ef}
 .tbl .muted{color:var(--muted);font-size:12.5px}
+/* ---------- install as an app ---------- */
+.inst{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:120;max-width:440px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(11,37,65,.35);border-top:4px solid var(--gold);padding:14px 16px;display:flex;gap:12px;align-items:center;animation:instIn .35s ease}
+@keyframes instIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.inst img{width:54px;height:54px;border-radius:14px;flex:none;box-shadow:0 3px 10px rgba(11,37,65,.25)}
+.inst .tx{flex:1;min-width:0}.inst .tx b{display:block;font:700 15px Messiri;color:var(--blue)}.inst .tx span{font-size:12.5px;color:var(--muted);line-height:1.6}
+.inst .ac{display:flex;flex-direction:column;gap:6px}.inst .ac .btn{padding:8px 14px;white-space:nowrap}
+.inst .x{position:absolute;top:6px;left:8px;border:0;background:transparent;font-size:16px;color:var(--muted);cursor:pointer;padding:4px}
+.ins-box{text-align:right!important;width:min(420px,100%)!important}
+.ins-box h3{display:flex;align-items:center;gap:10px;margin-top:0}.ins-box h3 img{width:42px;height:42px;border-radius:11px}
+.ins-steps{list-style:none;padding:0;margin:12px 0;counter-reset:st}
+.ins-steps li{counter-increment:st;display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.7}
+.ins-steps li:before{content:counter(st);flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px}
+.ins-steps .k{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border-radius:7px;background:var(--soft);border:1px solid var(--line);font-weight:700;color:#0a84ff;vertical-align:middle;margin:0 2px}
+.ins-note{font-size:12px;color:var(--muted);line-height:1.7;background:var(--soft);border-radius:10px;padding:8px 10px}
+.ins-arrow{position:fixed;bottom:calc(6px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:130;font-size:30px;animation:bob 1s infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.app-btn{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font:700 12.5px Taj;color:var(--blue);cursor:pointer}
+.lcard .app-link{display:block;margin:14px auto 0;border:0;background:transparent;color:var(--gold);font:700 13px Taj;cursor:pointer}
+@media (display-mode: standalone){.app-btn,.lcard .app-link{display:none!important}.top{padding-top:calc(10px + env(safe-area-inset-top))}}
+
 .nav-more{position:relative;display:inline-block}
 .nav-more>button{border:0;background:transparent;padding:8px 13px;border-radius:9px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit}
 .nav-more.on>button,.nav-more.open>button{background:var(--gold-s);color:var(--blue)}
@@ -468,6 +497,7 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
     <input id="code" class="code" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••" aria-label="كود الدخول">
     <button class="btn btn-blue" id="go">دخول</button>
     <div class="err" id="lerr"></div>
+    <button type="button" class="app-link hidden" id="appLink">📲 ثبّت المنصة كتطبيق على جهازك</button>
     <div class="lfoot">أدخل كود الدخول الخاص بك</div>
   </div>
 </section>
@@ -479,6 +509,7 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
     <nav class="nav" id="nav"></nav>
     <div class="sp"></div>
     <div class="chip"><div><div class="nm" id="uName"></div><div class="dp" id="uDept"></div></div><div class="av" id="uAv"></div></div>
+    <button class="app-btn hidden" id="appBtn" type="button">📲 التطبيق</button>
     <button class="btn btn-ghost btn-sm" id="logout">خروج</button>
   </header>
 
@@ -33513,6 +33544,70 @@ function zoomable(box, getR){
   box.addEventListener('click', async (e) => { if (!isMob() || !e.target.closest('.pwrap')) return; const R = getR(); if (!R) return;
     const z = box.classList.toggle('zoomed'), y = scrollY; await renderInto(R, box, z ? 760 : box.clientWidth - 10); scrollTo(0, y); });
 }
+
+/* ---------------- install as an app (Android / computer: install prompt · iPhone/iPad: Add to Home Screen steps) ---------------- */
+const PWA = (() => {
+  const ua = navigator.userAgent, isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua), isMobile = isIOS || isAndroid || /Mobi/i.test(ua);
+  const inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|TikTok|; wv\)/i.test(ua);
+  const isSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+  const isMacSafari = !isIOS && /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua);
+  const standalone = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: window-controls-overlay)').matches || navigator.standalone === true;
+  let deferred = null;
+  const LS = 'rpt_install_snooze';
+  const snoozed = () => { try { return +localStorage.getItem(LS) > Date.now(); } catch (e) { return false; } };
+  const snooze = (days) => { try { localStorage.setItem(LS, Date.now() + days * 864e5); } catch (e) {} };
+  const can = () => !standalone() && (deferred || isIOS || isAndroid || isMacSafari);
+  const ICON = 'icons/icon-192.png';
+  function refreshButtons(){ const show = can(); ['#appBtn', '#appLink'].forEach(q => { const b = $(q); if (b) b.classList.toggle('hidden', !show); }); }
+  function banner(){
+    if (!can() || snoozed() || $('.inst')) return;
+    const b = document.createElement('div'); b.className = 'inst'; b.setAttribute('role', 'dialog');
+    b.innerHTML = `<img src="${ICON}" alt=""><div class="tx"><b>ثبّت منصة التقارير</b>
+      <span>${isMobile ? 'افتحها من الشاشة الرئيسية بضغطة زي أي تطبيق، وبشاشة كاملة.' : 'افتحها من سطح المكتب أو شريط المهام في نافذة لوحدها.'}</span></div>
+      <div class="ac"><button class="btn btn-blue btn-sm" data-go-inst>${deferred ? 'تثبيت' : 'الطريقة'}</button><button class="btn btn-ghost btn-sm" data-later>لاحقاً</button></div>`;
+    document.body.appendChild(b);
+    b.addEventListener('click', (e) => {
+      if (e.target.closest('[data-x],[data-later]')) { snooze(e.target.closest('[data-x]') ? 14 : 3); b.remove(); return; }
+      if (e.target.closest('[data-go-inst]')) { b.remove(); install(); }
+    });
+  }
+  async function install(){
+    if (deferred) { deferred.prompt(); const r = await deferred.userChoice.catch(() => ({})); deferred = null; refreshButtons();
+      if (r && r.outcome === 'accepted') toast('تم تثبيت التطبيق ✓ هتلاقيه على ' + (isMobile ? 'الشاشة الرئيسية' : 'سطح المكتب / قائمة البرامج')); else snooze(3); return; }
+    guide();
+  }
+  function guide(){
+    const m = document.createElement('div'); m.className = 'modal';
+    let steps, note = '';
+    if (isIOS && (inApp || !isSafari)) {
+      steps = [`اضغط على <b>⋯</b> أو زر المشاركة واختار <b>«فتح في Safari»</b> (أو انسخ الرابط وافتحه في Safari).`, `في Safari اضغط زر المشاركة <span class="k">⬆︎</span> تحت في نص الشاشة.`, `انزل واختار <b>«إضافة إلى الشاشة الرئيسية»</b> <span class="k">＋</span>.`, `اضغط <b>«إضافة»</b> فوق — وهتلاقي أيقونة المنصة على الشاشة الرئيسية.`];
+      note = 'الآيفون بيسمح بتثبيت المواقع من Safari بس (أو Chrome في الإصدارات الحديثة من زر المشاركة).';
+    } else if (isIOS) {
+      steps = [`اضغط زر المشاركة <span class="k">⬆︎</span> ${/iPad/.test(ua) || navigator.maxTouchPoints > 1 && !/iPhone/.test(ua) ? 'فوق جنب العنوان' : 'تحت في نص الشاشة'}.`, `انزل في القائمة واختار <b>«إضافة إلى الشاشة الرئيسية»</b> <span class="k">＋</span>.`, `خلّي الاسم «منصة التقارير» واضغط <b>«إضافة»</b>.`, `افتح المنصة من الأيقونة الجديدة على الشاشة الرئيسية.`];
+      note = 'بعد الإضافة المنصة بتفتح بشاشة كاملة من غير شريط المتصفح، وبتفضل مسجّل دخولك.';
+    } else if (isAndroid) {
+      steps = [inApp ? `افتح الرابط في <b>Chrome</b> (من ⋮ اختار «فتح في Chrome»).` : `اضغط على <span class="k">⋮</span> فوق في الزاوية.`, `اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.`, `اضغط <b>«تثبيت»</b> للتأكيد.`, `هتلاقي أيقونة «منصة التقارير» مع باقي التطبيقات.`];
+      note = 'لو الخيار مش ظاهر، حدّث متصفح Chrome أو جرّب Samsung Internet: ☰ ← «إضافة الصفحة إلى» ← «الشاشة الرئيسية».';
+    } else if (isMacSafari) {
+      steps = [`من القائمة فوق اختار <b>«ملف»</b> (File).`, `اختار <b>«إضافة إلى Dock»</b> (Add to Dock).`, `اضغط <b>«إضافة»</b> — والمنصة هتظهر في الـDock كتطبيق.`];
+    } else {
+      steps = [`في Chrome أو Edge اضغط أيقونة التثبيت <span class="k">⊕</span> في آخر شريط العنوان فوق.`, `أو من القائمة <span class="k">⋮</span> اختار <b>«تثبيت منصة التقارير»</b> / «التطبيقات ← تثبيت».`, `اضغط <b>«تثبيت»</b> — وهتفتح في نافذة لوحدها ويتعمل لها اختصار على سطح المكتب.`];
+    }
+    m.innerHTML = `<div class="box ins-box"><h3><img src="${ICON}" alt="">تثبيت منصة التقارير ${isIOS ? 'على الآيفون' : isAndroid ? 'على أندرويد' : 'على الكمبيوتر'}</h3>
+      <ol class="ins-steps">${steps.map(x => `<li><span>${x}</span></li>`).join('')}</ol>${note ? `<div class="ins-note">${note}</div>` : ''}
+      <button class="btn btn-blue" data-close style="width:100%;margin-top:12px">تمام</button></div>`;
+    document.body.appendChild(m);
+    let arrow = null; if (isIOS && isSafari && !/iPad/.test(ua) && !(navigator.maxTouchPoints > 1 && !/iPhone/.test(ua))) { arrow = document.createElement('div'); arrow.className = 'ins-arrow'; arrow.textContent = '⬇️'; document.body.appendChild(arrow); }
+    m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) { m.remove(); arrow && arrow.remove(); snooze(7); } });
+  }
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; refreshButtons(); const g = $('.inst [data-go-inst]'); if (g) g.textContent = 'تثبيت'; else setTimeout(banner, 800); });
+  window.addEventListener('appinstalled', () => { deferred = null; $$('.inst').forEach(x => x.remove()); refreshButtons(); });
+  if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  addEventListener('load', () => { refreshButtons(); setTimeout(banner, 1500); });
+  return { install, refreshButtons, banner };
+})();
+$('#appBtn').onclick = () => PWA.install(); $('#appLink').onclick = () => PWA.install();
 cvBind();
 (async function boot(){
   const t = ls.get('rpt_token');
