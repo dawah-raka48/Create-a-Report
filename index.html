@@ -186,6 +186,45 @@ table.emp td .inp{padding:7px 9px}
 .tbl td{padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px;vertical-align:middle}
 .tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#fbf8ef}
 .tbl .muted{color:var(--muted);font-size:12.5px}
+/* ---------- phone: bottom tab bar ---------- */
+.tabbar{display:none}
+@media (max-width:760px){
+  body.tabs .nav,body.tabs #logout,body.tabs #appBtn{display:none!important}
+  body.tabs .top{flex-wrap:nowrap;padding:8px 14px;gap:10px}
+  body.tabs .top .brand img{height:34px}body.tabs .top .brand b{font-size:15px}body.tabs .top .brand small{font-size:11px}
+  body.tabs .top .chip{padding:3px 3px 3px 10px}body.tabs .top .chip .nm{font-size:12px;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.tabs #app{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:45;grid-template-columns:repeat(5,1fr);align-items:end;height:calc(66px + env(safe-area-inset-bottom));padding:0 6px env(safe-area-inset-bottom);
+    background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(11,37,65,.13);border-top:1px solid var(--line)}
+  .tabbar.n3{grid-template-columns:1fr 1.1fr 1fr}
+  .tabbar button{position:relative;border:0;background:transparent;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8a97a8;font:700 11px Taj;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0}
+  .tabbar button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .tabbar button.on{color:var(--blue)}.tabbar button.on svg{transform:translateY(-1px)}
+  .tabbar button.on:after{content:'';position:absolute;top:5px;width:22px;height:3px;border-radius:3px;background:var(--gold)}
+  .tabbar button:active svg{transform:scale(.9)}
+  .tabbar .fab{justify-content:flex-end;padding-bottom:8px;color:var(--blue)}
+  .tabbar .fab i{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(145deg,#1f5687,#0b2541);box-shadow:0 8px 20px rgba(11,37,65,.35),0 0 0 4px #fff,0 0 0 6px var(--gold-l)}
+  .tabbar .fab i svg{width:28px;height:28px;stroke:#fff;stroke-width:2.6}
+  .tabbar .fab.on:after{display:none}.tabbar .fab.on i{background:linear-gradient(145deg,#d4b25c,#b8963a)}
+  .tabbar .fab:active i{transform:translateX(-50%) scale(.94)}
+  .tabbar .bdg{position:absolute;top:8px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#c0392b;color:#fff;font-size:10.5px;line-height:18px;box-shadow:0 0 0 2px #fff}
+  body.tabs .inst{bottom:calc(84px + env(safe-area-inset-bottom))}
+  body.tabs .cv-act{bottom:calc(66px + env(safe-area-inset-bottom));border-radius:0;padding-bottom:8px;box-shadow:0 -4px 12px rgba(11,37,65,.08)}
+  body.tabs .cv-stage{padding-bottom:150px}
+  body.tabs.typing .tabbar{display:none}body.tabs.typing .cv-act{bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}body.tabs.typing #app{padding-bottom:0}
+  .sheet-m{align-items:flex-end!important;padding:0!important}
+  .sheet-m .box{width:100%!important;border-radius:22px 22px 0 0!important;padding:10px 16px calc(18px + env(safe-area-inset-bottom))!important;text-align:right!important;animation:shUp .25s ease}
+  @keyframes shUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  .sheet-m .grab{width:42px;height:5px;border-radius:3px;background:#d5dce5;margin:0 auto 12px}
+  .sheet-m .who{display:flex;align-items:center;gap:12px;padding:6px 2px 14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .sheet-m .who .av{width:44px;height:44px;font-size:18px}.sheet-m .who b{display:block;color:var(--blue);font-size:15px}.sheet-m .who span{font-size:12.5px;color:var(--muted)}
+  .sheet-m .it{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;padding:14px 4px;font:700 15px Taj;color:var(--text);border-bottom:1px solid #f0f3f7;cursor:pointer;text-align:right}
+  .sheet-m .it svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .sheet-m .it.on{color:var(--blue)}.sheet-m .it.bad{color:#c0392b;border:0}.sheet-m .it.bad svg{stroke:#c0392b}
+  .sheet-m .it small{margin-inline-start:auto;color:var(--muted);font-weight:500;font-size:12px}
+}
+
 /* ---------- install as an app ---------- */
 .inst{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:120;max-width:440px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(11,37,65,.35);border-top:4px solid var(--gold);padding:14px 16px;display:flex;gap:12px;align-items:center;animation:instIn .35s ease}
 @keyframes instIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
@@ -609,6 +648,7 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
         <div class="dept-row" style="margin-top:12px"><input class="inp" id="dNew" placeholder="اسم قسم جديد"><button class="btn btn-blue" id="dAdd">+ إضافة قسم</button></div></div></div>
     </div>
   </div></div>
+  <nav class="tabbar" id="tabbar" aria-label="التنقل"></nav>
 </section>
 
 <div id="stageWrap" aria-hidden="true"><div id="stage"></div></div>
@@ -32422,12 +32462,53 @@ function drawNav(){
   $('#nav').innerHTML = navItems().map(([k, t]) => `<button data-nav="${k}" class="${view===k?'on':''}">${t}${k==='review'?'<span class="badge hidden" id="pendBadge"></span>':''}</button>`).join('') +
     (S.user.role === 'admin' ? `<div class="nav-more ${ADMIN_MENU.some(([k]) => k === view) ? 'on' : ''}"><button type="button" data-more>⚙ الإدارة ▾</button>
       <div class="nav-menu">${ADMIN_MENU.map(([k, t]) => `<button data-nav="${k}" class="${view===k?'on':''}">${t}</button>`).join('')}</div></div>` : '');
-  refreshBadge();
+  drawTabs(); refreshBadge();
 }
+
+/* ---------------- phone: bottom tab bar ---------------- */
+const IC = {
+  mine:'<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  dash:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  review:'<svg viewBox="0 0 24 24"><path d="M4 13l2.5-7h11L20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 13h4.5l1.5 2.5h4l1.5-2.5H20"/></svg>',
+  plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  admin:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  users:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>',
+  tpl:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  bell:'<svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>',
+  app:'<svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>',
+  out:'<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>'
+};
+function drawTabs(){
+  const tb = $('#tabbar'); if (!tb || !S.user) return; const r = S.user.role, mgr = r === 'manager' || r === 'admin';
+  const on = (k) => view === k || (k === 'more' && ['admin','tpls','settings'].includes(view)) ? 'on' : '';
+  // right → left (RTL): my reports · statistics · NEW (centre) · all reports · admin / account
+  const items = mgr ? [['mine','تقاريري',IC.mine], ['dash','الإحصائيات',IC.dash], ['editor','تقرير جديد',IC.plus,'fab'], ['review', r === 'admin' ? 'جميع التقارير' : 'تقارير القسم', IC.review], ['more', r === 'admin' ? 'الإدارة' : 'حسابي', r === 'admin' ? IC.admin : IC.me]]
+                    : [['mine','تقاريري',IC.mine], ['editor','تقرير جديد',IC.plus,'fab'], ['more','حسابي',IC.me]];
+  tb.className = 'tabbar' + (items.length === 3 ? ' n3' : '');
+  tb.innerHTML = items.map(([k, t, ic, cls]) => `<button type="button" data-tab="${k}" class="${cls || ''} ${cls === 'fab' ? (['editor','canvas'].includes(view) ? 'on' : '') : on(k)}">${cls === 'fab' ? `<i>${ic}</i>` : ic}<span>${t}</span>${k === 'review' ? '<em class="bdg hidden" id="pendBadge2"></em>' : ''}</button>`).join('');
+  document.body.classList.add('tabs');
+}
+function moreSheet(){
+  const u = S.user, adm = u.role === 'admin', m = document.createElement('div'); m.className = 'modal sheet-m';
+  const it = (k, ic, t, sub) => `<button class="it ${view === k ? 'on' : ''}" data-k="${k}">${ic}<span>${t}</span>${sub ? `<small>${sub}</small>` : ''}</button>`;
+  m.innerHTML = `<div class="box"><div class="grab"></div><div class="who"><div class="av">${esc((u.name.trim()[0]) || '؟')}</div><div><b>${esc(u.name)}</b><span>${esc((u.dept_name || '') + ' · ' + ROLES[u.role])}</span></div></div>
+    ${adm ? it('admin', IC.users, 'الموظفون والأقسام') + it('tpls', IC.tpl, 'نماذج التقارير') + it('settings', IC.bell, 'الإعدادات والتنبيهات', 'الموعد · واتساب') : ''}
+    ${!$('#appBtn').classList.contains('hidden') ? it('app', IC.app, 'تثبيت التطبيق على الجوال') : ''}
+    <button class="it bad" data-k="out">${IC.out}<span>تسجيل الخروج</span></button></div>`;
+  document.body.appendChild(m);
+  m.addEventListener('click', (e) => { if (e.target === m) return m.remove(); const b = e.target.closest('[data-k]'); if (!b) return; m.remove();
+    const k = b.dataset.k; if (k === 'out') return $('#logout').click(); if (k === 'app') return PWA.install(); go(k); });
+}
+$('#tabbar').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (!b) return; const k = b.dataset.tab;
+  if (k === 'more') return moreSheet(); if (k === 'editor') return startNew(); go(k); });
+// hide the bar while typing on the report page so the keyboard has room
+document.addEventListener('focusin', (e) => { if (e.target.closest && e.target.closest('#sheet, #v-editor input, #v-editor textarea, #v-editor [contenteditable]')) document.body.classList.add('typing'); });
+document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!a || !a.closest || !a.closest('#sheet, #v-editor input, #v-editor textarea, #v-editor [contenteditable]')) document.body.classList.remove('typing'); }, 120));
 document.addEventListener('click', (e) => { const m = e.target.closest('[data-more]'); $$('.nav-more').forEach(x => { if (!m || !x.contains(m)) x.classList.remove('open'); }); if (m) m.parentElement.classList.toggle('open'); });
 async function refreshBadge(){
   if (!['manager','admin'].includes(S.user.role)) return;
-  try { const l = await rpc('rpt_list_reports', T({ p_status:'submitted' })); const b = $('#pendBadge'); if (b) { b.textContent = l.length; b.classList.toggle('hidden', !l.length); } } catch(e){}
+  try { const l = await rpc('rpt_list_reports', T({ p_status:'submitted' })); ['#pendBadge', '#pendBadge2'].forEach(q => { const b = $(q); if (b) { b.textContent = l.length; b.classList.toggle('hidden', !l.length); } }); } catch(e){}
 }
 async function go(v, arg){
   if (view === 'editor' && MODE === 'template' && tplDirty && !confirm('في تغييرات على النموذج لم تُحفظ. الخروج بدون حفظ؟')) return;
@@ -33518,7 +33599,7 @@ function enter(user){
   loadWin().then(() => { paintWin(); if (view === 'mine') mineWinCard(); });
   go(['manager','admin'].includes(user.role) ? 'review' : 'mine');
 }
-function endSession(){ S = { token:null, user:null }; ls.del('rpt_token'); M = null; dirty = false; $('#code').value = ''; show('login'); }
+function endSession(){ document.body.classList.remove('tabs', 'typing'); $('#tabbar').innerHTML = ''; S = { token:null, user:null }; ls.del('rpt_token'); M = null; dirty = false; $('#code').value = ''; show('login'); }
 async function login(){
   const code = toLatin($('#code').value).trim(); const c = $('#lcard');
   if (!code) { $('#lerr').textContent = 'من فضلك أدخل الكود'; return; }
