@@ -177,6 +177,50 @@ table.emp td .inp{padding:7px 9px}
 .tbl td{padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px;vertical-align:middle}
 .tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#fbf8ef}
 .tbl .muted{color:var(--muted);font-size:12.5px}
+.nav-more{position:relative;display:inline-block}
+.nav-more>button{border:0;background:transparent;padding:8px 13px;border-radius:9px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit}
+.nav-more.on>button,.nav-more.open>button{background:var(--gold-s);color:var(--blue)}
+.nav-menu{display:none;position:absolute;top:calc(100% + 6px);right:0;min-width:220px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(11,37,65,.16);padding:6px;z-index:60}
+.nav-more.open .nav-menu{display:block}
+.nav-menu button{display:block;width:100%;text-align:right;padding:10px 12px!important}
+.st.late{background:#fde7e4;color:#b23a2c;margin-inline-start:4px}
+.st.ontime{background:#e6f5ee;color:#1e8a5a;margin-inline-start:4px}
+.win-hint{font-size:12.5px;line-height:1.7;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--soft);color:var(--muted);text-align:center}
+.win-hint.early{background:#eef4fb;color:var(--blue)}.win-hint.late{background:#fde7e4;color:#b23a2c}.win-hint.open{background:#e6f5ee;color:#1e8a5a}
+.win-card{display:flex;gap:12px;align-items:center;background:linear-gradient(to left,#eef4fb,#fff);border:1px solid #d6e2f0;border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.win-card b{color:var(--blue);font-family:Messiri;font-size:15px}.win-card .ic{font-size:24px}.win-card .sub{font-size:12.5px;color:var(--muted)}
+.win-card.open{background:linear-gradient(to left,#e6f5ee,#fff);border-color:#bfe3d0}
+.st-range{display:flex;flex-wrap:wrap;gap:6px}
+.st-range button{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:20px;font:700 13px Taj;color:var(--muted);cursor:pointer}
+.st-range button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.stats.s6{grid-template-columns:repeat(6,1fr)}.stat small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.lbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.lb{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lb-h{padding:12px 14px;background:linear-gradient(to left,var(--gold-s),#fff);font:700 14.5px Messiri;color:var(--blue)}
+.lb-h small{display:block;font:500 11.5px Taj;color:var(--muted);margin-top:2px}
+.lb ol{list-style:none;margin:0;padding:6px 10px 10px}
+.lb li{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--line)}.lb li:last-child{border:0}
+.lb .md{font-size:22px;width:28px;text-align:center}.lb .nm{flex:1;min-width:0}.lb .nm b{display:block;font-size:13.5px;line-height:1.5}
+.lb .nm span{font-size:11.5px;color:var(--muted)}.lb .vl{font-weight:800;color:var(--blue);font-size:12.5px;text-align:left;white-space:nowrap}
+.lb .none{padding:18px;text-align:center;color:var(--muted);font-size:12.5px}
+.tblw{overflow-x:auto}
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.set-grid>*{min-width:0}.lbs>*{min-width:0}
+.set-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.set-sec{font:700 13.5px Messiri;color:var(--blue);margin:14px 0 8px}
+.set-note{font-size:12.5px;color:var(--muted);line-height:1.8}
+.tplbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#fbfcfe}
+.tplbox .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}.tplbox .hd b{flex:1;font-size:13px;color:var(--blue)}
+.tplbox .body{font-size:12.5px;line-height:1.8;background:#fff;border:1px dashed var(--line);border-radius:8px;padding:8px 10px;color:var(--text)}
+.tplbox .inp{padding:6px 8px;font-size:13px;direction:ltr;text-align:left}
+.tok{display:flex;gap:8px;align-items:center}.tok .inp{flex:1;direction:ltr;text-align:left}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:700}
+.pill.sent{background:#e6f5ee;color:#1e8a5a}.pill.queued{background:#eef1f5;color:#5d6b7c}.pill.failed,.pill.error{background:#fde7e4;color:#b23a2c}.pill.skipped{background:#fff4dc;color:#9a6a00}
+.guide{font-size:12.5px;line-height:1.9;color:var(--text)}.guide ol{margin:6px 0;padding-inline-start:20px}.guide summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.cover{display:flex;align-items:center;gap:10px;font-size:13px;margin:6px 0 2px}.cover .bar{flex:1;margin:0;height:8px}
+@media (max-width:980px){.lbs{grid-template-columns:1fr 1fr}.stats.s6{grid-template-columns:1fr 1fr 1fr}.set-grid{grid-template-columns:1fr}}
+@media (max-width:760px){.lbs{grid-template-columns:1fr}.stats.s6{grid-template-columns:1fr 1fr}.set-row{grid-template-columns:1fr 1fr}
+  .nav-menu{right:auto;left:0}.win-card{padding:10px 12px}.ph{flex-wrap:wrap;gap:10px}}
+
 @media (max-width:760px){
   #readPages,.cv-pv-b{overflow-x:auto;-webkit-overflow-scrolling:touch}
   #readPages.zoomed,.cv-pv-b.zoomed{align-items:flex-start!important}
@@ -404,7 +448,7 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
 .grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:start}
 .prog{display:flex;align-items:center;gap:8px}.prog .bar{margin:0;height:8px}
 .codebox{font:700 38px Taj;letter-spacing:10px;color:var(--blue);background:var(--gold-s);border:2px dashed var(--gold);border-radius:14px;padding:14px;margin:12px 0;direction:ltr}
-.adm-add{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:14px}
+.adm-add{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:14px}
 .search{max-width:260px}
 .dept-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .dept-row .cnt{font-size:12px;color:var(--muted);white-space:nowrap;min-width:70px}
@@ -443,7 +487,7 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
     <aside class="editor">
       <div class="ed-in"><div id="edBanner"></div><fieldset id="edfs"><div id="ed"></div></fieldset></div>
       <div class="actions">
-        <button class="btn btn-blue wide" id="submit">إرسال التقرير للإدارة ➤</button>
+        <button class="btn btn-blue wide" id="submit">إرسال التقرير للإدارة ➤</button><div class="win-hint hidden" id="winHint"></div>
         <button class="btn btn-ghost" id="pdf">⬇ PDF</button>
         <button class="btn btn-gold" id="word">⬇ Word</button>
         <div class="saved" id="saved"></div>
@@ -467,7 +511,7 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
       <div class="cv-mbar cv-only-m"><span class="cv-saved" id="cvSaved"></span><button type="button" id="cvSetT">⚙ الفترة والاتجاه</button></div>
       <div class="tb" id="tb"></div>
     </div>
-    <div class="cv-banner" id="cvBanner"></div>
+    <div class="cv-banner" id="cvBanner"></div><div class="cv-banner"><div class="win-hint hidden" id="cvWinHint" style="margin:8px 0 0"></div></div>
     <div class="cv-stage"><div class="sheet portrait" id="sheet"><div class="b-info" id="shInfo"></div>
       <h1 class="sh-title" id="shTitle" contenteditable="true" data-ph="اكتب عنوان التقرير…"></h1>
       <div id="shSecs"></div>
@@ -477,6 +521,7 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
 
   <div class="view hidden" id="v-mine"><div class="wrap">
     <div class="ph"><h2>تقاريري</h2><button class="btn btn-blue" data-go="new">+ تقرير جديد</button></div>
+    <div id="mineWin"></div>
     <div id="mineList" class="loading">جارٍ التحميل…</div>
   </div></div>
 
@@ -497,8 +542,13 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
   </div></div>
 
   <div class="view hidden" id="v-dash"><div class="wrap">
-    <div class="ph"><h2>لوحة المتابعة</h2><div class="fld" style="margin:0"><input type="month" class="inp" id="dMonth"></div></div>
+    <div class="ph"><h2>الإحصائيات</h2><div class="st-range" id="stRange"><button data-r="week">هذا الأسبوع</button><button data-r="month" class="on">هذا الشهر</button><button data-r="prev">الشهر الماضي</button><button data-r="q">آخر 3 شهور</button><button data-r="year">هذه السنة</button></div></div>
     <div id="dashBody" class="loading">جارٍ التحميل…</div>
+  </div></div>
+
+  <div class="view hidden" id="v-settings"><div class="wrap">
+    <div class="ph"><h2>الإعدادات والتنبيهات</h2></div>
+    <div id="setBody" class="loading">جارٍ التحميل…</div>
   </div></div>
 
   <div class="view hidden" id="v-tpls"><div class="wrap">
@@ -514,6 +564,7 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
         <div class="adm-add">
           <input class="inp" id="nName" placeholder="اسم الموظف">
           <input class="inp" id="nJob" placeholder="المسمى الوظيفي">
+          <input class="inp" id="nPhone" placeholder="رقم الجوال 05xxxxxxxx" inputmode="tel" dir="ltr">
           <select class="inp" id="nDept"></select>
           <select class="inp" id="nRole"><option value="employee">موظف</option><option value="manager">مدير قسم</option><option value="admin">مسؤول المنصة</option></select>
           <button class="btn btn-blue" id="nAdd">+ إضافة وإنشاء كود</button>
@@ -32027,6 +32078,8 @@ const TYPES = ['التقرير والخطة الأسبوعية','تقرير إن
 const STATUS = { draft:'مسودة', submitted:'بانتظار الاعتماد', approved:'معتمد', returned:'مُعاد للتعديل' };
 const ROLES = { employee:'موظف', manager:'مدير قسم', admin:'مسؤول المنصة' };
 const ERR = {
+  SUBMIT_NOT_OPEN:'الإرسال للاعتماد لسه مافتحش — بيفتح في اليوم والوقت المحددين', BAD_PHONE:'رقم الجوال غير صحيح — اكتبه مثل 05xxxxxxxx', BAD_WINDOW:'وقت البداية لازم يكون قبل وقت النهاية',
+  BAD_SETTINGS:'في قيمة غير صحيحة في الإعدادات', ADMIN_NO_PHONE:'ضيف رقم جوالك في «الموظفون والأقسام» الأول',
   AUTH_REQUIRED:'انتهت الجلسة، سجّل الدخول مرة أخرى', REPORT_LOCKED:'التقرير مُرسل ولا يمكن تعديله', FORBIDDEN:'ليست لديك صلاحية لهذا الإجراء',
   NOT_FOUND:'التقرير غير موجود أو ليس لديك صلاحية لعرضه', NOTE_REQUIRED:'اكتب ملاحظة توضح سبب الإعادة', NOT_PENDING:'تمت مراجعة هذا التقرير بالفعل',
   DEPT_HAS_USERS:'لا يمكن حذف قسم به موظفون', LAST_ADMIN:'لا يمكن إزالة صلاحية آخر مسؤول للمنصة', MANAGER_NEEDS_DEPT:'مدير القسم يجب أن يُربط بقسم',
@@ -32147,7 +32200,7 @@ async function duplicateReport(id){
   } catch (e) { busy(false); toast(errText(e), true); }
 }
 function fromServer(x){
-  return { id:x.id, user_id:x.user_id, status:x.status, orient:x.orient || 'portrait', cal:x.cal || 'greg', type:x.type || TYPES[0], title:x.title || '',
+  return { id:x.id, user_id:x.user_id, status:x.status, is_late: !!x.is_late, due_date: x.due_date, orient:x.orient || 'portrait', cal:x.cal || 'greg', type:x.type || TYPES[0], title:x.title || '',
     from:x.period_from || '', to:x.period_to || '', sections:(x.sections && x.sections.length) ? x.sections : defaultSections(),
     author:{ name:x.author_name, dept:x.dept_name || '', job:x.author_job || '' }, submitted_at:x.submitted_at, review_note:x.review_note,
     reviewer_name:x.reviewer_name, reviewed_at:x.reviewed_at, updated_at:x.updated_at, mine: x.user_id === S.user.id };
@@ -32327,11 +32380,18 @@ async function exportWord(R){
 let view = null;
 function navItems(){
   const r = S.user.role, items = [['editor','تقرير جديد'], ['mine','تقاريري']];
-  if (r === 'manager') items.push(['review','تقارير القسم'], ['dash','لوحة المتابعة']);
-  if (r === 'admin') items.push(['review','جميع التقارير'], ['dash','لوحة المتابعة'], ['tpls','نماذج التقارير'], ['admin','الموظفون والأقسام']);
+  if (r === 'manager') items.push(['review','تقارير القسم'], ['dash','📊 الإحصائيات']);
+  if (r === 'admin') items.push(['review','جميع التقارير'], ['dash','📊 الإحصائيات']);
   return items;
 }
-function drawNav(){ $('#nav').innerHTML = navItems().map(([k, t]) => `<button data-nav="${k}" class="${view===k?'on':''}">${t}${k==='review'?'<span class="badge hidden" id="pendBadge"></span>':''}</button>`).join(''); refreshBadge(); }
+const ADMIN_MENU = [['admin','👥 الموظفون والأقسام'], ['tpls','🧩 نماذج التقارير'], ['settings','⚙ الإعدادات والتنبيهات']];
+function drawNav(){
+  $('#nav').innerHTML = navItems().map(([k, t]) => `<button data-nav="${k}" class="${view===k?'on':''}">${t}${k==='review'?'<span class="badge hidden" id="pendBadge"></span>':''}</button>`).join('') +
+    (S.user.role === 'admin' ? `<div class="nav-more ${ADMIN_MENU.some(([k]) => k === view) ? 'on' : ''}"><button type="button" data-more>⚙ الإدارة ▾</button>
+      <div class="nav-menu">${ADMIN_MENU.map(([k, t]) => `<button data-nav="${k}" class="${view===k?'on':''}">${t}</button>`).join('')}</div></div>` : '');
+  refreshBadge();
+}
+document.addEventListener('click', (e) => { const m = e.target.closest('[data-more]'); $$('.nav-more').forEach(x => { if (!m || !x.contains(m)) x.classList.remove('open'); }); if (m) m.parentElement.classList.toggle('open'); });
 async function refreshBadge(){
   if (!['manager','admin'].includes(S.user.role)) return;
   try { const l = await rpc('rpt_list_reports', T({ p_status:'submitted' })); const b = $('#pendBadge'); if (b) { b.textContent = l.length; b.classList.toggle('hidden', !l.length); } } catch(e){}
@@ -32350,6 +32410,7 @@ async function go(v, arg){
   if (v === 'dash') loadDash();
   if (v === 'admin') loadAdmin();
   if (v === 'tpls') loadTpls();
+  if (v === 'settings') loadSettings();
   if (v === 'canvas') openCanvas(arg === 'new' ? null : arg);
   if (v === 'read') openRead(arg);
   window.scrollTo(0, 0);
@@ -32463,6 +32524,7 @@ function drawBanner(){
   $('#edfs').disabled = locked();
   $('#submit').classList.toggle('hidden', locked());
   $('#submit').textContent = M.status === 'returned' ? 'إعادة إرسال التقرير ➤' : 'إرسال التقرير للإدارة ➤';
+  paintWin();
 }
 const COLTYPES = { text:'نص', num:'رقم', check:'علامة ✓' };
 const COLW = [[.8,'ضيق'],[1.2,'متوسط'],[2,'عريض'],[3,'عريض جداً']];
@@ -32668,7 +32730,8 @@ $('#word').onclick = () => exportWord(M);
 $('#submit').onclick = async () => {
   if (MODE === 'template') return saveTemplate();
   if (!M.sections.some(filled)) return toast('أضف محتوى لقسم واحد على الأقل قبل الإرسال', true);
-  if (!confirm('إرسال التقرير للإدارة؟ لن تتمكن من تعديله إلا إذا أُعيد إليك.')) return;
+  const ws = winState(M); if (ws.st === 'early') return toast('الإرسال للاعتماد يفتح ' + dayTxt(ws.due) + ' الساعة ' + fmt12(WIN.from), true);
+  if (!confirm(ws.st === 'late' ? 'فات موعد الإرسال — التقرير هيترسل ويتعلّم «متأخر». متابعة؟' : 'إرسال التقرير للإدارة؟ لن تتمكن من تعديله إلا إذا أُعيد إليك.')) return;
   busy(true, 'جارٍ إرسال التقرير…');
   try {
     if (!M.id) dirty = true; await flushSave(); if (dirty) throw new Error('save failed');
@@ -32678,15 +32741,53 @@ $('#submit').onclick = async () => {
   } catch (e) { busy(false); toast(errText(e), true); }
 };
 
+
+/* ---------------- submission window (Saudi time, UTC+3 all year) ---------------- */
+const WDAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+let WIN = { day:4, from:'08:00', to:'14:00' };
+async function loadWin(){ try { WIN = await rpc('rpt_window', T()); } catch(e){} }
+const fmt12 = (hm) => { let [h, m] = String(hm || '00:00').split(':').map(Number); const pm = h >= 12; h = h % 12 || 12; return `${h}:${String(m).padStart(2,'0')} ${pm ? 'م' : 'ص'}`; };
+const ksaToday = () => { const d = new Date(Date.now() + 3 * 3600e3); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); };
+const dueFor = (to) => { const b = to ? new Date(to + 'T00:00:00Z') : ksaToday(); return new Date(b.getTime() + ((WIN.day - b.getUTCDay() + 7) % 7) * 864e5); };
+const atKsa = (d, hm) => { const [h, m] = String(hm).split(':').map(Number); return new Date(d.getTime() + (h * 60 + m) * 6e4 - 3 * 3600e3); };
+const dayTxt = (d) => `${WDAYS[d.getUTCDay()]} ${fmtDate(new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()), 'greg')}`;
+function winState(R){
+  const d = dueFor(R && R.to), s = atKsa(d, WIN.from), e = atKsa(d, WIN.to), n = Date.now();
+  return { st: R && R.status === 'returned' ? 'resend' : n < s ? 'early' : n > e ? 'late' : 'open', due:d, start:s, end:e };
+}
+function winHintHTML(w){
+  const when = `${dayTxt(w.due)} من ${fmt12(WIN.from)} إلى ${fmt12(WIN.to)}`;
+  if (w.st === 'early') return `🔒 الإرسال للاعتماد يفتح <b>${when}</b><br>جهّز تقريرك براحتك، وهيتحفظ تلقائياً لحد الموعد.`;
+  if (w.st === 'late') return `⏰ فات موعد الإرسال (${when}).<br>تقدر ترسل دلوقتي، بس التقرير هيتعلّم <b>«متأخر»</b>.`;
+  if (w.st === 'resend') return `التقرير راجع للتعديل — عدّل وأعد الإرسال في أي وقت.`;
+  return `✅ الإرسال مفتوح دلوقتي لحد <b>${fmt12(WIN.to)}</b>.`;
+}
+function paintWin(){
+  const one = (btn, hint, R) => { if (!btn || !hint) return; if (!R || btn.classList.contains('hidden') || (R.status && !['draft','returned'].includes(R.status))) { hint.classList.add('hidden'); btn.disabled = false; return; }
+    const w = winState(R); hint.className = 'win-hint ' + (w.st === 'resend' ? 'open' : w.st); hint.innerHTML = winHintHTML(w); btn.disabled = w.st === 'early';
+    btn.title = w.st === 'early' ? 'الإرسال يفتح في الموعد المحدد' : ''; };
+  if (view === 'editor' && typeof MODE !== 'undefined' && MODE !== 'template') one($('#submit'), $('#winHint'), M); else $('#winHint') && $('#winHint').classList.add('hidden');
+  if (view === 'canvas') one($('#cvSubmit'), $('#cvWinHint'), CV);
+}
+setInterval(paintWin, 30000);
+document.addEventListener('change', (e) => { if (e.target && ['from','to','cvFrom','cvTo'].includes(e.target.id)) setTimeout(paintWin, 50); });
+const lateB = (r) => r && r.status !== 'draft' && r.submitted_at ? (r.is_late ? ' <span class="st late">متأخر</span>' : '') : '';
+function mineWinCard(){
+  const box = $('#mineWin'); if (!box) return; const w = winState(null), open = w.st === 'open';
+  box.innerHTML = `<div class="win-card ${open ? 'open' : ''}"><span class="ic">${open ? '✅' : '📅'}</span><div><b>${open ? 'الإرسال للاعتماد مفتوح دلوقتي' : 'موعد الإرسال القادم'}</b>
+    <div class="sub">${w.st === 'late' ? `${dayTxt(new Date(w.due.getTime() + 7 * 864e5))}` : dayTxt(w.due)} من ${fmt12(WIN.from)} إلى ${fmt12(WIN.to)} — جهّز تقريرك في أي يوم خلال الأسبوع</div></div></div>`;
+}
+
 /* ---------------- my reports ---------------- */
 async function loadMine(){
+  mineWinCard();
   const box = $('#mineList'); box.className = 'loading'; box.textContent = 'جارٍ التحميل…';
   try {
     const list = await rpc('rpt_my_reports', T());
     box.className = '';
     if (!list.length) { box.innerHTML = `<div class="empty">لا توجد تقارير بعد.<br><br><button class="btn btn-blue" data-go="new">+ ابدأ أول تقرير</button></div>`; return; }
     box.innerHTML = `<table class="tbl"><thead><tr><th>العنوان</th><th>النوع</th><th>الحالة</th><th>آخر تحديث</th><th style="width:150px"></th></tr></thead><tbody>` +
-      list.map(r => `<tr class="click" data-open="${r.id}"><td><b>${esc(r.title || r.type)}</b>${r.status==='returned'&&r.review_note?`<div class="muted">ملاحظة: ${esc(r.review_note)}</div>`:''}</td><td class="muted">${esc(r.type||'')}</td><td>${stBadge(r.status)}</td>
+      list.map(r => `<tr class="click" data-open="${r.id}"><td><b>${esc(r.title || r.type)}</b>${r.status==='returned'&&r.review_note?`<div class="muted">ملاحظة: ${esc(r.review_note)}</div>`:''}</td><td class="muted">${esc(r.type||'')}</td><td>${stBadge(r.status)}${lateB(r)}</td>
         <td class="muted">${esc(fmtDT(r.submitted_at || r.updated_at))}</td><td style="white-space:nowrap"><button class="btn btn-ghost btn-sm" data-dup="${r.id}" title="إنشاء نسخة للفترة التالية">⧉ نسخ</button> ${['draft','returned'].includes(r.status)?`<button class="btn btn-ghost btn-sm" data-del="${r.id}">حذف</button>`:''}</td></tr>`).join('') + `</tbody></table>`;
   } catch (e) { box.className = 'empty'; box.textContent = errText(e); }
 }
@@ -32718,7 +32819,7 @@ async function loadReview(){
     const adm = isAdmin;
     box.innerHTML = (adm ? `<div class="bulk"><label><input type="checkbox" id="selAll"> تحديد الكل</label><span class="muted">تم تحديد <b id="selN">0</b></span><button class="btn btn-bad btn-sm" id="bulkDel" disabled>🗑 حذف المحدد</button></div>` : '') +
       `<table class="tbl"><thead><tr>${adm?'<th style="width:36px"></th>':''}<th>الموظف</th><th>القسم</th><th>العنوان</th><th>تاريخ الإرسال</th><th>الحالة</th>${adm?'<th style="width:70px"></th>':''}</tr></thead><tbody>` +
-      list.map(r => `<tr class="click" data-open="${r.id}">${adm?`<td><input type="checkbox" class="sel" value="${r.id}" aria-label="تحديد"></td>`:''}<td><b>${esc(r.author_name)}</b></td><td class="muted">${esc(r.dept_name||'—')}</td><td>${esc(r.title || r.type)}<div class="muted">${esc(r.type||'')}</div></td><td class="muted">${esc(fmtDT(r.submitted_at))}</td><td>${stBadge(r.status)}</td>${adm?`<td><button class="btn btn-ghost btn-sm" data-del="${r.id}" title="حذف التقرير">حذف</button></td>`:''}</tr>`).join('') + `</tbody></table>`;
+      list.map(r => `<tr class="click" data-open="${r.id}">${adm?`<td><input type="checkbox" class="sel" value="${r.id}" aria-label="تحديد"></td>`:''}<td><b>${esc(r.author_name)}</b></td><td class="muted">${esc(r.dept_name||'—')}</td><td>${esc(r.title || r.type)}<div class="muted">${esc(r.type||'')}</div></td><td class="muted">${esc(fmtDT(r.submitted_at))}</td><td>${stBadge(r.status)}${lateB(r)}</td>${adm?`<td><button class="btn btn-ghost btn-sm" data-del="${r.id}" title="حذف التقرير">حذف</button></td>`:''}</tr>`).join('') + `</tbody></table>`;
   } catch (e) { box.className = 'empty'; box.textContent = errText(e); }
 }
 ['#fStatus','#fDept','#fMonth'].forEach(s => $(s).addEventListener('change', loadReview));
@@ -32748,7 +32849,7 @@ $('#revList').addEventListener('click', async (e) => {
 let RR = null, readFrom = 'review';
 async function openRead(R){
   RR = R; readFrom = R.mine ? 'mine' : 'review';
-  $('#readTitle').textContent = (R.title || R.type); $('#readSt').innerHTML = stBadge(R.status);
+  $('#readTitle').textContent = (R.title || R.type); $('#readSt').innerHTML = stBadge(R.status) + lateB(R);
   $('#readDel').classList.toggle('hidden', S.user.role !== 'admin');
   $('#readDup').classList.toggle('hidden', !R.mine);
   const canReview = ['manager','admin'].includes(S.user.role) && R.status === 'submitted' && !R.mine;
@@ -32781,22 +32882,135 @@ $('#readWord').onclick = () => exportWord(RR);
 
 /* ---------------- dashboard ---------------- */
 const thisMonth = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; };
+let stRange = 'month';
+function stDates(r){
+  const t = ksaToday(), iso = (d) => d.toISOString().slice(0, 10), y = t.getUTCFullYear(), mo = t.getUTCMonth();
+  if (r === 'week') return [iso(new Date(t.getTime() - t.getUTCDay() * 864e5)), iso(t)];
+  if (r === 'prev') return [iso(new Date(Date.UTC(y, mo - 1, 1))), iso(new Date(Date.UTC(y, mo, 0)))];
+  if (r === 'q') return [iso(new Date(t.getTime() - 90 * 864e5)), iso(t)];
+  if (r === 'year') return [iso(new Date(Date.UTC(y, 0, 1))), iso(t)];
+  return [iso(new Date(Date.UTC(y, mo, 1))), iso(t)];
+}
+const dur = (mins) => { mins = Math.round(+mins || 0); if (mins < 1) return 'أول ما فتح الإرسال'; if (mins < 60) return `بعد ${mins} دقيقة`; const h = Math.floor(mins / 60), m = mins % 60; return `بعد ${h} ساعة${m ? ` و${m} د` : ''}`; };
+const hrs = (h) => { h = +h || 0; return h < 1 ? `${Math.max(1, Math.round(h * 60))} دقيقة` : h < 48 ? `${(+h).toFixed(1).replace('.0', '')} ساعة` : `${Math.round(h / 24)} يوم`; };
+function lbCard(title, sub, list, val){
+  const md = ['🥇','🥈','🥉'];
+  return `<div class="lb"><div class="lb-h">${title}<small>${sub}</small></div>${list.length ? `<ol>${list.map((x, i) => `<li><span class="md">${md[i]}</span><span class="nm"><b>${esc(x.name || '—')}</b><span>${esc(x.dept || '')}</span></span><span class="vl">${val(x)}</span></li>`).join('')}</ol>` : '<div class="none">لسه مفيش بيانات كفاية في الفترة دي</div>'}</div>`;
+}
 async function loadDash(){
-  if (!$('#dMonth').value) $('#dMonth').value = thisMonth();
+  $$('#stRange button').forEach(b => b.classList.toggle('on', b.dataset.r === stRange));
   const box = $('#dashBody'); box.className = 'loading'; box.textContent = 'جارٍ التحميل…';
+  const [f, t] = stDates(stRange);
   try {
-    const d = await rpc('rpt_dashboard', T({ p_month: $('#dMonth').value + '-01' })); const t = d.totals;
+    const d = await rpc('rpt_stats', T({ p_from: f, p_to: t })), k = d.totals, onPct = k.all ? Math.round(k.on_time / k.all * 100) : 0;
     box.className = '';
-    box.innerHTML = `<div class="stats"><div class="stat"><b>${t.all}</b><span>تقارير مُرسلة هذا الشهر</span></div><div class="stat s2"><b>${t.submitted}</b><span>بانتظار الاعتماد</span></div>
-      <div class="stat s3"><b>${t.approved}</b><span>معتمدة</span></div><div class="stat s4"><b>${t.returned}</b><span>مُعادة للتعديل</span></div></div>
-      <div class="grid2"><div class="card"><div class="card-h"><span class="t">الالتزام حسب القسم</span></div><div class="card-b">${d.by_dept.length ? `<table class="tbl"><thead><tr><th>القسم</th><th>أرسلوا تقاريرهم</th><th>بانتظار الاعتماد</th></tr></thead><tbody>` +
+    box.innerHTML = `<div class="muted" style="margin:-6px 0 12px;font-size:12.5px">الفترة: من ${esc(fmtDate(isoToDate(f), 'greg'))} إلى ${esc(fmtDate(isoToDate(t), 'greg'))} · موعد الإرسال: ${WDAYS[WIN.day]} ${fmt12(WIN.from)} – ${fmt12(WIN.to)}</div>
+      <div class="stats s6"><div class="stat"><b>${k.all}</b><span>تقارير مُرسلة</span></div>
+        <div class="stat s3"><b>${onPct}%</b><span>في الموعد</span><small>${k.on_time} تقرير</small></div>
+        <div class="stat s4"><b>${k.late}</b><span>متأخرة</span></div>
+        <div class="stat s3"><b>${k.approved}</b><span>معتمدة</span></div>
+        <div class="stat s2"><b>${k.pending}</b><span>بانتظار الاعتماد</span></div>
+        <div class="stat"><b style="font-size:24px">${k.avg_review_h == null ? '—' : hrs(k.avg_review_h)}</b><span>متوسط وقت الاعتماد</span></div></div>
+      <div class="lbs">
+        ${lbCard('⚡ أسرع 3 في رفع التقرير', 'أول من يرسل بعد فتح موعد الإرسال', d.fast_submit, x => dur(x.mins))}
+        ${lbCard('✅ أبكر 3 اتعتمدت تقاريرهم', 'من فتح الإرسال لحد الاعتماد', d.early_approved, x => 'خلال ' + hrs(x.hours))}
+        ${lbCard('🏅 الأكثر التزاماً بالموعد', 'أكتر تقارير في الموعد وأقل تأخير', d.committed, x => `${x.on_time} في الموعد${x.late ? ` · ${x.late} متأخر` : ''}`)}
+        ${lbCard('⏱ أسرع المراجعين في الاعتماد', 'متوسط الوقت من الإرسال للاعتماد', d.fast_review, x => hrs(x.hours))}
+      </div>
+      <div class="card" style="margin-bottom:18px"><div class="card-h"><span class="t">الإحصائيات حسب القسم</span></div><div class="card-b tblw">${d.by_dept.length ? `<table class="tbl" style="min-width:820px"><thead><tr><th>القسم</th><th>نسبة الإرسال</th><th>أرسلوا</th><th>في الموعد</th><th>متأخر</th><th>معتمد</th><th>مُعاد</th><th>بانتظار</th><th>وقت الاعتماد</th></tr></thead><tbody>` +
         d.by_dept.map(x => { const p = x.staff ? Math.round(x.submitters / x.staff * 100) : 0; const c = p >= 100 ? '#1e8a5a' : p >= 60 ? '#b8963a' : '#c0392b';
-          return `<tr><td><b>${esc(x.name)}</b></td><td><div class="prog"><span class="bar"><i style="width:${Math.min(100,p)}%;background:${c}"></i></span><b style="color:${c};min-width:70px">${x.submitters} من ${x.staff}</b></div></td><td>${x.pending}</td></tr>`; }).join('') + `</tbody></table>` : '<div class="empty">لا توجد أقسام</div>'}</div></div>
-      <div class="card"><div class="card-h"><span class="t">لم يرسلوا تقريراً هذا الشهر (${d.missing.length})</span></div><div class="card-b">${d.missing.length ? `<table class="tbl"><tbody>` +
-        d.missing.map(x => `<tr><td><b>${esc(x.name)}</b><div class="muted">${esc(x.job||'')}</div></td><td class="muted">${esc(x.dept_name||'—')}</td></tr>`).join('') + `</tbody></table>` : '<div class="empty">الجميع أرسل تقريره ✓</div>'}</div></div></div>`;
+          return `<tr><td><b>${esc(x.name)}</b><div class="muted">${x.staff} موظف</div></td><td style="min-width:150px"><div class="prog"><span class="bar"><i style="width:${Math.min(100, p)}%;background:${c}"></i></span><b style="color:${c}">${p}%</b></div></td>
+            <td>${x.submitters} / ${x.staff}</td><td style="color:#1e8a5a;font-weight:700">${x.on_time}</td><td style="color:#b23a2c;font-weight:700">${x.late || 0}</td><td>${x.approved}</td><td>${x.returned}</td><td>${x.pending}</td><td class="muted">${x.avg_review_h == null ? '—' : hrs(x.avg_review_h)}</td></tr>`; }).join('') + `</tbody></table>` : '<div class="empty">لا توجد أقسام</div>'}</div></div>
+      <div class="card"><div class="card-h"><span class="t">لم يرسلوا أي تقرير في الفترة دي (${d.missing.length})</span></div><div class="card-b">${d.missing.length ? `<table class="tbl"><thead><tr><th>الموظف</th><th>القسم</th></tr></thead><tbody>` +
+        d.missing.map(x => `<tr><td><b>${esc(x.name)}</b><div class="muted">${esc(x.job || '')}</div></td><td class="muted">${esc(x.dept_name || '—')}</td></tr>`).join('') + `</tbody></table>` : '<div class="empty">الكل أرسل 👏</div>'}</div></div>`;
   } catch (e) { box.className = 'empty'; box.textContent = errText(e); }
 }
-$('#dMonth').addEventListener('change', loadDash);
+$('#stRange').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; stRange = b.dataset.r; loadDash(); });
+
+
+/* ---------------- settings (admin) ---------------- */
+const WA_TPLS = [
+  ['wa_tpl_reminder', 'تذكير يوم الإرسال', 'يوصل للي لسه مارفعش تقريره قبل نهاية الموعد', 'السلام عليكم {{1}}، نذكّرك برفع تقريرك الأسبوعي على منصة التقارير قبل الساعة {{2}} اليوم. جزاك الله خيراً.', '{{1}} اسم الموظف · {{2}} ساعة نهاية الموعد'],
+  ['wa_tpl_approved', 'تم اعتماد التقرير', 'يوصل للموظف أول ما مديره يعتمد التقرير', 'مرحباً {{1}}، تم اعتماد تقريرك «{{2}}» ✅ شكراً لجهودك.', '{{1}} اسم الموظف · {{2}} عنوان التقرير'],
+  ['wa_tpl_returned', 'التقرير راجع للتعديل', 'يوصل للموظف لما التقرير يترجع له بملاحظة', 'مرحباً {{1}}، أُعيد تقريرك «{{2}}» للتعديل. ملاحظة المراجِع: {{3}} — يرجى التعديل وإعادة الإرسال.', '{{1}} اسم الموظف · {{2}} عنوان التقرير · {{3}} الملاحظة']];
+const WA_ST = { sent:'اتبعتت', queued:'في الطريق', failed:'فشلت', error:'خطأ', skipped:'اتلغت' };
+const WA_DT = { not_configured:'إعدادات واتساب ناقصة', no_phone:'مفيش رقم جوال للموظف', no_template:'اسم القالب فاضي' };
+const WA_KIND = { reminder:'تذكير', approved:'اعتماد', returned:'إعادة', test:'تجربة' };
+let ST = null;
+async function loadSettings(){
+  const box = $('#setBody'); box.className = 'loading'; box.textContent = 'جارٍ التحميل…';
+  try { ST = await rpc('rpt_admin_settings', T()); box.className = ''; drawSettings(); } catch (e) { box.className = 'empty'; box.textContent = errText(e); }
+}
+function drawSettings(){
+  const x = ST, cov = x.phones.all ? Math.round(x.phones.with / x.phones.all * 100) : 0, me = S.user.phone;
+  $('#setBody').innerHTML = `<div class="set-grid">
+  <div>
+    <div class="card"><div class="card-h"><span class="t">📅 موعد رفع التقارير للاعتماد</span></div><div class="card-b">
+      <div class="set-note">الموظف يقدر يجهّز تقريره ويعدّل فيه طول الأسبوع، لكن زر «إرسال للإدارة» بيفتح بس في اليوم والوقت ده. اللي يرسل بعد الموعد التقرير بيوصل عادي ويتعلّم <span class="st late">متأخر</span> ويظهر في الإحصائيات.</div>
+      <div class="set-row" style="margin-top:12px">
+        <div class="fld"><label>اليوم</label><select class="inp" id="sDay">${WDAYS.map((d, i) => `<option value="${i}" ${i === x.win_day ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
+        <div class="fld"><label>من الساعة</label><input type="time" class="inp" id="sFrom" value="${esc(x.win_from || '08:00')}"></div>
+        <div class="fld"><label>إلى الساعة</label><input type="time" class="inp" id="sTo" value="${esc(x.win_to || '14:00')}"></div>
+      </div>
+      <div class="set-note" id="sWinTxt"></div>
+      <button class="btn btn-blue" id="sSaveWin" style="margin-top:10px">حفظ الموعد</button>
+    </div></div>
+    <div class="card"><div class="card-h"><span class="t">📱 أرقام جوالات الموظفين</span></div><div class="card-b">
+      <div class="cover"><b>${x.phones.with} من ${x.phones.all}</b> موظف عندهم رقم جوال<span class="bar"><i style="width:${cov}%;background:${cov >= 100 ? '#1e8a5a' : '#b8963a'}"></i></span><b>${cov}%</b></div>
+      <div class="set-note">التنبيهات بتوصل بس للي عنده رقم. الأرقام بتتضاف من صفحة «الموظفون والأقسام» (عمود الجوال). اكتب الرقم بأي شكل: 05xxxxxxxx أو 9665xxxxxxxx.</div>
+      <button class="btn btn-ghost btn-sm" data-goadmin style="margin-top:8px">👥 فتح الموظفون والأقسام</button>
+    </div></div>
+    <div class="card"><div class="card-h"><span class="t">🧾 سجل رسائل واتساب</span><button class="btn btn-ghost btn-sm" id="sLogR">↻ تحديث</button></div><div class="card-b tblw">
+      ${x.log.length ? `<table class="tbl" style="min-width:520px"><thead><tr><th>الوقت</th><th>الموظف</th><th>النوع</th><th>الحالة</th></tr></thead><tbody>${x.log.map(l => `<tr><td class="muted">${esc(fmtDT(l.at))}</td><td><b>${esc(l.name || '—')}</b><div class="muted" dir="ltr" style="text-align:right">${esc(l.phone || '')}</div></td><td>${WA_KIND[l.kind] || esc(l.kind)}</td>
+        <td><span class="pill ${esc(l.status)}">${WA_ST[l.status] || esc(l.status)}</span>${l.detail ? `<div class="muted" style="font-size:11.5px;max-width:220px">${esc(WA_DT[l.detail] || l.detail)}</div>` : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">لسه مفيش رسائل</div>'}
+    </div></div>
+  </div>
+  <div>
+    <div class="card"><div class="card-h"><span class="t">💬 تنبيهات واتساب — WhatsApp Cloud API</span><label class="sw" title="تشغيل/إيقاف التنبيهات"><input type="checkbox" id="sWaOn" ${x.wa_enabled ? 'checked' : ''}><span></span></label></div><div class="card-b">
+      <div class="set-note">المنصة بتبعت تلقائياً: <b>تذكير يوم الإرسال</b> للي لسه مارفعش، و<b>إشعار للموظف</b> لما تقريره يتعتمد أو يترجع. الرسائل بتطلع من السيرفر، والمفتاح محفوظ في قاعدة البيانات ومش بيظهر لأي حد.</div>
+      <details class="guide" style="margin:10px 0"><summary>إزاي أجيب البيانات دي من Meta؟</summary><ol>
+        <li>من <b>developers.facebook.com</b> اعمل تطبيق من نوع Business وضيف له منتج <b>WhatsApp</b> واربطه بحساب واتساب للأعمال ورقم الجمعية.</li>
+        <li>من <b>WhatsApp ← API Setup</b> انسخ <b>Phone number ID</b> (رقم طويل).</li>
+        <li>من <b>Business Settings ← System users</b> اعمل مستخدم نظام، وأدّيله صلاحية <b>whatsapp_business_messaging</b> على التطبيق، واعمل <b>Access token</b> دائم.</li>
+        <li>من <b>WhatsApp Manager ← Message templates</b> اعمل القوالب الـ3 اللي تحت بالنص ده (الفئة: Utility، اللغة: Arabic) واستنى موافقة Meta.</li>
+        <li>حط البيانات هنا، فعّل الزر فوق، واحفظ، وجرّب رسالة.</li></ol></details>
+      <div class="set-row" style="grid-template-columns:2fr 1fr 1fr">
+        <div class="fld"><label>Phone number ID</label><input class="inp" id="sPid" dir="ltr" inputmode="numeric" value="${esc(x.wa_phone_id || '')}" placeholder="123456789012345"></div>
+        <div class="fld"><label>إصدار الـAPI</label><input class="inp" id="sVer" dir="ltr" value="${esc(x.wa_version || 'v21.0')}"></div>
+        <div class="fld"><label>كود اللغة</label><input class="inp" id="sLang" dir="ltr" value="${esc(x.wa_lang || 'ar')}"></div>
+      </div>
+      <div class="fld"><label>Access token</label><div class="tok"><input class="inp" id="sTok" type="password" autocomplete="off" placeholder="${x.has_token ? 'محفوظ ••••' + esc(x.token_tail) + ' — اكتب توكن جديد لو عاوز تغيّره' : 'الصق التوكن هنا'}">${x.has_token ? '<button class="btn btn-ghost btn-sm" id="sTokDel" title="حذف التوكن المحفوظ">🗑</button>' : ''}</div></div>
+      <div class="fld"><label>التذكير قبل نهاية الموعد بـ (دقيقة)</label><input type="number" class="inp" id="sRem" min="10" max="600" step="10" value="${x.wa_remind_min}"></div>
+      <div class="set-sec">قوالب الرسائل (لازم تتعمل بنفس الأسماء في Meta)</div>
+      ${WA_TPLS.map(([k, t, d, body, vars]) => `<div class="tplbox"><div class="hd"><b>${t}</b><input class="inp" data-tpl="${k}" value="${esc(x[k] || '')}" style="width:170px"></div>
+        <div class="set-note" style="margin-bottom:6px">${d}</div><div class="body">${esc(body)}</div><div class="hd" style="margin:6px 0 0"><span class="set-note" style="flex:1">${vars}</span><button class="btn btn-ghost btn-sm" data-copy="${esc(body)}">نسخ النص</button></div></div>`).join('')}
+      <button class="btn btn-blue" id="sSaveWa">حفظ إعدادات واتساب</button>
+      <div class="set-sec">رسالة تجريبية</div>
+      <div class="set-note">${me ? `هتوصل على جوالك <span dir="ltr">${esc(me)}</span>. قالب <b>hello_world</b> جاهز في أي حساب جديد على Meta.` : '⚠ ضيف رقم جوالك الأول في «الموظفون والأقسام» عشان توصلك الرسالة التجريبية.'}</div>
+      <div class="tok" style="margin-top:8px"><input class="inp" id="sTestTpl" value="hello_world"><button class="btn btn-gold" id="sTest" ${me ? '' : 'disabled'}>إرسال تجربة</button></div>
+    </div></div>
+  </div></div>`;
+  const winTxt = () => { $('#sWinTxt').innerHTML = `الإرسال هيكون كل <b>${WDAYS[+$('#sDay').value]}</b> من <b>${fmt12($('#sFrom').value)}</b> إلى <b>${fmt12($('#sTo').value)}</b> بتوقيت السعودية.`; };
+  winTxt(); ['#sDay','#sFrom','#sTo'].forEach(q => $(q).addEventListener('input', winTxt));
+}
+async function saveSettings(data, msg){
+  try { busy(true, 'جارٍ الحفظ…'); ST = await rpc('rpt_admin_save_settings', T({ p_data: data })); busy(false); toast(msg); drawSettings(); await loadWin(); }
+  catch (e) { busy(false); toast(errText(e), true); }
+}
+$('#setBody').addEventListener('click', async (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'sSaveWin') return saveSettings({ win_day: +$('#sDay').value, win_from: $('#sFrom').value, win_to: $('#sTo').value }, 'تم حفظ موعد الإرسال ✓');
+  if (t.id === 'sSaveWa') { const d = { wa_enabled: $('#sWaOn').checked, wa_phone_id: toLatin($('#sPid').value).trim(), wa_version: $('#sVer').value.trim(), wa_lang: $('#sLang').value.trim(), wa_remind_min: +$('#sRem').value || 60 };
+    $$('[data-tpl]').forEach(i => d[i.dataset.tpl] = i.value.trim()); const tk = $('#sTok').value.trim(); if (tk) d.wa_token = tk;
+    if (d.wa_enabled && (!d.wa_phone_id || (!tk && !ST.has_token))) return toast('عشان تفعّل التنبيهات حط Phone number ID والـAccess token', true);
+    return saveSettings(d, 'تم حفظ إعدادات واتساب ✓'); }
+  if (t.id === 'sTokDel') { if (!confirm('حذف التوكن المحفوظ؟ التنبيهات هتقف لحد ما تحط توكن جديد.')) return; return saveSettings({ wa_clear_token: true, wa_enabled: false }, 'تم حذف التوكن'); }
+  if (t.id === 'sTest') { try { busy(true, 'جارٍ الإرسال…'); const r = await rpc('rpt_admin_wa_test', T({ p_template: $('#sTestTpl').value.trim(), p_lang: '' })); busy(false);
+      toast(r.request_id ? 'اتبعتت — شوف جوالك، والنتيجة هتظهر في السجل خلال ثواني' : 'ماتبعتتش — شوف السجل', !r.request_id); setTimeout(loadSettings, 4000); } catch (er) { busy(false); toast(errText(er), true); } return; }
+  if (t.id === 'sLogR') return loadSettings();
+  if (t.dataset.goadmin !== undefined) return go('admin');
+  if (t.dataset.copy) { try { await navigator.clipboard.writeText(t.dataset.copy); toast('تم نسخ النص ✓'); } catch (er) { toast('انسخ النص يدوياً', true); } }
+});
 
 /* ---------------- admin ---------------- */
 let AD = { departments: [], users: [] };
@@ -32813,7 +33027,7 @@ function drawAdmin(){
   const ROLE_ORDER = { manager:0, admin:1, employee:2 };
   const groups = AD.departments.map(d => ({ id:d.id, name:d.name, list: users.filter(u => u.dept_id === d.id) }));
   groups.push({ id:null, name:'بدون قسم', list: users.filter(u => !AD.departments.some(d => d.id === u.dept_id)) });
-  const row = (u) => `<tr data-u="${u.id}" style="${u.active?'':'opacity:.55'}"><td><input class="inp" data-k="name" value="${esc(u.name)}"></td><td><input class="inp" data-k="job" value="${esc(u.job||'')}"></td>
+  const row = (u) => `<tr data-u="${u.id}" style="${u.active?'':'opacity:.55'}"><td><input class="inp" data-k="name" value="${esc(u.name)}"></td><td><input class="inp" data-k="job" value="${esc(u.job||'')}"></td><td><input class="inp" data-k="phone" value="${esc(u.phone || '')}" placeholder="05xxxxxxxx" inputmode="tel" dir="ltr" style="min-width:120px"></td>
       <td><select class="inp" data-k="dept_id">${deptOpts(u.dept_id)}</select></td><td><select class="inp" data-k="role">${Object.entries(ROLES).map(([k,v]) => `<option value="${k}" ${u.role===k?'selected':''}>${v}</option>`).join('')}</select></td>
       <td>${u.role === 'admin' ? '<span class="st approved" title="حساب مسؤول المنصة لا يمكن إيقافه">دائماً نشط</span>' : `<label class="sw"><input type="checkbox" data-k="active" ${u.active?'checked':''}><span></span></label>`}</td><td class="muted">${u.last_login ? esc(fmtDT(u.last_login)) : 'لم يدخل بعد'}</td>
       <td style="white-space:nowrap"><button class="btn btn-blue btn-sm" data-save disabled>حفظ</button> <button class="btn btn-ghost btn-sm" data-reset>كود جديد</button></td></tr>`;
@@ -32822,7 +33036,7 @@ function drawAdmin(){
       g.list.sort((x, y) => (ROLE_ORDER[x.role] - ROLE_ORDER[y.role]) || x.name.localeCompare(y.name, 'ar'));
       const mgr = g.list.filter(u => u.role === 'manager').map(u => u.name);
       return `<div class="dgroup"><div class="dgroup-h"><h3>${esc(g.name)}</h3><span class="cnt">${g.list.length} ${g.list.length === 1 ? 'موظف' : g.list.length === 2 ? 'موظفان' : g.list.length <= 10 ? 'موظفين' : 'موظفاً'}</span>${mgr.length ? `<span class="mgr">مدير القسم: ${esc(mgr.join('، '))}</span>` : ''}</div>
-      <table class="tbl" style="min-width:860px"><thead><tr><th>الاسم</th><th>المسمى الوظيفي</th><th>القسم</th><th>الصلاحية</th><th>نشط</th><th>آخر دخول</th><th style="width:190px"></th></tr></thead><tbody>${g.list.map(row).join('')}</tbody></table></div>`;
+      <table class="tbl" style="min-width:1000px"><thead><tr><th>الاسم</th><th>المسمى الوظيفي</th><th>الجوال</th><th>القسم</th><th>الصلاحية</th><th>نشط</th><th>آخر دخول</th><th style="width:190px"></th></tr></thead><tbody>${g.list.map(row).join('')}</tbody></table></div>`;
     }).join('')
     : '<div class="empty">لا يوجد موظفون</div>';
   $('#deptBox').innerHTML = AD.departments.map(d => `<div class="dept-row" data-d="${d.id}"><input class="inp" value="${esc(d.name)}"><span class="cnt">${d.staff} موظف</span>
@@ -32843,7 +33057,7 @@ $('#usersBox').addEventListener('change', e => { const tr = e.target.closest('tr
 $('#usersBox').addEventListener('click', async e => {
   const tr = e.target.closest('tr[data-u]'); if (!tr) return; const id = tr.dataset.u; const u = AD.users.find(x => x.id === id);
   if (e.target.closest('[data-save]')) {
-    const data = { name: $('[data-k="name"]', tr).value, job: $('[data-k="job"]', tr).value, dept_id: $('[data-k="dept_id"]', tr).value, role: $('[data-k="role"]', tr).value, active: $('[data-k="role"]', tr).value === 'admin' || !$('[data-k="active"]', tr) || $('[data-k="active"]', tr).checked };
+    const data = { name: $('[data-k="name"]', tr).value, job: $('[data-k="job"]', tr).value, phone: toLatin($('[data-k="phone"]', tr).value).trim(), dept_id: $('[data-k="dept_id"]', tr).value, role: $('[data-k="role"]', tr).value, active: $('[data-k="role"]', tr).value === 'admin' || !$('[data-k="active"]', tr) || $('[data-k="active"]', tr).checked };
     try { await rpc('rpt_admin_save_user', T({ p_id: id, p_data: data })); toast('تم حفظ بيانات الموظف ✓'); if (id === S.user.id) { S.user = await rpc('rpt_me', T()); } loadAdmin(); } catch (er) { toast(errText(er), true); }
   }
   if (e.target.closest('[data-reset]')) {
@@ -32852,9 +33066,9 @@ $('#usersBox').addEventListener('click', async e => {
   }
 });
 $('#nAdd').onclick = async () => {
-  const data = { name: $('#nName').value.trim(), job: $('#nJob').value.trim(), dept_id: $('#nDept').value, role: $('#nRole').value, active: true };
+  const data = { name: $('#nName').value.trim(), job: $('#nJob').value.trim(), phone: toLatin($('#nPhone').value).trim(), dept_id: $('#nDept').value, role: $('#nRole').value, active: true };
   if (!data.name) { toast('اكتب اسم الموظف', true); $('#nName').focus(); return; }
-  try { const r = await rpc('rpt_admin_save_user', T({ p_id: null, p_data: data })); $('#nName').value = ''; $('#nJob').value = ''; showCode(data.name, r.code); loadAdmin(); }
+  try { const r = await rpc('rpt_admin_save_user', T({ p_id: null, p_data: data })); $('#nName').value = ''; $('#nJob').value = ''; $('#nPhone').value = ''; showCode(data.name, r.code); loadAdmin(); }
   catch (er) { toast(errText(er), true); }
 };
 $('#dAdd').onclick = async () => { const n = $('#dNew').value.trim(); if (!n) return;
@@ -33011,7 +33225,7 @@ function cvDraw(){
     : CV.status === 'approved' ? `<div class="banner approved"><b>تم اعتماد التقرير ✓</b> — ${esc(CV.reviewer_name || '')}</div>`
     : CV.status === 'returned' ? `<div class="banner returned"><b>أُعيد التقرير للتعديل</b><div class="note">${esc(CV.review_note || '')}</div></div>`
     : (!CV.sections.length ? `<div class="banner smart"><b>✏️ اكتب على الورقة مباشرة.</b> اكتب العنوان فوق، ثم اضغط «+ إضافة قسم جديد» واختار جدول أو نقاط أو فقرة. استخدم شريط الأدوات للتنسيق، و🎤 للإملاء بالصوت.</div>` : '');
-  cvPaintSheet();
+  cvPaintSheet(); paintWin();
 }
 function cvCollect(){
   CV.title = $('#shTitle').textContent.trim();
@@ -33205,6 +33419,7 @@ function cvBind(){
   $('#cvSubmit').onclick = async () => {
     cvCollect(); if (!CV.sections.some(filled)) return toast('اكتب محتوى في قسم واحد على الأقل', true);
     if (!confirm('إرسال التقرير للإدارة؟')) return;
+    { const ws = winState(CV); if (ws.st === 'early') { toast('الإرسال للاعتماد يفتح ' + dayTxt(ws.due) + ' الساعة ' + fmt12(WIN.from), true); return; } }
     busy(true, 'جارٍ الإرسال…'); try { cvDirty = true; await cvFlush(); const r = await rpc('rpt_submit_report', T({ p_id: CV.id })); CV.status = r.status; CV.submitted_at = r.submitted_at; busy(false); toast('تم إرسال التقرير للإدارة ✓'); go('mine'); }
     catch (e) { busy(false); toast(errText(e), true); }
   };
@@ -33267,6 +33482,7 @@ function show(id){ ['login','app'].forEach(x => $('#'+x).classList.toggle('hidde
 function enter(user){
   S.user = user; $('#uName').textContent = user.name; $('#uDept').textContent = (user.dept_name || '') + ' · ' + ROLES[user.role];
   $('#uAv').textContent = (user.name.trim()[0] || '؟'); show('app'); view = null;
+  loadWin().then(() => { paintWin(); if (view === 'mine') mineWinCard(); });
   go(['manager','admin'].includes(user.role) ? 'review' : 'mine');
 }
 function endSession(){ S = { token:null, user:null }; ls.del('rpt_token'); M = null; dirty = false; $('#code').value = ''; show('login'); }
