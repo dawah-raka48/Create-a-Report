@@ -249,7 +249,7 @@ fieldset#edfs:disabled .add,fieldset#edfs:disabled .x,fieldset#edfs:disabled .ad
 .kind:hover{border-color:var(--gold);background:#fffdf7}.kind b{font-size:26px;color:var(--blue);line-height:1}.kind span{font-weight:700;color:var(--blue)}.kind small{font-size:11.5px;color:var(--muted)}
 .stepper{display:flex;align-items:center;gap:10px}.stepper button{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--blue)}
 .stepper b{font:700 22px Taj;color:var(--blue);min-width:34px;text-align:center}
-.colnames{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.colnames{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.cn{display:flex;flex-direction:column;gap:4px}.cn-k{display:flex;gap:3px}.cn-k button{flex:1;border:1px solid var(--line);background:#fff;border-radius:7px;font:600 11px Taj;padding:4px 2px;cursor:pointer;color:var(--muted);white-space:nowrap}.cn-k button.on{background:var(--blue);border-color:var(--blue);color:#fff}.small{font-size:12px;margin-top:6px}
 .opt-l{display:flex;gap:8px;align-items:center;font-size:13.5px;margin:6px 0;cursor:pointer}
 .wiz-prev{margin:12px 0;max-height:190px;overflow:auto}
 .wiz-prev table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}.wiz-prev th{background:var(--blue);color:#fff;padding:5px;border:1px solid var(--blue)}.wiz-prev td{border:1px solid #e9ddb6;height:24px}
@@ -257,6 +257,13 @@ fieldset#edfs:disabled .add,fieldset#edfs:disabled .x,fieldset#edfs:disabled .ad
 @media (max-width:700px){.kinds{grid-template-columns:1fr 1fr}.cv-top{top:0;position:relative}}
 
 .b-li .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);margin:9px 6px 0}
+
+.rbody td.n,.b-rt td.n{text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+.rbody td.n.bad{box-shadow:inset 0 0 0 2px #e5a39b;background:#fff4f2!important}
+.rbody td.rs,.b-rt td.rs{text-align:center;color:var(--blue);font-weight:700;background:#f6f1e1!important;direction:ltr}
+.rbody tfoot td,.b-rt.ft td{background:#f3e7c4!important;color:var(--blue);font-weight:800;text-align:center;border-color:#e3d29e;user-select:none}
+.rbody tfoot td.tl,.b-rt.ft td.tl{text-align:right}.rbody tfoot td.tot,.b-rt.ft td.tot{direction:ltr}
+.wiz-prev td.n,.wiz-prev td.rs{text-align:center}.wiz-prev tfoot td{background:#f3e7c4;font-weight:700;color:var(--blue);text-align:center;font-size:11px}.wiz-prev tfoot td.tl{text-align:right}
 
 .mw{position:relative;display:block;flex:1;min-width:0}.mw>.inp{padding-left:40px}
 .mic{position:absolute;left:5px;top:5px;width:30px;height:30px;border:0;border-radius:50%;background:var(--soft);color:var(--blue);cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -31828,11 +31835,12 @@ MAX: 9026 };
           if (b.t === 'p') body.push(para(richRuns(b.runs), { align: b.align === 'center' ? AlignmentType.CENTER : b.align === 'left' ? AlignmentType.LEFT : undefined }));
           if (b.t === 'li') body.push(para([run(b.n ? `${b.n} -  ` : '•  ', { color: GOLD, bold: true }), ...richRuns(b.runs)], { indent: { start: 240 } }));
           if (b.t === 'table') {
-            const ws = b.types.map((t) => t === 'num' ? .45 : t === 'check' ? .75 : 2), tot = ws.reduce((x, y) => x + y, 0) || 1;
+            const ws = b.types.map((t) => t === 'num' ? .45 : t === 'check' ? .75 : /sum/.test(t) ? 1 : 2), tot = ws.reduce((x, y) => x + y, 0) || 1;
             const widths = ws.map((w) => Math.max(3, Math.round(w / tot * 100)));
             const hr = new TableRow({ tableHeader: true, children: b.head.map((h, i) => cell(para(richRuns(h, { size: 19, bold: true, color: 'FFFFFF' }), { align: AlignmentType.CENTER, before: 0, after: 0, line: 240 }), { fill: BLUE, w: widths[i] })) });
-            const dr = b.rows.map((r, ri) => new TableRow({ cantSplit: true, children: r.map((c, i) => cell(para(richRuns(c, { size: b.types[i] === 'check' ? 22 : 19, bold: !!b.types[i], color: b.types[i] === 'check' ? '1E8A5A' : b.types[i] === 'num' ? BLUE : undefined }),
+            const dr = b.rows.map((r, ri) => new TableRow({ cantSplit: true, children: r.map((c, i) => cell(para(richRuns(c, { size: b.types[i] === 'check' ? 22 : 19, bold: !!b.types[i] && b.types[i] !== 'sum', color: b.types[i] === 'check' ? '1E8A5A' : (b.types[i] === 'num' || b.types[i] === 'rowsum') ? BLUE : undefined }),
               { align: b.types[i] ? AlignmentType.CENTER : undefined, before: 0, after: 0, line: 240 }), { w: widths[i], fill: ri % 2 ? 'FFFFFF' : SOFT })) }));
+            if (b.foot) dr.push(new TableRow({ cantSplit: true, children: b.foot.map((c, i) => cell(para(richRuns(c, { size: 20, bold: true, color: BLUE }), { align: AlignmentType.CENTER, before: 0, after: 0, line: 240 }), { w: widths[i], fill: 'F3E7C4' })) }));
             body.push(new Table({ rows: [hr, ...dr], visuallyRightToLeft: true, width: { size: 100, type: WidthType.PERCENTAGE }, layout: TableLayoutType.FIXED,
               borders: { ...allBorders(line(GOLD_L, 8)), insideHorizontal: line(GOLD_L, 4), insideVertical: line(GOLD_L, 4) } }));
           }
@@ -32110,7 +32118,7 @@ function pct(r){
   return { txt: v + '%', v, color: v >= 100 ? '#1e8a5a' : v >= 75 ? '#b8963a' : '#c0392b' };
 }
 const cellVal = (v) => v === true || (typeof v === 'number') || (typeof v === 'string' && v.trim() !== '');
-const richText = (html) => { const t = document.createElement('template'); t.innerHTML = html || ''; t.content.querySelectorAll('td.num, th').forEach(x => x.remove()); return (t.content.textContent || '').trim(); };
+const richText = (html) => { const t = document.createElement('template'); t.innerHTML = html || ''; t.content.querySelectorAll('td.num, td.rs, th, tfoot').forEach(x => x.remove()); return (t.content.textContent || '').trim(); };
 const filled = (s) => s.kind === 'rich' ? !!richText(s.html) : s.on && (
   s.kind === 'text' || s.kind === 'note' ? (s.text || '').trim() :
   s.kind === 'list' ? (s.items || []).some(i => i.trim()) :
@@ -32906,7 +32914,7 @@ let CV = null, cvTimer = null, cvSaving = null, cvDirty = false, cvRange = null;
 const cvLocked = () => CV && ['submitted', 'approved'].includes(CV.status);
 
 /* ---------- sanitising (content comes from contenteditable and is stored) ---------- */
-const OK_TAGS = new Set(['P','DIV','BR','B','STRONG','I','EM','U','SPAN','FONT','UL','OL','LI','TABLE','THEAD','TBODY','TR','TH','TD']);
+const OK_TAGS = new Set(['P','DIV','BR','B','STRONG','I','EM','U','SPAN','FONT','UL','OL','LI','TABLE','THEAD','TBODY','TFOOT','TR','TH','TD']);
 const OK_STYLE = ['color','background-color','font-size','text-align','font-weight','font-style','text-decoration','text-decoration-line'];
 function cleanNode(n){
   [...n.childNodes].forEach(c => {
@@ -32916,8 +32924,8 @@ function cleanNode(n){
     if (c.tagName === 'FONT') { if (c.getAttribute('color')) keep.style = 'color:' + c.getAttribute('color'); }
     const st = c.getAttribute('style');
     if (st) { const tmp = document.createElement('span'); tmp.setAttribute('style', st); const parts = OK_STYLE.map(p => tmp.style.getPropertyValue(p) ? `${p}:${tmp.style.getPropertyValue(p)}` : '').filter(Boolean); if (parts.length) keep.style = (keep.style ? keep.style + ';' : '') + parts.join(';'); }
-    if (c.tagName === 'TD' && /\b(ck|num)\b/.test(c.className)) keep.class = c.className.match(/\b(ck|num)\b/)[0];
-    if (c.tagName === 'TH' && c.dataset.type) keep['data-type'] = c.dataset.type;
+    if (c.tagName === 'TD' && /\b(ck|num|n|rs|tl|tot)\b/.test(c.className)) keep.class = c.className.match(/\b(ck|num|n|rs|tl|tot)\b/)[0];
+    if (c.tagName === 'TH' && /^(num|check|sum|rowsum)$/.test(c.dataset.type || '')) keep['data-type'] = c.dataset.type;
     if (c.tagName === 'OL' && c.getAttribute('start')) keep.start = String(parseInt(c.getAttribute('start')) || 1);
     if (c.tagName === 'FONT') { const sp = document.createElement('span'); if (keep.style) sp.setAttribute('style', keep.style); sp.append(...c.childNodes); c.replaceWith(sp); cleanNode(sp); return; }
     [...c.attributes].forEach(a => c.removeAttribute(a.name));
@@ -32929,16 +32937,50 @@ function sanitize(html){ const t = document.createElement('template'); t.innerHT
 
 /* ---------- pieces of content ---------- */
 const CHECK_RX = /^(نفذ|لم ينفذ|أنجزت|لم تنجز|أُسندت|أسندت|لم تُسند|لم تسند|تم|لم يتم)$/;
-function tableHTML(rows, cols, names, withNum, withChecks){
+const NUM_RX = /عدد|العدد|كمية|الكمية|مبلغ|المبلغ|ساعات|الساعات|أيام|الأيام|نسبة|درجة|الحضور|المستفيدين|المشاركين|التكلفة|الدقائق/;
+const TOT_RX = /^(المجموع|الإجمالي|الاجمالي|المجموع الكلي)$/;
+const newCell = (t, r) => t === 'num' ? `<td class="num">${r + 1}</td>` : t === 'check' ? '<td class="ck"></td>' : t === 'sum' ? '<td class="n"><br></td>' : t === 'rowsum' ? '<td class="rs"></td>' : '<td><br></td>';
+function tableHTML(rows, cols, names, withNum, withChecks, kinds = []){
   const heads = [];
   if (withNum) heads.push({ l:'م', t:'num' });
-  for (let i = 0; i < cols; i++) { const l = (names[i] || '').trim() || `العمود ${i + 1}`; heads.push({ l, t: CHECK_RX.test(l) ? 'check' : '' }); }
+  for (let i = 0; i < cols; i++) { const l = (names[i] || '').trim() || `العمود ${i + 1}`; heads.push({ l, t: CHECK_RX.test(l) ? 'check' : (kinds[i] || '') }); }
   if (withChecks) heads.push({ l:'نفذ', t:'check' }, { l:'لم ينفذ', t:'check' });
   const th = heads.map(h => `<th${h.t ? ` data-type="${h.t}"` : ''}>${esc(h.l)}</th>`).join('');
   let body = '';
-  for (let r = 0; r < rows; r++) body += '<tr>' + heads.map(h => h.t === 'num' ? `<td class="num">${r + 1}</td>` : h.t === 'check' ? '<td class="ck"></td>' : '<td><br></td>').join('') + '</tr>';
-  return `<table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table>`;
+  for (let r = 0; r < rows; r++) body += '<tr>' + heads.map(h => newCell(h.t, r)).join('') + '</tr>';
+  const t = document.createElement('div'); t.innerHTML = `<table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table>`;
+  cvCalc(t.firstChild); return t.innerHTML;
 }
+
+/* ---------- automatic totals ---------- */
+const toNum = (s) => { s = String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٬,\s]/g, '').replace('٫', '.');
+  if (!s) return null; return /^-?\d+(\.\d+)?$/.test(s) ? +s : NaN; };
+const fmtNum = (v) => (Math.round(v * 100) / 100).toLocaleString('en-US');
+function cvCalc(table){
+  if (!table || !table.tHead) return;
+  const heads = [...table.tHead.rows[0].cells], types = heads.map(h => h.dataset.type || '');
+  const sumCols = types.map((t, i) => t === 'sum' ? i : -1).filter(i => i >= 0);
+  const tb = table.tBodies[0]; if (!tb) return;
+  const colTot = types.map(() => 0), seen = types.map(() => false);
+  [...tb.rows].forEach(tr => {
+    let rowT = 0, rowSeen = false;
+    [...tr.cells].forEach((c, i) => {
+      if (types[i] !== 'sum') return;
+      c.classList.add('n'); c.setAttribute('inputmode', 'decimal');
+      const v = toNum(c.textContent); c.classList.toggle('bad', Number.isNaN(v));
+      if (v !== null && !Number.isNaN(v)) { rowT += v; rowSeen = true; colTot[i] += v; seen[i] = true; }
+    });
+    [...tr.cells].forEach((c, i) => { if (types[i] !== 'rowsum') return; c.className = 'rs'; c.setAttribute('contenteditable', 'false'); c.textContent = rowSeen ? fmtNum(rowT) : '';
+      if (rowSeen) { colTot[i] += rowT; seen[i] = true; } });
+  });
+  let tf = table.tFoot;
+  if (!sumCols.length && !types.includes('rowsum')) { if (tf) tf.remove(); return; }
+  if (!tf) tf = table.createTFoot();
+  const lbl = types.findIndex(t => t !== 'num' && t !== 'sum' && t !== 'rowsum');
+  tf.innerHTML = '<tr>' + types.map((t, i) => (t === 'sum' || t === 'rowsum') ? `<td class="tot">${seen[i] ? fmtNum(colTot[i]) : ''}</td>` : `<td class="tl">${i === lbl ? 'المجموع' : ''}</td>`).join('') + '</tr>';
+  tf.rows[0].setAttribute('contenteditable', 'false');
+}
+const cvCalcAll = () => $$('#sheet .rbody table').forEach(cvCalc);
 const BODY = { table: null, ul: '<ul><li><br></li></ul>', ol: '<ol><li><br></li></ol>', p: '<p><br></p>' };
 
 /* ---------- sheet ---------- */
@@ -32971,6 +33013,7 @@ function cvDraw(){
   $('#shSecs').innerHTML = CV.sections.map(secHTML).join('');
   const ro = cvLocked();
   $$('#sheet [contenteditable]').forEach(e => e.contentEditable = ro ? 'false' : 'true');
+  cvCalcAll();
   $('#shAdd').classList.toggle('hidden', ro); $('#tb').classList.toggle('off', ro);
   $('#cvSubmit').classList.toggle('hidden', ro);
   $('#cvSubmit').textContent = CV.status === 'returned' ? 'إعادة الإرسال ➤' : 'إرسال للإدارة ➤';
@@ -33014,8 +33057,8 @@ function sectionWizard(){
   if (cvLocked()) return;
   const sugg = ['الإنجازات', 'الأعمال المنفذة', 'الأعمال المخطط لها للأسبوع القادم', 'البرامج والأنشطة', 'التحديات', 'التوصيات', 'ملاحظات'];
   const m = document.createElement('div'); m.className = 'modal';
-  const st = { step:1, title:'', kind:'', rows:5, cols:3, names:['البند','العدد','ملاحظات'], num:true, checks:false };
-  const prevHTML = () => tableHTML(Math.min(st.rows, 3), st.cols, st.names, st.num, st.checks) + (st.rows > 3 ? `<div class="muted">… و${st.rows - 3} صفوف كمان</div>` : '');
+  const st = { step:1, title:'', kind:'', rows:5, cols:3, names:['البند','العدد','ملاحظات'], kinds:['','sum',''], num:true, checks:false };
+  const prevHTML = () => tableHTML(Math.min(st.rows, 3), st.cols, st.names, st.num, st.checks, st.kinds) + (st.rows > 3 ? `<div class="muted">… و${st.rows - 3} صفوف كمان</div>` : '');
   const drawPrev = () => { const p = $('#wzPrev', m); if (p) p.innerHTML = prevHTML(); };
   const draw = () => {
     let h = `<div class="box wide wiz"><div class="wiz-steps">${[1,2,3].map(i => `<span class="${st.step >= i ? 'on' : ''}">${i}</span>`).join('<i></i>')}</div>`;
@@ -33031,7 +33074,9 @@ function sectionWizard(){
     if (st.step === 3) h += `<h3>شكل الجدول</h3><div class="row2">
         <div class="fld"><label>عدد الصفوف</label><div class="stepper"><button type="button" data-n="rows" data-d="-1">−</button><b>${st.rows}</b><button type="button" data-n="rows" data-d="1">+</button></div></div>
         <div class="fld"><label>عدد الأعمدة</label><div class="stepper"><button type="button" data-n="cols" data-d="-1">−</button><b>${st.cols}</b><button type="button" data-n="cols" data-d="1">+</button></div></div></div>
-      <div class="fld"><label>أسماء الأعمدة</label><div class="colnames">${Array.from({ length: st.cols }, (_, i) => `<input class="inp" data-cn="${i}" value="${esc(st.names[i] || '')}" placeholder="العمود ${i + 1}">`).join('')}</div></div>
+      <div class="fld"><label>أسماء الأعمدة ونوع كل عمود</label><div class="colnames">${Array.from({ length: st.cols }, (_, i) => `<div class="cn"><input class="inp" data-cn="${i}" value="${esc(st.names[i] || '')}" placeholder="العمود ${i + 1}">
+        <div class="cn-k">${[['', 'نص'], ['sum', '🔢 أرقام'], ['rowsum', 'Σ مجموع الصف']].map(([k, l]) => `<button type="button" data-ck="${i}" data-kv="${k}" class="${(st.kinds[i] || '') === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>`).join('')}</div>
+        <div class="muted small">«أرقام»: تتجمع تلقائياً في صف «المجموع» تحت الجدول. «مجموع الصف»: يجمع أعمدة الأرقام في نفس الصف.</div></div>
       <label class="opt-l"><input type="checkbox" id="wzNum" ${st.num ? 'checked' : ''}> عمود ترقيم «م» في البداية</label>
       <label class="opt-l"><input type="checkbox" id="wzChk" ${st.checks ? 'checked' : ''}> عمودين «نفذ» و«لم ينفذ» في الآخر (تعليم بضغطة)</label>
       <div class="wiz-prev" id="wzPrev">${prevHTML()}</div>
@@ -33041,17 +33086,21 @@ function sectionWizard(){
   };
   const finish = () => {
     stopMic();
-    const id = 's' + Date.now(), html = st.kind === 'table' ? tableHTML(st.rows, st.cols, st.names, st.num, st.checks) : BODY[st.kind];
+    const id = 's' + Date.now(), html = st.kind === 'table' ? tableHTML(st.rows, st.cols, st.names, st.num, st.checks, st.kinds) : BODY[st.kind];
     $('#shSecs').insertAdjacentHTML('beforeend', secHTML({ id, heading: st.title, html }));
     m.remove(); $('#cvBanner').innerHTML = '';
     const el = $(`#shSecs .rsec[data-id="${id}"] .rbody`);
-    const first = el.querySelector('tbody td:not(.num):not(.ck), li, p') || el;
+    cvCalcAll(); const first = el.querySelector('tbody td:not(.num):not(.ck):not(.rs), li, p') || el;
     placeCaret(first); el.scrollIntoView({ block:'center', behavior:'smooth' }); cvChanged();
   };
-  m.addEventListener('input', (e) => { if (e.target.id === 'wzT') st.title = e.target.value; if (e.target.dataset.cn !== undefined) { st.names[+e.target.dataset.cn] = e.target.value; drawPrev(); } });
+  m.addEventListener('input', (e) => { if (e.target.id === 'wzT') st.title = e.target.value; if (e.target.dataset.cn !== undefined) { const i = +e.target.dataset.cn, v = e.target.value; st.names[i] = v;
+      const auto = TOT_RX.test(v.trim()) ? 'rowsum' : NUM_RX.test(v) ? 'sum' : null;   // guess the kind from the name, user can change it
+      if (auto && !st.kinds['_t' + i]) { st.kinds[i] = auto; $$(`[data-ck="${i}"]`, m).forEach(b => b.classList.toggle('on', b.dataset.kv === auto)); }
+      drawPrev(); } });
   m.addEventListener('change', (e) => { if (e.target.id === 'wzNum') { st.num = e.target.checked; drawPrev(); } if (e.target.id === 'wzChk') { st.checks = e.target.checked; drawPrev(); } });
   m.addEventListener('keydown', (e) => { if (e.key === 'Enter' && st.step === 1) { e.preventDefault(); m.querySelector('[data-w="next"]').click(); } });
   m.addEventListener('click', (e) => {
+    const ckb = e.target.closest('[data-ck]'); if (ckb) { const i = +ckb.dataset.ck; st.kinds[i] = ckb.dataset.kv; st.kinds['_t' + i] = true; $$(`[data-ck="${i}"]`, m).forEach(b => b.classList.toggle('on', b === ckb)); drawPrev(); return; }
     const sg = e.target.closest('[data-sg]'); if (sg) { st.title = sg.dataset.sg; $('#wzT', m).value = st.title; return; }
     const w = e.target.closest('[data-w]'), k = e.target.closest('[data-k]'), n = e.target.closest('[data-n]');
     if (n) { st[n.dataset.n] = Math.max(1, Math.min(n.dataset.n === 'rows' ? 40 : 8, st[n.dataset.n] + +n.dataset.d)); return draw(); }
@@ -33076,12 +33125,19 @@ function tableOp(op){
   const c = selCell(); if (!c) { toast('اضغط جوه الجدول الأول', true); return; }
   const tr = c.parentElement, table = c.closest('table'), idx = [...tr.children].indexOf(c), tb = table.tBodies[0];
   const heads = [...table.tHead.rows[0].cells];
-  if (op === 'rowAdd') { const nr = document.createElement('tr'); heads.forEach(h => { const td = document.createElement('td'); if (h.dataset.type === 'num') td.className = 'num'; else if (h.dataset.type === 'check') td.className = 'ck'; else td.innerHTML = '<br>'; nr.appendChild(td); });
-    if (tr.parentElement.tagName === 'THEAD') tb.prepend(nr); else tr.after(nr); renumber(tb); placeCaret(nr.querySelector('td:not(.num):not(.ck)') || nr.cells[0]); }
-  if (op === 'rowDel') { if (tr.parentElement.tagName === 'THEAD') return toast('مينفعش تحذف صف العناوين', true); if (tb.rows.length === 1) return toast('الجدول لازم يكون فيه صف واحد على الأقل', true); const nx = tr.nextElementSibling || tr.previousElementSibling; tr.remove(); renumber(tb); if (nx) placeCaret(nx.cells[Math.min(idx, nx.cells.length - 1)]); }
-  if (op === 'colAdd') { [...table.rows].forEach(row => { const ref = row.cells[idx]; const n = document.createElement(ref.tagName); if (ref.tagName === 'TH') n.textContent = 'عمود جديد'; else n.innerHTML = '<br>'; ref.after(n); }); placeCaret(table.tHead.rows[0].cells[idx + 1]); }
+  if (op === 'rowAdd') { const nr = document.createElement('tr'); nr.innerHTML = heads.map(h => newCell(h.dataset.type || '', 0)).join('');
+    if (tr.parentElement.tagName === 'THEAD') tb.prepend(nr); else if (tr.parentElement.tagName === 'TFOOT') tb.append(nr); else tr.after(nr); renumber(tb); placeCaret(nr.querySelector('td:not(.num):not(.ck):not(.rs)') || nr.cells[0]); }
+  if (op === 'rowDel') { if (tr.parentElement.tagName === 'THEAD') return toast('مينفعش تحذف صف العناوين', true); if (tr.parentElement.tagName === 'TFOOT') return toast('صف المجموع بيتحسب تلقائياً — غيّر نوع العمود لو مش محتاجه', true); if (tb.rows.length === 1) return toast('الجدول لازم يكون فيه صف واحد على الأقل', true); const nx = tr.nextElementSibling || tr.previousElementSibling; tr.remove(); renumber(tb); if (nx) placeCaret(nx.cells[Math.min(idx, nx.cells.length - 1)]); }
+  if (op === 'colAdd') { [...table.rows].forEach(row => { const ref = row.cells[idx]; if (!ref) return; const n = document.createElement(ref.tagName); if (ref.tagName === 'TH') n.textContent = 'عمود جديد'; else n.innerHTML = '<br>'; ref.after(n); }); placeCaret(table.tHead.rows[0].cells[idx + 1]); }
+  if (op === 'colNum') { const h = heads[idx], t = h.dataset.type || '';
+    if (t === 'num' || t === 'check' || t === 'rowsum') return toast('العمود ده نوعه ثابت', true);
+    const on = t !== 'sum'; if (on) h.dataset.type = 'sum'; else delete h.dataset.type;
+    [...tb.rows].forEach(r => { const c = r.cells[idx]; if (!c) return; c.classList.toggle('n', on); if (!on) c.classList.remove('bad'); });
+    toast(on ? 'العمود بقى أرقام — المجموع هيظهر تحت الجدول' : 'العمود رجع نص عادي'); }
+  if (op === 'rowSum') { const ix = idx + 1; [...table.rows].forEach(row => { const ref = row.cells[idx]; if (!ref) return; const n = document.createElement(ref.tagName); if (ref.tagName === 'TH') { n.textContent = 'المجموع'; n.dataset.type = 'rowsum'; } else n.className = 'rs'; ref.after(n); });
+    if (!heads.some(h => h.dataset.type === 'sum')) toast('علّم أعمدة الأرقام بزر «🔢 أرقام» عشان تتجمع في العمود ده'); }
   if (op === 'colDel') { if (heads.length === 1) return toast('الجدول لازم يكون فيه عمود واحد على الأقل', true); [...table.rows].forEach(row => row.cells[idx] && row.cells[idx].remove()); }
-  cvChanged();
+  cvCalc(table); cvChanged();
 }
 function tbExec(cmd, val){
   if (cvLocked()) return;
@@ -33100,7 +33156,7 @@ const TB = `<div class="tb-g"><button data-c="undo" title="تراجع">↶</butt
   <div class="tb-g"><select data-c="fontSize" title="حجم الخط"><option value="">الحجم</option><option value="2">صغير</option><option value="3">عادي</option><option value="4">كبير</option><option value="5">كبير جداً</option></select></div>
   <div class="tb-g"><button data-c="justifyRight" title="يمين">⇥</button><button data-c="justifyCenter" title="وسط">≡</button><button data-c="justifyLeft" title="يسار">⇤</button></div>
   <div class="tb-g"><button data-c="insertUnorderedList" title="نقاط">•≡</button><button data-c="insertOrderedList" title="ترقيم">1≡</button><button data-c="check" title="علامة ✓">✓</button><button data-c="removeFormat" title="إزالة التنسيق">Tx</button></div>
-  <div class="tb-g tbl"><span class="tb-l">الجدول</span><button data-c="t:rowAdd" title="إضافة صف">+ صف</button><button data-c="t:rowDel" title="حذف الصف">− صف</button><button data-c="t:colAdd" title="إضافة عمود">+ عمود</button><button data-c="t:colDel" title="حذف العمود">− عمود</button></div>
+  <div class="tb-g tbl"><span class="tb-l">الجدول</span><button data-c="t:rowAdd" title="إضافة صف">+ صف</button><button data-c="t:rowDel" title="حذف الصف">− صف</button><button data-c="t:colAdd" title="إضافة عمود">+ عمود</button><button data-c="t:colDel" title="حذف العمود">− عمود</button><button data-c="t:colNum" title="خلّي العمود ده أرقام تتجمع تلقائياً">🔢 أرقام</button><button data-c="t:rowSum" title="عمود يجمع أرقام كل صف">Σ مجموع الصف</button></div>
   <div class="tb-g">${SR ? '<button data-c="mic" class="tb-mic" id="tbMic" title="إملاء بالصوت">🎤 إملاء</button>' : ''}</div>`;
 
 /* dictation into the sheet, at the caret */
@@ -33126,7 +33182,7 @@ function cvBind(){
   $('#tb').addEventListener('change', (e) => { if (e.target.dataset.c && e.target.value) { const v = e.target.value; e.target.value = ''; if (cvRange) { const s = getSelection(); s.removeAllRanges(); s.addRange(cvRange); } tbExec(e.target.dataset.c, v); } });
   $('#tb').addEventListener('pointerdown', (e) => { if (e.target.tagName === 'SELECT' && inSheet()) cvRange = getSelection().getRangeAt(0).cloneRange(); });
   const sh = $('#sheet');
-  sh.addEventListener('input', cvChanged);
+  sh.addEventListener('input', (e) => { const t = e.target.closest && e.target.closest('table') || (selCell() && selCell().closest('table')); if (t) cvCalc(t); cvChanged(); });
   sh.addEventListener('paste', (e) => { e.preventDefault(); const tx = (e.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, tx); });
   sh.addEventListener('click', (e) => {
     if (cvLocked()) return;
@@ -33143,7 +33199,7 @@ function cvBind(){
   });
   sh.addEventListener('keydown', (e) => {
     if (e.key === 'Tab') { const c = selCell(); if (!c) return; e.preventDefault();
-      const cells = [...c.closest('table').querySelectorAll('th, td')].filter(x => !x.classList.contains('num') && !x.classList.contains('ck'));
+      const cells = [...c.closest('table').querySelectorAll('thead th, tbody td')].filter(x => !x.classList.contains('num') && !x.classList.contains('ck') && !x.classList.contains('rs'));
       let i = cells.indexOf(c) + (e.shiftKey ? -1 : 1);
       if (i >= cells.length) { tableOp('rowAdd'); return; } if (i >= 0) placeCaret(cells[i], true); }
     if (e.key === 'Enter' && e.target.id === 'shTitle') { e.preventDefault(); e.target.blur(); }
@@ -33172,11 +33228,12 @@ function richBlocks(x){
     if (n.nodeType === 3) { if (n.textContent.trim()) B.push({ cls:'b-p rp', html: esc(n.textContent) }); return; }
     if (n.tagName === 'TABLE') {
       const heads = n.tHead ? [...n.tHead.rows[0].cells] : [];
-      const ws = heads.map(h => h.dataset.type === 'num' ? .45 : h.dataset.type === 'check' ? .75 : 2), tot = ws.reduce((a, b) => a + b, 0) || 1;
+      const ws = heads.map(h => h.dataset.type === 'num' ? .45 : h.dataset.type === 'check' ? .75 : /sum/.test(h.dataset.type || '') ? 1 : 2), tot = ws.reduce((a, b) => a + b, 0) || 1;
       const cg = '<colgroup>' + ws.map(w => `<col style="width:${(w / tot * 100).toFixed(2)}%">`).join('') + '</colgroup>';
       const head = { cls:'b-rt', keep:true, kpiHead:true, html:`<table>${cg}<thead>${n.tHead ? n.tHead.innerHTML : ''}</thead></table>` };
       if (heads.length) B.push(head);
       [...(n.tBodies[0] ? n.tBodies[0].rows : [])].forEach((tr, i) => B.push({ cls:'b-rt' + (i % 2 ? '' : ' z'), repeatHead: heads.length ? head : null, html:`<table>${cg}<tbody><tr>${tr.innerHTML}</tr></tbody></table>` }));
+      if (n.tFoot && n.tFoot.rows[0]) B.push({ cls:'b-rt ft', repeatHead: heads.length ? head : null, html:`<table>${cg}<tbody><tr>${n.tFoot.rows[0].innerHTML}</tr></tbody></table>` });
       return;
     }
     if (n.tagName === 'UL' || n.tagName === 'OL') { let k = parseInt(n.getAttribute('start')) || 1;
@@ -33207,7 +33264,7 @@ function richToDocx(x){
   [...t.content.childNodes].forEach(n => {
     if (n.nodeType === 3) { if (n.textContent.trim()) blocks.push({ t:'p', runs:[{ text:n.textContent }] }); return; }
     if (n.tagName === 'TABLE') { const head = n.tHead ? [...n.tHead.rows[0].cells] : [];
-      blocks.push({ t:'table', types: head.map(h => h.dataset.type || ''), head: head.map(h => richRuns(h)), rows: [...(n.tBodies[0] ? n.tBodies[0].rows : [])].map(tr => [...tr.cells].map(c => richRuns(c))) }); return; }
+      blocks.push({ t:'table', types: head.map(h => h.dataset.type || ''), head: head.map(h => richRuns(h)), rows: [...(n.tBodies[0] ? n.tBodies[0].rows : [])].map(tr => [...tr.cells].map(c => richRuns(c))), foot: n.tFoot && n.tFoot.rows[0] ? [...n.tFoot.rows[0].cells].map(c => richRuns(c)) : null }); return; }
     if (n.tagName === 'UL' || n.tagName === 'OL') { let k = parseInt(n.getAttribute('start')) || 1; [...n.children].forEach(li => { if (li.textContent.trim()) blocks.push({ t:'li', n: n.tagName === 'OL' ? k++ : 0, runs: richRuns(li) }); }); return; }
     if (n.textContent.trim()) blocks.push({ t:'p', runs: richRuns(n), align: (n.style && n.style.textAlign) || '' });
   });
