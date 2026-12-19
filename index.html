@@ -283,7 +283,7 @@ table.emp td .inp{padding:7px 9px}
 .tplbox .inp{padding:6px 8px;font-size:13px;direction:ltr;text-align:left}
 .tok{display:flex;gap:8px;align-items:center}.tok .inp{flex:1;direction:ltr;text-align:left}
 .pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:700}
-.pill.sent{background:#e6f5ee;color:#1e8a5a}.pill.queued{background:#eef1f5;color:#5d6b7c}.pill.failed,.pill.error{background:#fde7e4;color:#b23a2c}.pill.skipped{background:#fff4dc;color:#9a6a00}
+.pill.sent{background:#e6f5ee;color:#1e8a5a}.pill.queued,.pill.pending{background:#eef1f5;color:#5d6b7c}.pill.failed,.pill.error{background:#fde7e4;color:#b23a2c}.pill.skipped{background:#fff4dc;color:#9a6a00}
 .guide{font-size:12.5px;line-height:1.9;color:var(--text)}.guide ol{margin:6px 0;padding-inline-start:20px}.guide summary{cursor:pointer;font-weight:700;color:var(--blue)}
 .cover{display:flex;align-items:center;gap:10px;font-size:13px;margin:6px 0 2px}.cover .bar{flex:1;margin:0;height:8px}
 @media (max-width:980px){.lbs{grid-template-columns:1fr 1fr}.stats.s6{grid-template-columns:1fr 1fr 1fr}.set-grid{grid-template-columns:1fr}}
@@ -32153,7 +32153,7 @@ const STATUS = { draft:'مسودة', submitted:'بانتظار الاعتماد'
 const ROLES = { employee:'موظف', manager:'مدير قسم', admin:'مسؤول المنصة' };
 const ERR = {
   SUBMIT_NOT_OPEN:'الإرسال للاعتماد لسه مافتحش — بيفتح في اليوم والوقت المحددين', BAD_PHONE:'رقم الجوال غير صحيح — اكتبه مثل 05xxxxxxxx', BAD_WINDOW:'وقت البداية لازم يكون قبل وقت النهاية',
-  BAD_SETTINGS:'في قيمة غير صحيحة في الإعدادات', ADMIN_NO_PHONE:'ضيف رقم جوالك في «الموظفون والأقسام» الأول',
+  BAD_SETTINGS:'في قيمة غير صحيحة في الإعدادات', BAD_CHANNEL:'معرّف القناة مش بالشكل الصحيح', NEED_TEMPLATE:'اختار القالب اللي هتجرّبه', ADMIN_NO_PHONE:'ضيف رقم جوالك في «الموظفون والأقسام» الأول',
   AUTH_REQUIRED:'انتهت الجلسة، سجّل الدخول مرة أخرى', REPORT_LOCKED:'التقرير مُرسل ولا يمكن تعديله', FORBIDDEN:'ليست لديك صلاحية لهذا الإجراء',
   NOT_FOUND:'التقرير غير موجود أو ليس لديك صلاحية لعرضه', NOTE_REQUIRED:'اكتب ملاحظة توضح سبب الإعادة', NOT_PENDING:'تمت مراجعة هذا التقرير بالفعل',
   DEPT_HAS_USERS:'لا يمكن حذف قسم به موظفون', LAST_ADMIN:'لا يمكن إزالة صلاحية آخر مسؤول للمنصة', MANAGER_NEEDS_DEPT:'مدير القسم يجب أن يُربط بقسم',
@@ -33063,9 +33063,25 @@ const WA_TPLS = [
   ['wa_tpl_reminder', 'تذكير يوم الإرسال', 'يوصل للي لسه مارفعش تقريره قبل نهاية الموعد', 'السلام عليكم {{1}}، نذكّرك برفع تقريرك الأسبوعي على منصة التقارير قبل الساعة {{2}} اليوم. جزاك الله خيراً.', '{{1}} اسم الموظف · {{2}} ساعة نهاية الموعد'],
   ['wa_tpl_approved', 'تم اعتماد التقرير', 'يوصل للموظف أول ما مديره يعتمد التقرير', 'مرحباً {{1}}، تم اعتماد تقريرك «{{2}}» ✅ شكراً لجهودك.', '{{1}} اسم الموظف · {{2}} عنوان التقرير'],
   ['wa_tpl_returned', 'التقرير راجع للتعديل', 'يوصل للموظف لما التقرير يترجع له بملاحظة', 'مرحباً {{1}}، أُعيد تقريرك «{{2}}» للتعديل. ملاحظة المراجِع: {{3}} — يرجى التعديل وإعادة الإرسال.', '{{1}} اسم الموظف · {{2}} عنوان التقرير · {{3}} الملاحظة']];
-const WA_ST = { sent:'اتبعتت', queued:'في الطريق', failed:'فشلت', error:'خطأ', skipped:'اتلغت' };
+const WA_ST = { sent:'اتبعتت', queued:'في الطريق', pending:'في الطريق', failed:'فشلت', error:'خطأ', skipped:'اتلغت' };
 const WA_DT = { not_configured:'إعدادات واتساب ناقصة', no_phone:'مفيش رقم جوال للموظف', no_template:'اسم القالب فاضي' };
 const WA_KIND = { reminder:'تذكير', approved:'اعتماد', returned:'إعادة', test:'تجربة' };
+function waErr(d){
+  d = String(d || '');
+  if (WA_DT[d]) return WA_DT[d];
+  if (/HATIF_AUTH/.test(d)) return 'بيانات الربط مع هاتف غلط أو اتلغت (معرّف العميل أو السر)';
+  if (/HATIF_NOT_CONFIGURED/.test(d)) return 'بيانات الربط مع هاتف ناقصة';
+  if (/HATIF_NO_CHANNEL/.test(d)) return 'معرّف القناة فاضي';
+  if (/Template:NotFound/.test(d)) return 'القالب مش موجود في هاتف بالاسم ده (أو لسه ماتوافقش عليه)';
+  if (/Template:CannotBeSent|Template:SendFailed|Template:DeletedInMeta/.test(d)) return 'القالب ماينفعش يتبعت — راجع حالته في هاتف';
+  if (/WorkspaceRestricted|HTTP 402/.test(d)) return 'حساب هاتف موقوف مؤقتاً (رصيد أو اشتراك)';
+  if (/InvalidMobileNumberFormat/.test(d)) return 'رقم الجوال مش بالصيغة الصحيحة';
+  if (/ContactBlocked/.test(d)) return 'الرقم ده حاظر رسائل الجمعية';
+  if (/TrialOutboundRestricted/.test(d)) return 'حساب هاتف تجريبي — مايقدرش يبعت لأرقام خارجية';
+  if (/HTTP 404/.test(d)) return 'القناة مش موجودة — راجع معرّف القناة';
+  if (/RateLimit|HTTP 429/.test(d)) return 'رسائل كتير في دقيقة — هتتبعت تاني بعد شوية';
+  return d;
+}
 let ST = null;
 async function loadSettings(){
   const box = $('#setBody'); box.className = 'loading'; box.textContent = 'جارٍ التحميل…';
@@ -33092,32 +33108,44 @@ function drawSettings(){
     </div></div>
     <div class="card"><div class="card-h"><span class="t">🧾 سجل رسائل واتساب</span><button class="btn btn-ghost btn-sm" id="sLogR">↻ تحديث</button></div><div class="card-b tblw">
       ${x.log.length ? `<table class="tbl" style="min-width:520px"><thead><tr><th>الوقت</th><th>الموظف</th><th>النوع</th><th>الحالة</th></tr></thead><tbody>${x.log.map(l => `<tr><td class="muted">${esc(fmtDT(l.at))}</td><td><b>${esc(l.name || '—')}</b><div class="muted" dir="ltr" style="text-align:right">${esc(l.phone || '')}</div></td><td>${WA_KIND[l.kind] || esc(l.kind)}</td>
-        <td><span class="pill ${esc(l.status)}">${WA_ST[l.status] || esc(l.status)}</span>${l.detail ? `<div class="muted" style="font-size:11.5px;max-width:220px">${esc(WA_DT[l.detail] || l.detail)}</div>` : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">لسه مفيش رسائل</div>'}
+        <td><span class="pill ${esc(l.status)}">${WA_ST[l.status] || esc(l.status)}</span>${l.detail ? `<div class="muted" style="font-size:11.5px;max-width:240px">${esc(waErr(l.detail))}</div>` : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">لسه مفيش رسائل</div>'}
     </div></div>
   </div>
   <div>
-    <div class="card"><div class="card-h"><span class="t">💬 تنبيهات واتساب — WhatsApp Cloud API</span><label class="sw" title="تشغيل/إيقاف التنبيهات"><input type="checkbox" id="sWaOn" ${x.wa_enabled ? 'checked' : ''}><span></span></label></div><div class="card-b">
-      <div class="set-note">المنصة بتبعت تلقائياً: <b>تذكير يوم الإرسال</b> للي لسه مارفعش، و<b>إشعار للموظف</b> لما تقريره يتعتمد أو يترجع. الرسائل بتطلع من السيرفر، والمفتاح محفوظ في قاعدة البيانات ومش بيظهر لأي حد.</div>
-      <details class="guide" style="margin:10px 0"><summary>إزاي أجيب البيانات دي من Meta؟</summary><ol>
-        <li>من <b>developers.facebook.com</b> اعمل تطبيق من نوع Business وضيف له منتج <b>WhatsApp</b> واربطه بحساب واتساب للأعمال ورقم الجمعية.</li>
-        <li>من <b>WhatsApp ← API Setup</b> انسخ <b>Phone number ID</b> (رقم طويل).</li>
-        <li>من <b>Business Settings ← System users</b> اعمل مستخدم نظام، وأدّيله صلاحية <b>whatsapp_business_messaging</b> على التطبيق، واعمل <b>Access token</b> دائم.</li>
-        <li>من <b>WhatsApp Manager ← Message templates</b> اعمل القوالب الـ3 اللي تحت بالنص ده (الفئة: Utility، اللغة: Arabic) واستنى موافقة Meta.</li>
-        <li>حط البيانات هنا، فعّل الزر فوق، واحفظ، وجرّب رسالة.</li></ol></details>
-      <div class="set-row" style="grid-template-columns:2fr 1fr 1fr">
-        <div class="fld"><label>Phone number ID</label><input class="inp" id="sPid" dir="ltr" inputmode="numeric" value="${esc(x.wa_phone_id || '')}" placeholder="123456789012345"></div>
-        <div class="fld"><label>إصدار الـAPI</label><input class="inp" id="sVer" dir="ltr" value="${esc(x.wa_version || 'v21.0')}"></div>
-        <div class="fld"><label>كود اللغة</label><input class="inp" id="sLang" dir="ltr" value="${esc(x.wa_lang || 'ar')}"></div>
+    <div class="card"><div class="card-h"><span class="t">💬 تنبيهات واتساب</span><label class="sw" title="تشغيل/إيقاف التنبيهات"><input type="checkbox" id="sWaOn" ${x.wa_enabled ? 'checked' : ''}><span></span></label></div><div class="card-b">
+      <div class="set-note">المنصة بتبعت تلقائياً: <b>تذكير يوم الإرسال</b> للموظف اللي لسه مارفعش، و<b>إشعار للموظف</b> لما تقريره يتعتمد أو يترجع. الرسائل بتطلع من السيرفر، وبيانات الربط محفوظة في قاعدة البيانات ومش بتظهر لأي حد.</div>
+      <div class="fld" style="margin-top:10px"><label>مزوّد الخدمة</label><div class="seg" id="sProv"><button type="button" data-p="hatif" class="${x.wa_provider === 'hatif' ? 'on' : ''}">هاتف Hatif</button><button type="button" data-p="meta" class="${x.wa_provider === 'meta' ? 'on' : ''}">Meta مباشر</button></div></div>
+      <div id="pvHatif" class="${x.wa_provider === 'hatif' ? '' : 'hidden'}">
+        <div class="cover" style="margin:4px 0 8px">${x.hatif_connected ? '<span class="pill sent">✓ متصل بهاتف</span>' : x.hatif_has_secret ? '<span class="pill skipped">محفوظ — لسه ماتجرّبش الربط</span>' : '<span class="pill queued">غير مربوط</span>'}</div>
+        <details class="guide" style="margin:6px 0 10px" ${x.hatif_has_secret ? '' : 'open'}><summary>إزاي أجيب البيانات من هاتف؟</summary><ol>
+          <li>ادخل لوحة <b>هاتف</b> ← <b>الإعدادات ← ربط API</b>.</li>
+          <li>من «بيانات اعتماد API» اضغط <b>إنشاء معرف العميل والسر</b> وانسخهم هنا. ⚠ إنشاء بيانات جديدة بيوقّف القديمة فوراً — لو مستخدمينها في نظام تاني حدّثوه.</li>
+          <li>انسخ <b>معرّف القناة</b> اللي تحت اسم «جمعية الدعوة والإرشاد بالراكة»، أو اضغط «اختبار الربط» هنا ونختارها.</li>
+          <li>من <b>القوالب</b> في هاتف اعمل القوالب الـ3 اللي تحت بنفس الاسم والنص (اللغة: العربية، الفئة: Utility) واستنى موافقة واتساب.</li>
+          <li>فعّل الزر فوق واحفظ، وجرّب رسالة.</li></ol></details>
+        <div class="fld"><label>معرّف العميل — Client ID</label><input class="inp" id="hCid" dir="ltr" autocomplete="off" value="${esc(x.hatif_client_id || '')}"></div>
+        <div class="fld"><label>السر — Client Secret</label><div class="tok"><input class="inp" id="hSec" type="password" autocomplete="off" placeholder="${x.hatif_has_secret ? 'محفوظ ••••' + esc(x.hatif_secret_tail) + ' — اكتب سر جديد لو اتغيّر' : 'الصق السر هنا'}">${x.hatif_has_secret ? '<button class="btn btn-ghost btn-sm" id="hDel" title="حذف بيانات الربط">🗑</button>' : ''}</div></div>
+        <div class="fld"><label>معرّف القناة — Channel ID</label><div class="tok"><input class="inp" id="hCh" dir="ltr" autocomplete="off" value="${esc(x.hatif_channel_id || '')}" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"><button class="btn btn-ghost btn-sm" id="hTest">🔌 اختبار الربط</button></div><div id="hChList"></div></div>
       </div>
-      <div class="fld"><label>Access token</label><div class="tok"><input class="inp" id="sTok" type="password" autocomplete="off" placeholder="${x.has_token ? 'محفوظ ••••' + esc(x.token_tail) + ' — اكتب توكن جديد لو عاوز تغيّره' : 'الصق التوكن هنا'}">${x.has_token ? '<button class="btn btn-ghost btn-sm" id="sTokDel" title="حذف التوكن المحفوظ">🗑</button>' : ''}</div></div>
-      <div class="fld"><label>التذكير قبل نهاية الموعد بـ (دقيقة)</label><input type="number" class="inp" id="sRem" min="10" max="600" step="10" value="${x.wa_remind_min}"></div>
-      <div class="set-sec">قوالب الرسائل (لازم تتعمل بنفس الأسماء في Meta)</div>
+      <div id="pvMeta" class="${x.wa_provider === 'meta' ? '' : 'hidden'}">
+        <div class="set-row" style="grid-template-columns:2fr 1fr">
+          <div class="fld"><label>Phone number ID</label><input class="inp" id="sPid" dir="ltr" inputmode="numeric" value="${esc(x.wa_phone_id || '')}" placeholder="123456789012345"></div>
+          <div class="fld"><label>إصدار الـAPI</label><input class="inp" id="sVer" dir="ltr" value="${esc(x.wa_version || 'v21.0')}"></div>
+        </div>
+        <div class="fld"><label>Access token</label><div class="tok"><input class="inp" id="sTok" type="password" autocomplete="off" placeholder="${x.has_token ? 'محفوظ ••••' + esc(x.token_tail) + ' — اكتب توكن جديد لو عاوز تغيّره' : 'الصق التوكن هنا'}">${x.has_token ? '<button class="btn btn-ghost btn-sm" id="sTokDel" title="حذف التوكن المحفوظ">🗑</button>' : ''}</div></div>
+      </div>
+      <div class="set-row" style="grid-template-columns:1fr 1fr">
+        <div class="fld"><label>كود لغة القوالب</label><input class="inp" id="sLang" dir="ltr" value="${esc(x.wa_lang || 'ar')}"></div>
+        <div class="fld"><label>التذكير قبل نهاية الموعد بـ (دقيقة)</label><input type="number" class="inp" id="sRem" min="10" max="600" step="10" value="${x.wa_remind_min}"></div>
+      </div>
+      <div class="set-sec">قوالب الرسائل (لازم تتعمل بنفس الأسماء في ${x.wa_provider === 'hatif' ? 'هاتف' : 'Meta'})</div>
       ${WA_TPLS.map(([k, t, d, body, vars]) => `<div class="tplbox"><div class="hd"><b>${t}</b><input class="inp" data-tpl="${k}" value="${esc(x[k] || '')}" style="width:170px"></div>
         <div class="set-note" style="margin-bottom:6px">${d}</div><div class="body">${esc(body)}</div><div class="hd" style="margin:6px 0 0"><span class="set-note" style="flex:1">${vars}</span><button class="btn btn-ghost btn-sm" data-copy="${esc(body)}">نسخ النص</button></div></div>`).join('')}
       <button class="btn btn-blue" id="sSaveWa">حفظ إعدادات واتساب</button>
       <div class="set-sec">رسالة تجريبية</div>
-      <div class="set-note">${me ? `هتوصل على جوالك <span dir="ltr">${esc(me)}</span>. قالب <b>hello_world</b> جاهز في أي حساب جديد على Meta.` : '⚠ ضيف رقم جوالك الأول في «الموظفون والأقسام» عشان توصلك الرسالة التجريبية.'}</div>
-      <div class="tok" style="margin-top:8px"><input class="inp" id="sTestTpl" value="hello_world"><button class="btn btn-gold" id="sTest" ${me ? '' : 'disabled'}>إرسال تجربة</button></div>
+      <div class="set-note">${me ? `هتوصل على جوالك <span dir="ltr">${esc(me)}</span> بالقالب اللي تختاره (لازم يكون اتوافق عليه). احفظ الإعدادات الأول.` : '⚠ ضيف رقم جوالك الأول في «الموظفون والأقسام» عشان توصلك الرسالة التجريبية.'}</div>
+      <div class="tok" style="margin-top:8px">${x.wa_provider === 'hatif' ? `<select class="inp" id="sTestTpl">${WA_TPLS.map(([k, t]) => `<option value="${esc(x[k] || '')}">${t} — ${esc(x[k] || '')}</option>`).join('')}</select>` : '<input class="inp" id="sTestTpl" value="hello_world">'}<button class="btn btn-gold" id="sTest" ${me ? '' : 'disabled'}>إرسال تجربة</button></div>
+      <div id="sTestRes"></div>
     </div></div>
   </div></div>`;
   const winTxt = () => { $('#sWinTxt').innerHTML = `الإرسال هيكون كل <b>${WDAYS[+$('#sDay').value]}</b> من <b>${fmt12($('#sFrom').value)}</b> إلى <b>${fmt12($('#sTo').value)}</b> بتوقيت السعودية.`; };
@@ -33130,13 +33158,33 @@ async function saveSettings(data, msg){
 $('#setBody').addEventListener('click', async (e) => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.id === 'sSaveWin') return saveSettings({ win_day: +$('#sDay').value, win_from: $('#sFrom').value, win_to: $('#sTo').value }, 'تم حفظ موعد الإرسال ✓');
-  if (t.id === 'sSaveWa') { const d = { wa_enabled: $('#sWaOn').checked, wa_phone_id: toLatin($('#sPid').value).trim(), wa_version: $('#sVer').value.trim(), wa_lang: $('#sLang').value.trim(), wa_remind_min: +$('#sRem').value || 60 };
-    $$('[data-tpl]').forEach(i => d[i.dataset.tpl] = i.value.trim()); const tk = $('#sTok').value.trim(); if (tk) d.wa_token = tk;
-    if (d.wa_enabled && (!d.wa_phone_id || (!tk && !ST.has_token))) return toast('عشان تفعّل التنبيهات حط Phone number ID والـAccess token', true);
+  if (t.dataset.p) { $$('#sProv button').forEach(b => b.classList.toggle('on', b === t)); $('#pvHatif').classList.toggle('hidden', t.dataset.p !== 'hatif'); $('#pvMeta').classList.toggle('hidden', t.dataset.p !== 'meta'); return; }
+  if (t.id === 'sSaveWa') { const prov = ($('#sProv .on') || {}).dataset ? $('#sProv .on').dataset.p : 'hatif';
+    const d = { wa_enabled: $('#sWaOn').checked, wa_provider: prov, wa_lang: $('#sLang').value.trim(), wa_remind_min: +$('#sRem').value || 60 };
+    $$('[data-tpl]').forEach(i => d[i.dataset.tpl] = i.value.trim());
+    if (prov === 'hatif') { d.hatif_client_id = $('#hCid').value.trim(); d.hatif_channel_id = $('#hCh').value.trim(); const sc = $('#hSec').value.trim(); if (sc) d.hatif_client_secret = sc;
+      if (d.wa_enabled && (!d.hatif_client_id || !d.hatif_channel_id || (!sc && !ST.hatif_has_secret))) return toast('عشان تفعّل التنبيهات حط معرّف العميل والسر ومعرّف القناة', true); }
+    else { d.wa_phone_id = toLatin($('#sPid').value).trim(); d.wa_version = $('#sVer').value.trim(); const tk = $('#sTok').value.trim(); if (tk) d.wa_token = tk;
+      if (d.wa_enabled && (!d.wa_phone_id || (!tk && !ST.has_token))) return toast('عشان تفعّل التنبيهات حط Phone number ID والـAccess token', true); }
     return saveSettings(d, 'تم حفظ إعدادات واتساب ✓'); }
+  if (t.id === 'hDel') { if (!confirm('حذف بيانات الربط مع هاتف؟ التنبيهات هتقف لحد ما تحط بيانات جديدة.')) return; return saveSettings({ hatif_clear: true, wa_enabled: false }, 'تم حذف بيانات الربط'); }
+  if (t.id === 'hTest') {
+    const d = { wa_provider: 'hatif', hatif_client_id: $('#hCid').value.trim(), hatif_channel_id: $('#hCh').value.trim() }; const sc = $('#hSec').value.trim(); if (sc) d.hatif_client_secret = sc;
+    if (!d.hatif_client_id || (!sc && !ST.hatif_has_secret)) return toast('حط معرّف العميل والسر الأول', true);
+    try { busy(true, 'جارٍ الاتصال بهاتف…'); ST = await rpc('rpt_admin_save_settings', T({ p_data: d })); const r = await rpc('rpt_admin_hatif_channels', T()); busy(false);
+      const box = $('#hChList');
+      if (!r.ok) { box.innerHTML = `<div class="win-hint late">❌ ${esc(waErr(r.error))}</div>`; return; }
+      $('.cover', $('#pvHatif')).innerHTML = '<span class="pill sent">✓ متصل بهاتف</span>';
+      box.innerHTML = `<div class="win-hint open">✓ الربط شغال. ${r.channels.length ? 'اختار القناة:' : 'مفيش قنوات واتساب في الحساب ده.'}</div>` + r.channels.map(c => `<button type="button" class="tplbox" data-ch="${esc(c.id)}" style="display:block;width:100%;text-align:right;cursor:pointer;margin:6px 0 0">
+        <b style="color:var(--blue)">${esc(c.name || 'قناة واتساب')}</b> <span dir="ltr" class="set-note">${esc(c.phone || '')}</span>${c.test ? ' <span class="pill skipped">تجريبية</span>' : ''}${c.templates === false ? ' <span class="pill failed">القوالب غير متاحة</span>' : ''}
+        <div class="set-note" dir="ltr" style="text-align:right">${esc(c.id)}</div></button>`).join('');
+    } catch (er) { busy(false); toast(errText(er), true); } return; }
+  if (t.dataset.ch) { $('#hCh').value = t.dataset.ch; $$('[data-ch]').forEach(b => b.style.borderColor = b === t ? 'var(--blue)' : ''); toast('اتختارت القناة — اضغط «حفظ إعدادات واتساب»'); return; }
   if (t.id === 'sTokDel') { if (!confirm('حذف التوكن المحفوظ؟ التنبيهات هتقف لحد ما تحط توكن جديد.')) return; return saveSettings({ wa_clear_token: true, wa_enabled: false }, 'تم حذف التوكن'); }
   if (t.id === 'sTest') { try { busy(true, 'جارٍ الإرسال…'); const r = await rpc('rpt_admin_wa_test', T({ p_template: $('#sTestTpl').value.trim(), p_lang: '' })); busy(false);
-      toast(r.request_id ? 'اتبعتت — شوف جوالك، والنتيجة هتظهر في السجل خلال ثواني' : 'ماتبعتتش — شوف السجل', !r.request_id); setTimeout(loadSettings, 4000); } catch (er) { busy(false); toast(errText(er), true); } return; }
+      const ok = r.status === 'sent' || r.status === 'queued';
+      $('#sTestRes').innerHTML = `<div class="win-hint ${ok ? 'open' : 'late'}">${ok ? '✓ اتبعتت — شوف جوالك' : '❌ ماتبعتتش: ' + esc(waErr(r.detail))}</div>`;
+      setTimeout(async () => { try { ST = await rpc('rpt_admin_settings', T()); const keep = $('#sTestRes').innerHTML; drawSettings(); $('#sTestRes').innerHTML = keep; } catch (e) {} }, ok ? 3000 : 300); } catch (er) { busy(false); toast(errText(er), true); } return; }
   if (t.id === 'sLogR') return loadSettings();
   if (t.dataset.goadmin !== undefined) return go('admin');
   if (t.dataset.copy) { try { await navigator.clipboard.writeText(t.dataset.copy); toast('تم نسخ النص ✓'); } catch (er) { toast('انسخ النص يدوياً', true); } }
