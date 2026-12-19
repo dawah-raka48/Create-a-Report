@@ -186,6 +186,35 @@ table.emp td .inp{padding:7px 9px}
 .tbl td{padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px;vertical-align:middle}
 .tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#fbf8ef}
 .tbl .muted{color:var(--muted);font-size:12.5px}
+/* ---------- phone & tablet: every table becomes a stack of cards ---------- */
+@media (max-width:980px){
+  .tbl[style*="min-width"] tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 12px}
+}
+@media (max-width:980px){
+  .tbl{min-width:0!important;border:0!important;background:transparent!important;border-radius:0!important;display:block}
+  .tbl thead{display:none}
+  .tbl tbody{display:block}
+  .tbl tr{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(11,37,65,.05)}
+  .tbl td{display:flex;align-items:center;justify-content:space-between;gap:12px;border:0!important;padding:7px 0!important;text-align:right;font-size:13.5px;min-height:0;width:auto!important}
+  .tbl td+td{border-top:1px dashed #edf0f4!important}
+  .tbl td[data-label]:not([data-label=""])::before{content:attr(data-label);flex:none;color:var(--muted);font-size:11.5px;font-weight:700;max-width:42%}
+  .tbl td:first-child{font-size:15px;padding-top:4px!important}
+  .tbl td:first-child::before{display:none}
+  .tbl td:empty{display:none}
+  .tbl td>*:not(.st):not(.btn):not(.sw):not(.prog){max-width:100%}
+  .tbl td .inp{flex:1;min-width:0;width:auto!important}
+  .tbl td .prog{flex:1;justify-content:flex-end}
+  .tbl td:last-child:has(.btn){justify-content:flex-start;flex-wrap:wrap;gap:8px;padding-top:10px!important}
+  .tbl td:last-child:has(.btn)::before{display:none}
+  .tbl td:last-child .btn{flex:1;justify-content:center;min-width:110px}
+  #revList .tbl td,#mineList .tbl td{display:block}#revList .tbl td+td,#mineList .tbl td+td{border-top:0!important}
+  #revList .tbl td:last-child .btn,#mineList .tbl td:last-child .btn{flex:none;min-width:0}
+  .tblw,.card-b[style*="overflow"]{overflow:visible!important}
+  h3.grp{margin-top:22px}
+  .ph{flex-wrap:wrap;gap:10px}.ph h2{font-size:22px}
+  .wrap{padding-left:12px!important;padding-right:12px!important}
+}
+
 .ltabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:12px;padding:4px;margin:0 0 14px;gap:4px}
 .ltabs button{border:0;background:transparent;padding:9px 6px;border-radius:9px;font:700 13.5px Taj;color:var(--muted);cursor:pointer}
 .ltabs button.on{background:#fff;color:var(--blue);box-shadow:0 2px 6px rgba(11,37,65,.1)}
@@ -264,7 +293,7 @@ table.emp td .inp{padding:7px 9px}
 .nav-menu button{display:block;width:100%;text-align:right;padding:10px 12px!important}
 .st.late{background:#fde7e4;color:#b23a2c;margin-inline-start:4px}
 .st.ontime{background:#e6f5ee;color:#1e8a5a;margin-inline-start:4px}
-.win-hint{font-size:12.5px;line-height:1.7;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--soft);color:var(--muted);text-align:center}
+.win-hint{grid-column:1/-1;font-size:12.5px;line-height:1.7;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--soft);color:var(--muted);text-align:center}
 .win-hint.early{background:#eef4fb;color:var(--blue)}.win-hint.late{background:#fde7e4;color:#b23a2c}.win-hint.open{background:#e6f5ee;color:#1e8a5a}
 .win-card{display:flex;gap:12px;align-items:center;background:linear-gradient(to left,#eef4fb,#fff);border:1px solid #d6e2f0;border-radius:14px;padding:12px 16px;margin-bottom:14px}
 .win-card b{color:var(--blue);font-family:Messiri;font-size:15px}.win-card .ic{font-size:24px}.win-card .sub{font-size:12.5px;color:var(--muted)}
@@ -33778,7 +33807,7 @@ $('#logout').onclick = async () => { await flushSave(); try { await rpc('rpt_log
 
 
 /* phone: list rows become cards, each value labelled with its column name */
-new MutationObserver(() => $$('#revList .tbl, #mineList .tbl').forEach(t => { if (t.dataset.lb) return; t.dataset.lb = 1; const hs = [...t.querySelectorAll('thead th')].map(h => h.textContent.trim());
+new MutationObserver(() => $$('.tbl').forEach(t => { if (t.dataset.lb) return; t.dataset.lb = 1; const hs = [...t.querySelectorAll('thead th')].map(h => h.textContent.trim());
   t.querySelectorAll('tbody tr').forEach(tr => [...tr.cells].forEach((c, i) => c.setAttribute('data-label', hs[i] || ''))); })).observe(document.body, { childList: true, subtree: true });
 
 /* phone: tap a page preview to zoom in (then scroll sideways), tap again to fit */
