@@ -198,6 +198,9 @@ fieldset#edfs:disabled .add,fieldset#edfs:disabled .x,fieldset#edfs:disabled .ad
 .btn-ok{background:#1e8a5a;color:#fff}.btn-ok:hover{background:#176d47}
 .btn-bad{background:#c0392b;color:#fff}.btn-bad:hover{background:#a02f23}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+.tc.auto .inp{background:#eef6f1;color:#1e8a5a;font-weight:700;border-style:dashed}.tc.auto em{font-style:normal;font-size:10.5px;color:#1e8a5a;background:#e6f5ee;padding:1px 6px;border-radius:10px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+
 .mw{position:relative;display:block;flex:1;min-width:0}.mw>.inp{padding-left:40px}
 .mic{position:absolute;left:5px;top:5px;width:30px;height:30px;border:0;border-radius:50%;background:var(--soft);color:var(--blue);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .mic:hover{background:var(--gold-s);color:#8f7226}
@@ -32279,8 +32282,29 @@ function tplHead(){
     <div class="fld"><label>عنوان التقرير</label><input class="inp" data-f="title" value="${esc(M.title)}" placeholder="${esc(M.type)}"></div>
   </div></div>`;
 }
+const DAYCOL = (c) => /^d\d$/.test(c.k);
+const isAutoCol = (s, c) => s.cols.some(DAYCOL) && (/المجموع/.test(c.label) || /عدد المرات/.test(c.label));
+function autoCalc(s, r){
+  const days = s.cols.filter(DAYCOL); if (!days.length) return;
+  const vals = days.map(c => parseFloat(toLatin(r[c.k] || '').replace(/[^\d.]/g, ''))).filter(v => isFinite(v));
+  s.cols.forEach(c => { if (/المجموع/.test(c.label)) r[c.k] = vals.length ? String(vals.reduce((a, b) => a + b, 0)) : '';
+                        if (/عدد المرات/.test(c.label)) r[c.k] = vals.length ? String(vals.length) : ''; });
+}
+// "لم ينفذ" belongs to the nearest check column before it that is not itself negative
+function checkPairs(s){
+  const m = {}, cols = s.cols;
+  cols.forEach((c, i) => { if (c.type !== 'check' || !/^لم\s/.test(c.label)) return;
+    for (let j = i - 1; j >= 0; j--) { const p = cols[j]; if (p.type === 'check' && !/^لم\s/.test(p.label)) { m[c.k] = p.k; m[p.k] = c.k; break; } } });
+  return m;
+}
+// every positive check column (أُسندت، أنجزت، نفذ…) gets a "mark all" button
+const posChecks = (s) => s.cols.filter(c => c.type === 'check' && !/^لم\s/.test(c.label));
 function tableEd(s, si){
   let h = '';
+  const pos = posChecks(s);
+  if (MODE !== 'template' && pos.length && s.rows.length > 1) h += `<div class="quick">` +
+    pos.map(c => `<button type="button" class="btn btn-ok btn-sm" data-act="markall" data-s="${si}" data-col="${c.k}">✓ «${esc(c.label)}» للكل</button>`).join('') +
+    `<button type="button" class="btn btn-ghost btn-sm" data-act="clearmarks" data-s="${si}">✕ إلغاء العلامات</button></div>`;
   if (MODE === 'template') {
     h += `<div class="cols"><div class="t">أعمدة الجدول (يظهر رقم المهمة تلقائياً قبلها)</div>` + s.cols.map((c, ci) => `<div class="col-r">
       <input class="inp" data-s="${si}" data-c="${ci}" data-ck="label" value="${esc(c.label)}">
@@ -32295,7 +32319,9 @@ function tableEd(s, si){
       <textarea class="inp" data-s="${si}" data-r="${ri}" data-tk="${first.k}" placeholder="${esc(first.label)}">${esc(r[first.k] ?? '')}</textarea>
       ${s.rows.length > 1 ? `<button type="button" class="x" data-act="deltrow" data-s="${si}" data-r="${ri}">✕</button>` : ''}</div>`;
     const checks = rest.filter(c => c.type === 'check'), fields = rest.filter(c => c.type !== 'check');
-    if (fields.length) h += `<div class="tcells">` + fields.map(c => `<label class="tc"><span>${esc(c.label)}</span><input class="inp" ${c.type==='num'?'inputmode="decimal"':''} data-s="${si}" data-r="${ri}" data-tk="${c.k}" value="${esc(r[c.k] ?? '')}"></label>`).join('') + `</div>`;
+    if (fields.length) h += `<div class="tcells">` + fields.map(c => isAutoCol(s, c)
+        ? `<label class="tc auto"><span>${esc(c.label)} <em>تلقائي</em></span><input class="inp" readonly tabindex="-1" data-s="${si}" data-r="${ri}" data-auto="${c.k}" value="${esc(r[c.k] ?? '')}"></label>`
+        : `<label class="tc"><span>${esc(c.label)}</span><input class="inp" ${c.type==='num'?'inputmode="decimal"':''} data-s="${si}" data-r="${ri}" data-tk="${c.k}" value="${esc(r[c.k] ?? '')}"></label>`).join('') + `</div>`;
     if (checks.length) h += `<div class="chips">` + checks.map(c => `<label class="chip ${r[c.k] ? 'on' : ''}"><input type="checkbox" data-s="${si}" data-r="${ri}" data-tk="${c.k}" ${r[c.k] ? 'checked' : ''}>${esc(c.label)}</label>`).join('') + `</div>`;
     h += `</div>`;
   });
@@ -32366,7 +32392,12 @@ $('#ed').addEventListener('input', (e) => {
     if (d.f === 'job' && MODE === 'template') M.author.job = v;
     M[d.f] = v; if (d.f === 'type') { const ti = $('[data-f="title"]'); if (ti) ti.placeholder = t.value; } }
   else if (d.s !== undefined) { const s = M.sections[+d.s];
-    if (d.tk) { s.rows[+d.r][d.tk] = t.type === 'checkbox' ? t.checked : t.value; if (t.type === 'checkbox') t.closest('.chip').classList.toggle('on', t.checked); }
+    if (d.tk) { const row = s.rows[+d.r];
+      row[d.tk] = t.type === 'checkbox' ? t.checked : t.value;
+      if (t.type === 'checkbox') { t.closest('.chip').classList.toggle('on', t.checked);
+        const other = checkPairs(s)[d.tk];  // نفذ / لم ينفذ can't both be on
+        if (t.checked && other && row[other]) { row[other] = false; const o = $(`#ed input[data-s="${d.s}"][data-r="${d.r}"][data-tk="${other}"]`); if (o) { o.checked = false; o.closest('.chip').classList.remove('on'); } } }
+      else if (s.cols.some(DAYCOL)) { autoCalc(s, row); $$(`#ed input[data-s="${d.s}"][data-r="${d.r}"][data-auto]`).forEach(x => x.value = row[x.dataset.auto] ?? ''); } }
     else if (d.ck) { s.cols[+d.c][d.ck] = d.ck === 'w' ? +t.value : t.value; }
     else if (d.f) s[d.f] = t.value; else if (d.i !== undefined) s.items[+d.i] = t.value;
     else if (d.r !== undefined) { s.rows[+d.r][d.k] = t.value; const p = pct(s.rows[+d.r]); const el = $(`#pct-${d.s}-${d.r}`); if (el) { el.textContent = p.txt; el.style.color = p.color; } } }
@@ -32383,6 +32414,10 @@ $('#ed').addEventListener('click', (e) => {
   else if (a === 'additem') s.items.push(''); else if (a === 'delitem') s.items.splice(+t.dataset.i, 1);
   else if (a === 'addrow') s.rows.push({ name:'', target:'', actual:'' }); else if (a === 'delrow') s.rows.splice(+t.dataset.r, 1);
   else if (a === 'addtrow') s.rows.push({}); else if (a === 'deltrow') s.rows.splice(+t.dataset.r, 1);
+  else if (a === 'markall') { const k = t.dataset.col, other = checkPairs(s)[k], lbl = (s.cols.find(c => c.k === k) || {}).label || '';
+    s.rows.forEach(r => { if (cellVal(r[s.cols[0].k])) { r[k] = true; if (other) r[other] = false; } });
+    toast(`تم تعليم «${lbl}» لكل الصفوف ✓ — شيل العلامة من اللي مش كده`); }
+  else if (a === 'clearmarks') s.rows.forEach(r => s.cols.forEach(c => { if (c.type === 'check') r[c.k] = false; }));
   else if (a === 'addcol') s.cols.push({ k:'c' + Date.now(), label:'عمود جديد', type:'text', w:1.2 });
   else if (a === 'delcol') { if (!confirm('حذف هذا العمود؟')) return; s.cols.splice(+t.dataset.c, 1); }
   else if (a === 'addsec') { const v = t.dataset.v, id = 'c' + Date.now();
