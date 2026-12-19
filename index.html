@@ -177,6 +177,27 @@ table.emp td .inp{padding:7px 9px}
 .tbl td{padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px;vertical-align:middle}
 .tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#fbf8ef}
 .tbl .muted{color:var(--muted);font-size:12.5px}
+@media (max-width:760px){
+  #readPages,.cv-pv-b{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #readPages.zoomed,.cv-pv-b.zoomed{align-items:flex-start!important}
+  #readPages:not(.zoomed)::before,.cv-pv-b:not(.zoomed)::before{content:'🔍 اضغط على الصفحة للتكبير';font-size:12px;color:var(--muted)}
+  #readPages.zoomed::before,.cv-pv-b.zoomed::before{content:'اضغط على الصفحة للرجوع للحجم الكامل';font-size:12px;color:var(--muted);position:sticky;right:0}
+}
+
+@media (max-width:760px){
+  #revList .tbl,#mineList .tbl{border:0;background:transparent;border-radius:0}
+  #revList .tbl thead,#mineList .tbl thead{display:none}
+  #revList .tbl tr,#mineList .tbl tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(11,37,65,.05)}
+  #revList .tbl td,#mineList .tbl td{border:0;padding:2px 0;font-size:13.5px}
+  #revList .tbl td[data-label]:not([data-label=""])::before,#mineList .tbl td[data-label]:not([data-label=""])::before{content:attr(data-label) ' : ';color:var(--muted);font-size:11.5px;font-weight:500}
+  #revList .tbl td:has(.st),#mineList .tbl td:has(.st){grid-column:2;grid-row:1;align-self:start}
+  #revList .tbl td:has(.st)::before,#mineList .tbl td:has(.st)::before{content:none!important}
+  #revList .tbl td:first-child,#mineList .tbl td:first-child{grid-column:1}
+  #revList .tbl td,#mineList .tbl td{grid-column:1}
+  #revList .tbl tr.click:hover td,#mineList .tbl tr.click:hover td{background:transparent}
+  .bulk{flex-wrap:wrap}
+}
+
 .empty{background:#fff;border:1.5px dashed var(--line);border-radius:14px;padding:40px;text-align:center;color:var(--muted)}
 .st{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
 .st:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -270,6 +291,57 @@ td.pc.hi{color:#1e8a5a!important;--pcb:#d6efe2}td.pc.mid{color:#9a7419!important
 .rbody tfoot td.tl,.b-rt.ft td.tl{text-align:right;white-space:nowrap;overflow:visible}.rbody tfoot td.tot,.b-rt.ft td.tot{direction:ltr;font-size:14px}
 .wiz-prev td.rs{background:#f6f1e1;text-align:center}.wiz-prev tfoot td{background:#f3e7c4;font-weight:700;color:var(--blue);font-size:11px}
 @media (max-width:700px){.kinds{grid-template-columns:1fr 1fr}.seg2{grid-template-columns:1fr}}
+
+/* ---------- phone ---------- */
+.cv-only-m{display:none}
+.cv-act{display:flex;gap:6px;align-items:center}
+.cv-mbar{display:flex;padding:2px 16px 4px;font-size:12px;color:var(--muted)}.cv-mbar #cvSetT{display:none}
+.cv-pv .box{width:min(900px,100%);max-height:94vh;display:flex;flex-direction:column;padding:12px;text-align:right}
+.cv-pv-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 4px 10px;color:var(--blue)}
+.cv-pv-b{overflow:auto;flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;background:#eef1f5;border-radius:12px;padding:10px 2px}
+@media (max-width:760px){
+  .cv-only-m{display:inline-flex}
+  .cv-top{position:sticky;top:0;z-index:30}
+  .cv-set{display:none;padding:10px 12px;gap:8px}
+  .cv-top.open .cv-set{display:grid;grid-template-columns:1fr 1fr}
+  .cv-top:not(.open) .cv-set{display:block;padding:0;border:0;height:0}
+  .cv-top:not(.open) .cv-set>*:not(.cv-act){display:none}
+  .cv-set label{display:flex;flex-direction:column;gap:3px;font-size:12px}.cv-set .inp{width:100%}
+  .cv-set .seg{display:flex}.cv-set .seg button{flex:1}.cv-set .sp{display:none}
+  .cv-mbar #cvSetT{display:inline-block}
+  .cv-mbar{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);font-size:12px}
+  .cv-mbar .cv-saved{flex:1;color:var(--muted)}
+  .cv-mbar button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 10px;font:700 12.5px Taj;color:var(--blue);cursor:pointer}
+  .cv-top.open #cvSetT{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .cv-act{position:fixed;bottom:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:1fr 1fr 1fr 1.6fr;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -6px 18px rgba(11,37,65,.12)}
+  .cv-act .btn{padding:10px 4px;font-size:13px;justify-content:center}
+  .tb{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 8px;gap:4px;scrollbar-width:none}.tb::-webkit-scrollbar{display:none}
+  .tb-g{flex:none}.tb-l{display:none}.tb button{min-width:38px;height:38px;font-size:15px}.tb select{height:38px}
+  .tb .sw-c{min-width:26px;width:26px;height:26px}
+  .cv-banner{padding:0 10px}.cv-banner .banner{font-size:12.5px}
+  .cv-stage{padding:10px 8px 96px}
+  .sheet.mob{width:100%!important;min-height:0!important;padding-left:14px!important;padding-right:14px!important;padding-bottom:18px!important;background-size:100% auto!important;background-position:top center!important;background-repeat:no-repeat!important;border-radius:10px;overflow:hidden;box-shadow:0 4px 16px rgba(11,37,65,.12)}
+  .sheet.mob .b-info{grid-template-columns:1fr!important;font-size:12px}
+  .sheet.mob .sh-title{font-size:19px;min-width:0;width:auto;margin:12px 0 4px}
+  .sheet.mob .b-h{font-size:15px}
+  .sheet.mob .rsec{margin-top:16px}
+  .sheet.mob .rsec-tools{display:flex;position:static;transform:none;flex-direction:row;justify-content:flex-end;gap:6px;margin-bottom:-4px}
+  .sheet.mob .rsec-tools button{width:32px;height:30px;font-size:13px}
+  .sheet.mob .rbody{font-size:15px;line-height:1.9;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .sheet.mob .rbody table{table-layout:auto;width:max-content;min-width:100%;font-size:14px}
+  .sheet.mob .rbody th{min-width:62px;padding:8px 6px;font-size:12.5px;white-space:normal}
+  .sheet.mob .rbody td{min-width:62px;height:42px;padding:6px 8px}
+  .sheet.mob .rbody th:not([data-type]){min-width:140px}
+  .sheet.mob .rbody th[data-type=num],.sheet.mob .rbody td.num{min-width:30px;width:30px}
+  .sheet.mob .rbody th[data-type=day]{min-width:54px;width:auto}
+  .sheet.mob .rbody td.ck{min-width:52px;font-size:18px}
+  .sheet.mob .rbody:has(table)::before{content:'↔ اسحب الجدول يمين وشمال لباقي الأعمدة';display:block;font-size:11.5px;color:var(--muted);margin:2px 0 4px;position:sticky;right:0}
+  .sheet.mob .sh-add{width:100%;padding:14px;font-size:15px}
+  .sheet.mob .b-sign{grid-template-columns:1fr 1fr;gap:10px;font-size:12px;margin-top:20px}
+  .modal .box.wiz{width:100%;max-height:92vh;overflow:auto;padding:18px 14px}
+  .wiz-prev{overflow-x:auto}.wiz-prev table{width:max-content;min-width:100%}.wiz-prev th,.wiz-prev td{min-width:44px}
+  .kind{padding:12px 6px}
+}
 
 .tc.auto .inp{background:#eef6f1;color:#1e8a5a;font-weight:700;border-style:dashed}.tc.auto em{font-style:normal;font-size:10.5px;color:#1e8a5a;background:#e6f5ee;padding:1px 6px;border-radius:10px}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
@@ -389,9 +461,10 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
         <label>الفترة من <input type="date" id="cvFrom" class="inp"></label><label>إلى <input type="date" id="cvTo" class="inp"></label>
         <div class="seg" id="cvOrient"><button type="button" data-o="portrait">طولي</button><button type="button" data-o="landscape">عرضي</button></div>
         <div class="seg" id="cvCal"><button type="button" data-c="greg">ميلادي</button><button type="button" data-c="hijri">هجري</button></div>
-        <span class="sp"></span><span class="cv-saved" id="cvSaved"></span>
-        <button class="btn btn-ghost btn-sm" id="cvPdf">⬇ PDF</button><button class="btn btn-gold btn-sm" id="cvWord">⬇ Word</button><button class="btn btn-blue btn-sm" id="cvSubmit">إرسال للإدارة ➤</button>
+        <span class="sp"></span>
+        <div class="cv-act"><button class="btn btn-ghost btn-sm cv-only-m" id="cvPrev">👁 معاينة</button><button class="btn btn-ghost btn-sm" id="cvPdf">⬇ PDF</button><button class="btn btn-gold btn-sm" id="cvWord">⬇ Word</button><button class="btn btn-blue btn-sm" id="cvSubmit">إرسال للإدارة ➤</button></div>
       </div>
+      <div class="cv-mbar cv-only-m"><span class="cv-saved" id="cvSaved"></span><button type="button" id="cvSetT">⚙ الفترة والاتجاه</button></div>
       <div class="tb" id="tb"></div>
     </div>
     <div class="cv-banner" id="cvBanner"></div>
@@ -32689,6 +32762,7 @@ async function openRead(R){
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-ok" id="doApprove">✓ اعتماد</button><button class="btn btn-bad" id="doReturn">↩ إعادة للتعديل</button></div></div></div>` : ''}`;
   if (canReview) { $('#doApprove').onclick = () => review('approved'); $('#doReturn').onclick = () => review('returned'); }
   $('#readPages').innerHTML = '<div class="loading">جارٍ تجهيز المعاينة…</div>';
+  $('#readPages').classList.remove('zoomed'); zoomable($('#readPages'), () => RR);
   await renderInto(R, $('#readPages'), $('#readPages').clientWidth - 10);
 }
 async function review(decision){
@@ -32890,14 +32964,16 @@ const BODY = { table: null, ul: '<ul><li><br></li></ul>', ol: '<ol><li><br></li>
 
 /* ---------- sheet ---------- */
 async function cvPaintSheet(){
-  const sh = $('#sheet'); sh.className = 'sheet ' + CV.orient;
+  const sh = $('#sheet'); sh.className = 'sheet ' + CV.orient + (isMob() ? ' mob' : '');
   const bg = await composedBg(CV.orient, uploadDate(CV)), L = LAYOUT[CV.orient];
   const cut = (y0, y1) => { const k = bg.canvas.width / L.W, c = document.createElement('canvas'); c.width = bg.canvas.width; c.height = Math.round((y1 - y0) * k);
     c.getContext('2d').drawImage(bg.canvas, 0, Math.round(y0 * k), c.width, c.height, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .9); };
   const key = CV.orient + '|' + uploadDate(CV);
   if (!cvSlices[key]) cvSlices[key] = { head: cut(0, L.content.top - 8), mid: cut(L.content.top + 60, L.content.top + 260), foot: cut(L.H - 92, L.H) };
   const sl = cvSlices[key];
-  sh.style.backgroundImage = `url(${sl.head}), url(${sl.foot}), url(${sl.mid})`;
+  // on a phone the page is shown at full width with only the letterhead top, so the text stays readable; the A4 page is in «معاينة» and the PDF
+  if (isMob()) { sh.style.backgroundImage = `url(${sl.head})`; sh.style.paddingTop = `calc(${((L.content.top - 8) / L.W * 100).toFixed(2)}% + 12px)`; }
+  else { sh.style.backgroundImage = `url(${sl.head}), url(${sl.foot}), url(${sl.mid})`; sh.style.paddingTop = ''; }
   const em = exportModel(CV);
   $('#shInfo').className = 'b-info'; $('#shInfo').innerHTML = em.info.map(([k, v]) => `<div class="it"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('');
   await prepStamp(CV);
@@ -32905,7 +32981,11 @@ async function cvPaintSheet(){
     (CV._stamp ? `<div><div class="l">اعتماد مدير القسم</div><img class="stamp" src="${CV._stamp.url}" alt=""></div>` : `<div><div class="l">اعتماد مدير القسم</div><div class="nm"></div><div class="s">التوقيع: ....................................</div></div>`);
   cvFit();
 }
-function cvFit(){ const st = $('.cv-stage'), sh = $('#sheet'); if (!st || !sh) return; const W = CV && CV.orient === 'landscape' ? 1123 : 794; const z = Math.min(1, (st.clientWidth - 24) / W); sh.style.zoom = z; }
+const isMob = () => innerWidth <= 760;
+let cvWasMob = null;
+function cvFit(){ const st = $('.cv-stage'), sh = $('#sheet'); if (!st || !sh) return;
+  const mob = isMob(); if (cvWasMob !== null && mob !== cvWasMob && CV) { cvWasMob = mob; cvPaintSheet(); return; } cvWasMob = mob;
+  if (mob) { sh.style.zoom = 1; return; } const W = CV && CV.orient === 'landscape' ? 1123 : 794; const z = Math.min(1, (st.clientWidth - 24) / W); sh.style.zoom = z; }
 window.addEventListener('resize', () => { if (view === 'canvas') cvFit(); });
 
 function secHTML(x){
@@ -33116,6 +33196,11 @@ function cvBind(){
   $('#cvOrient').onclick = (e) => { const b = e.target.closest('[data-o]'); if (!b) return; CV.orient = b.dataset.o; $$('#cvOrient button').forEach(x => x.classList.toggle('on', x === b)); cvChanged(); cvPaintSheet(); };
   $('#cvCal').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; CV.cal = b.dataset.c; $$('#cvCal button').forEach(x => x.classList.toggle('on', x === b)); cvChanged(); cvPaintSheet(); };
   $('#cvPdf').onclick = async () => { cvCollect(); await exportPDF(CV); };
+  $('#cvSetT').onclick = () => $('.cv-top').classList.toggle('open');
+  $('#cvPrev').onclick = async () => { cvCollect(); const m = document.createElement('div'); m.className = 'modal cv-pv';
+    m.innerHTML = `<div class="box"><div class="cv-pv-h"><b>معاينة التقرير كما سيُطبع</b><button class="btn btn-ghost btn-sm" data-close>✕ إغلاق</button></div><div class="cv-pv-b"><div class="loading">جارٍ تجهيز المعاينة…</div></div></div>`;
+    document.body.appendChild(m); m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) m.remove(); });
+    const box = $('.cv-pv-b', m); zoomable(box, () => CV); await renderInto(CV, box, box.clientWidth - 4); };
   $('#cvWord').onclick = async () => { cvCollect(); await exportWord(CV); };
   $('#cvSubmit').onclick = async () => {
     cvCollect(); if (!CV.sections.some(filled)) return toast('اكتب محتوى في قسم واحد على الأقل', true);
@@ -33201,6 +33286,17 @@ $('#go').onclick = login;
 $('#code').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
 $('#logout').onclick = async () => { await flushSave(); try { await rpc('rpt_logout', T()); } catch(e){} endSession(); };
 
+
+/* phone: list rows become cards, each value labelled with its column name */
+new MutationObserver(() => $$('#revList .tbl, #mineList .tbl').forEach(t => { if (t.dataset.lb) return; t.dataset.lb = 1; const hs = [...t.querySelectorAll('thead th')].map(h => h.textContent.trim());
+  t.querySelectorAll('tbody tr').forEach(tr => [...tr.cells].forEach((c, i) => c.setAttribute('data-label', hs[i] || ''))); })).observe(document.body, { childList: true, subtree: true });
+
+/* phone: tap a page preview to zoom in (then scroll sideways), tap again to fit */
+function zoomable(box, getR){
+  if (box.dataset.zb) return; box.dataset.zb = 1;
+  box.addEventListener('click', async (e) => { if (!isMob() || !e.target.closest('.pwrap')) return; const R = getR(); if (!R) return;
+    const z = box.classList.toggle('zoomed'), y = scrollY; await renderInto(R, box, z ? 760 : box.clientWidth - 10); scrollTo(0, y); });
+}
 cvBind();
 (async function boot(){
   const t = ls.get('rpt_token');
