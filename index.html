@@ -33185,6 +33185,16 @@ async function saveSettings(data, msg){
   try { busy(true, 'جارٍ الحفظ…'); ST = await rpc('rpt_admin_save_settings', T({ p_data: data })); busy(false); toast(msg); drawSettings(); await loadWin(); }
   catch (e) { busy(false); toast(errText(e), true); }
 }
+// on/off switches save straight away (no need to press «حفظ»)
+$('#setBody').addEventListener('change', async (e) => {
+  const id = e.target.id; if (id !== 'sWaOn' && id !== 'sOtpOn') return;
+  const on = e.target.checked, key = id === 'sWaOn' ? 'wa_enabled' : 'otp_enabled';
+  if (id === 'sWaOn' && on && !(ST.wa_provider === 'hatif' ? (ST.hatif_client_id && ST.hatif_has_secret && ST.hatif_channel_id) : (ST.wa_phone_id && ST.has_token))) {
+    e.target.checked = false; return toast('احفظ بيانات الربط الأول، وبعدين شغّل التنبيهات', true); }
+  try { ST = await rpc('rpt_admin_save_settings', T({ p_data: { [key]: on } }));
+    toast(id === 'sWaOn' ? (on ? '✓ تنبيهات واتساب اتشغّلت — والدخول بواتساب ظهر في صفحة الدخول' : 'تنبيهات واتساب اتقفلت') : (on ? '✓ الدخول بكود واتساب اتشغّل' : 'الدخول بكود واتساب اتقفل'));
+  } catch (er) { e.target.checked = !on; toast(errText(er), true); }
+});
 $('#setBody').addEventListener('click', async (e) => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.id === 'sSaveWin') return saveSettings({ win_day: +$('#sDay').value, win_from: $('#sFrom').value, win_to: $('#sTo').value }, 'تم حفظ موعد الإرسال ✓');
