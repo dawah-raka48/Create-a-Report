@@ -186,6 +186,23 @@ table.emp td .inp{padding:7px 9px}
 .tbl td{padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px;vertical-align:middle}
 .tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#fbf8ef}
 .tbl .muted{color:var(--muted);font-size:12.5px}
+/* ---------- confirmation dialog ---------- */
+.ask-m{animation:askBg .18s ease}.ask-m.out{opacity:0;transition:opacity .15s}
+@keyframes askBg{from{opacity:0}to{opacity:1}}
+.ask{width:min(400px,100%)!important;text-align:center!important;padding:26px 24px 20px!important;border-radius:22px!important;border-top:5px solid var(--blue);animation:askIn .22s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes askIn{from{transform:translateY(14px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.ask.danger{border-top-color:#c0392b}.ask.warn{border-top-color:#d49a1c}.ask.ok{border-top-color:#1e8a5a}
+.ask-ic{width:68px;height:68px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#eef4fb;box-shadow:0 0 0 7px #f5f8fc}
+.ask.danger .ask-ic{background:#fdecea;box-shadow:0 0 0 7px #fef5f4}.ask.warn .ask-ic{background:#fff4dc;box-shadow:0 0 0 7px #fffaee}.ask.ok .ask-ic{background:#e6f5ee;box-shadow:0 0 0 7px #f3fbf7}
+.ask h3{margin:0 0 6px;font:700 19px Messiri;color:var(--blue)}
+.ask p{margin:0 0 4px;font-size:14.5px;line-height:1.8;color:var(--text)}.ask p.sub{font-size:12.5px;color:var(--muted)}
+.ask-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.ask-b .btn{justify-content:center;padding:11px;font-size:14px;border-radius:12px}
+.ask .ask-ok{background:var(--blue);color:#fff;border:0}.ask.danger .ask-ok{background:#c0392b}.ask.warn .ask-ok{background:#d49a1c}.ask.ok .ask-ok{background:#1e8a5a}
+.ask .ask-ok:hover{filter:brightness(1.08)}
+.ask-b .btn:focus-visible{outline:3px solid rgba(184,150,58,.55);outline-offset:2px}
+@media (max-width:760px){.ask-m{align-items:flex-end!important;padding:0!important}.ask{width:100%!important;border-radius:22px 22px 0 0!important;padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}}
+
 /* ---------- submission-window card ---------- */
 .win-hint{display:flex;align-items:center;gap:14px;text-align:right!important;padding:14px 16px!important;border-radius:16px!important;border:1px solid transparent;
   box-shadow:0 6px 18px rgba(11,37,65,.07);position:relative;overflow:hidden;line-height:1.6}
@@ -32646,7 +32663,7 @@ async function refreshBadge(){
   try { const l = await rpc('rpt_list_reports', T({ p_status:'submitted' })); ['#pendBadge', '#pendBadge2'].forEach(q => { const b = $(q); if (b) { b.textContent = l.length; b.classList.toggle('hidden', !l.length); } }); } catch(e){}
 }
 async function go(v, arg){
-  if (view === 'editor' && MODE === 'template' && tplDirty && !confirm('في تغييرات على النموذج لم تُحفظ. الخروج بدون حفظ؟')) return;
+  if (view === 'editor' && MODE === 'template' && tplDirty && !await askConfirm('في تغييرات على النموذج لم تُحفظ. الخروج بدون حفظ؟')) return;
   if (v === 'pending') { revMode = 'pending'; v = 'review'; } else if (v === 'review' && !(arg && arg.keep)) revMode = 'all';
   if (S.user && S.user.role === 'manager' && ['editor','canvas','mine'].includes(v) && !(arg && typeof arg === 'object' && arg.id)) { v = 'review'; revMode = 'pending'; }
   if (view === 'canvas' && v !== 'canvas') await cvFlush();
@@ -32917,7 +32934,7 @@ $('#ed').addEventListener('input', (e) => {
 $('#ed').addEventListener('change', (e) => { // column type/width changes reshape the row editors
   if (e.target.dataset.ck) { const y = $('.editor').scrollTop; drawEditor(); $('.editor').scrollTop = y; }
 });
-$('#ed').addEventListener('click', (e) => {
+$('#ed').addEventListener('click', async (e) => {
   const t = e.target.closest('[data-act]'); if (!t || locked()) return;
   const a = t.dataset.act, s = t.dataset.s !== undefined ? M.sections[+t.dataset.s] : null;
   if (a === 'orient') M.orient = t.dataset.v; else if (a === 'cal') M.cal = t.dataset.v; else if (a === 'toggle') s.on = t.checked;
@@ -32929,14 +32946,14 @@ $('#ed').addEventListener('click', (e) => {
     toast(`تم تعليم «${lbl}» لكل الصفوف ✓ — شيل العلامة من اللي مش كده`); }
   else if (a === 'clearmarks') s.rows.forEach(r => s.cols.forEach(c => { if (c.type === 'check') r[c.k] = false; }));
   else if (a === 'addcol') s.cols.push({ k:'c' + Date.now(), label:'عمود جديد', type:'text', w:1.2 });
-  else if (a === 'delcol') { if (!confirm('حذف هذا العمود؟')) return; s.cols.splice(+t.dataset.c, 1); }
+  else if (a === 'delcol') { if (!await askConfirm('حذف هذا العمود؟')) return; s.cols.splice(+t.dataset.c, 1); }
   else if (a === 'addsec') { const v = t.dataset.v, id = 'c' + Date.now();
     M.sections.push(v === 'text' ? { id, kind:'text', heading:'قسم جديد', on:true, text:'', custom:true }
       : v === 'list' ? { id, kind:'list', heading:'قسم جديد', on:true, items:[''], custom:true }
       : v === 'table' ? NEW_TABLE()
       : v === 'kpi' ? { id, kind:'kpi', heading:'مؤشرات الأداء', on:true, rows:[{ name:'', target:'', actual:'' }], custom:true }
       : { id, kind:'note', heading:'تنبيه', on:true, text:'', custom:true }); }
-  else if (a === 'delsec') { if (!confirm('حذف هذا القسم؟')) return; M.sections.splice(+t.dataset.s, 1); }
+  else if (a === 'delsec') { if (!await askConfirm('حذف هذا القسم؟')) return; M.sections.splice(+t.dataset.s, 1); }
   else return;
   const y = $('.editor').scrollTop; drawEditor(); $('.editor').scrollTop = y;
   if (a === 'additem' || a === 'addrow' || a === 'addtrow') { const last = $$(`[data-s="${t.dataset.s}"][data-${a==='additem'?'i':'r'}]`).pop(); if (last) last.focus(); }
@@ -32982,7 +32999,7 @@ $('#submit').onclick = async () => {
   if (MODE === 'template') return saveTemplate();
   if (!M.sections.some(filled)) return toast('أضف محتوى لقسم واحد على الأقل قبل الإرسال', true);
   const ws = winState(M); if (ws.st === 'early') return toast('الإرسال للاعتماد يفتح ' + dayTxt(ws.due) + ' الساعة ' + fmt12(WIN.from), true);
-  if (!confirm(ws.st === 'late' ? 'فات موعد الإرسال — التقرير هيترسل ويتعلّم «متأخر». متابعة؟' : 'إرسال التقرير للإدارة؟ لن تتمكن من تعديله إلا إذا أُعيد إليك.')) return;
+  if (!await askConfirm(ws.st === 'late' ? 'فات موعد الإرسال — التقرير هيترسل ويتعلّم «متأخر». متابعة؟' : 'إرسال التقرير للإدارة؟ لن تتمكن من تعديله إلا إذا أُعيد إليك.')) return;
   busy(true, 'جارٍ إرسال التقرير…');
   try {
     if (!M.id) dirty = true; await flushSave(); if (dirty) throw new Error('save failed');
@@ -32993,6 +33010,27 @@ $('#submit').onclick = async () => {
 };
 
 
+
+/* ---------------- confirmation dialog in the platform's own design (instead of the browser's) ---------------- */
+function askConfirm(msg, o = {}){
+  return new Promise((res) => {
+    const m = String(msg || ''), danger = o.danger ?? /حذف/.test(m), send = /إرسال|ترسل/.test(m), approve = /^اعتماد/.test(m), back = /^إعادة/.test(m), late = /متأخر/.test(m);
+    const ic = o.icon || (danger ? '🗑️' : late ? '⏰' : send ? '📤' : approve ? '✅' : back ? '↩️' : '❓');
+    const title = o.title || (danger ? 'تأكيد الحذف' : send ? 'إرسال التقرير' : approve ? 'اعتماد التقرير' : back ? 'إعادة التقرير' : 'تأكيد');
+    const ok = o.ok || (danger ? 'نعم، احذف' : send ? 'نعم، أرسل' : approve ? 'اعتماد' : back ? 'إعادة للموظف' : 'تأكيد');
+    const tone = danger ? 'danger' : late ? 'warn' : approve ? 'ok' : 'info';
+    const parts = m.split(/(?<=[؟?.])\s+|\s+—\s+/).filter(Boolean);
+    const box = document.createElement('div'); box.className = 'modal ask-m'; box.setAttribute('role', 'alertdialog'); box.setAttribute('aria-modal', 'true');
+    box.innerHTML = `<div class="box ask ${tone}"><div class="ask-ic">${ic}</div><h3>${esc(title)}</h3>
+      <p>${esc(parts[0] || m)}</p>${parts.length > 1 ? `<p class="sub">${esc(parts.slice(1).join(' — '))}</p>` : ''}${danger ? '<p class="sub">⚠ لا يمكن التراجع عن هذه الخطوة.</p>' : ''}
+      <div class="ask-b"><button type="button" class="btn ask-ok">${esc(ok)}</button><button type="button" class="btn btn-ghost ask-no">${esc(o.cancel || 'إلغاء')}</button></div></div>`;
+    const done = (v) => { document.removeEventListener('keydown', key, true); box.classList.add('out'); setTimeout(() => box.remove(), 160); res(v); };
+    const key = (e) => { if (e.key === 'Escape') { e.preventDefault(); done(false); } else if (e.key === 'Enter') { e.preventDefault(); done(!(danger && document.activeElement === $('.ask-no', box))); } };
+    box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('.ask-no')) done(false); else if (e.target.closest('.ask-ok')) done(true); });
+    document.addEventListener('keydown', key, true);
+    document.body.appendChild(box); setTimeout(() => (danger ? $('.ask-no', box) : $('.ask-ok', box)).focus(), 30);
+  });
+}
 /* ---------------- submission window (Saudi time, UTC+3 all year) ---------------- */
 const WDAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 let WIN = { day:4, from:'08:00', to:'14:00' };
@@ -33056,7 +33094,7 @@ $('#mineList').addEventListener('click', async (e) => {
   const dup = e.target.closest('[data-dup]');
   if (dup) { e.stopPropagation(); duplicateReport(dup.dataset.dup); return; }
   const del = e.target.closest('[data-del]');
-  if (del) { e.stopPropagation(); if (!confirm('حذف هذا التقرير نهائياً؟')) return;
+  if (del) { e.stopPropagation(); if (!await askConfirm('حذف هذا التقرير نهائياً؟')) return;
     try { await rpc('rpt_delete_report', T({ p_id: del.dataset.del })); toast('تم حذف التقرير'); loadMine(); } catch (er) { toast(errText(er), true); } return; }
   const row = e.target.closest('[data-open]'); if (!row) return;
   try { busy(true, 'جارٍ فتح التقرير…'); const R = fromServer(await rpc('rpt_get_report', T({ p_id: row.dataset.open }))); busy(false);
@@ -33100,9 +33138,9 @@ $('#revList').addEventListener('change', (e) => {
 $('#revList').addEventListener('click', async (e) => {
   if (e.target.closest('.sel, .bulk label, #selAll')) { e.stopPropagation(); return; }
   if (e.target.closest('#bulkDel')) { const ids = selected(); if (!ids.length) return;
-    if (!confirm(`حذف ${ids.length} ${ids.length === 1 ? 'تقرير' : 'تقارير'} نهائياً؟`)) return; await deleteReports(ids); loadReview(); return; }
+    if (!await askConfirm(`حذف ${ids.length} ${ids.length === 1 ? 'تقرير' : 'تقارير'} نهائياً؟`)) return; await deleteReports(ids); loadReview(); return; }
   const del = e.target.closest('[data-del]');
-  if (del) { if (!confirm('حذف هذا التقرير نهائياً؟')) return; await deleteReports([del.dataset.del]); loadReview(); return; }
+  if (del) { if (!await askConfirm('حذف هذا التقرير نهائياً؟')) return; await deleteReports([del.dataset.del]); loadReview(); return; }
   const row = e.target.closest('[data-open]'); if (!row) return;
   try { busy(true, 'جارٍ فتح التقرير…'); const R = fromServer(await rpc('rpt_get_report', T({ p_id: row.dataset.open }))); busy(false); go('read', R); }
   catch (er) { busy(false); toast(errText(er), true); }
@@ -33132,7 +33170,7 @@ async function openRead(R){
 async function review(decision){
   const note = $('#revNote').value.trim();
   if (decision === 'returned' && !note) { toast(ERR.NOTE_REQUIRED, true); $('#revNote').focus(); return; }
-  if (!confirm(decision === 'approved' ? 'اعتماد هذا التقرير؟' : 'إعادة التقرير للموظف للتعديل؟')) return;
+  if (!await askConfirm(decision === 'approved' ? 'اعتماد هذا التقرير؟' : 'إعادة التقرير للموظف للتعديل؟')) return;
   try { busy(true); await rpc('rpt_review', T({ p_id: RR.id, p_decision: decision, p_note: note })); busy(false);
     toast(decision === 'approved' ? 'تم اعتماد التقرير ✓' : 'تمت إعادة التقرير للموظف'); go('review'); }
   catch (e) { busy(false); toast(errText(e), true); }
@@ -33140,7 +33178,7 @@ async function review(decision){
 $('#readBack').onclick = () => go(readFrom === 'review' && revMode === 'pending' ? 'pending' : readFrom);
 $('#readPdf').onclick = () => exportPDF(RR);
 $('#readDup').onclick = () => duplicateReport(RR.id);
-$('#readDel').onclick = async () => { if (!confirm('حذف هذا التقرير نهائياً؟')) return; await deleteReports([RR.id]); go(readFrom === 'review' && revMode === 'pending' ? 'pending' : readFrom); };
+$('#readDel').onclick = async () => { if (!await askConfirm('حذف هذا التقرير نهائياً؟')) return; await deleteReports([RR.id]); go(readFrom === 'review' && revMode === 'pending' ? 'pending' : readFrom); };
 $('#readWord').onclick = () => exportWord(RR);
 
 /* ---------------- dashboard ---------------- */
@@ -33313,7 +33351,7 @@ $('#setBody').addEventListener('click', async (e) => {
     else { d.wa_phone_id = toLatin($('#sPid').value).trim(); d.wa_version = $('#sVer').value.trim(); const tk = $('#sTok').value.trim(); if (tk) d.wa_token = tk;
       if (d.wa_enabled && (!d.wa_phone_id || (!tk && !ST.has_token))) return toast('عشان تفعّل التنبيهات حط Phone number ID والـAccess token', true); }
     return saveSettings(d, 'تم حفظ إعدادات واتساب ✓'); }
-  if (t.id === 'hDel') { if (!confirm('حذف بيانات الربط مع هاتف؟ التنبيهات هتقف لحد ما تحط بيانات جديدة.')) return; return saveSettings({ hatif_clear: true, wa_enabled: false }, 'تم حذف بيانات الربط'); }
+  if (t.id === 'hDel') { if (!await askConfirm('حذف بيانات الربط مع هاتف؟ التنبيهات هتقف لحد ما تحط بيانات جديدة.')) return; return saveSettings({ hatif_clear: true, wa_enabled: false }, 'تم حذف بيانات الربط'); }
   if (t.id === 'hTest') {
     const d = { wa_provider: 'hatif', hatif_client_id: $('#hCid').value.trim(), hatif_channel_id: $('#hCh').value.trim() }; const sc = $('#hSec').value.trim(); if (sc) d.hatif_client_secret = sc;
     if (!d.hatif_client_id || (!sc && !ST.hatif_has_secret)) return toast('حط معرّف العميل والسر الأول', true);
@@ -33326,7 +33364,7 @@ $('#setBody').addEventListener('click', async (e) => {
         <div class="set-note" dir="ltr" style="text-align:right">${esc(c.id)}</div></button>`).join('');
     } catch (er) { busy(false); toast(errText(er), true); } return; }
   if (t.dataset.ch) { $('#hCh').value = t.dataset.ch; $$('[data-ch]').forEach(b => b.style.borderColor = b === t ? 'var(--blue)' : ''); toast('اتختارت القناة — اضغط «حفظ إعدادات واتساب»'); return; }
-  if (t.id === 'sTokDel') { if (!confirm('حذف التوكن المحفوظ؟ التنبيهات هتقف لحد ما تحط توكن جديد.')) return; return saveSettings({ wa_clear_token: true, wa_enabled: false }, 'تم حذف التوكن'); }
+  if (t.id === 'sTokDel') { if (!await askConfirm('حذف التوكن المحفوظ؟ التنبيهات هتقف لحد ما تحط توكن جديد.')) return; return saveSettings({ wa_clear_token: true, wa_enabled: false }, 'تم حذف التوكن'); }
   if (t.id === 'sTest') { try { busy(true, 'جارٍ الإرسال…'); const r = await rpc('rpt_admin_wa_test', T({ p_template: $('#sTestTpl').value.trim(), p_lang: '' })); busy(false);
       const ok = r.status === 'sent' || r.status === 'queued';
       $('#sTestRes').innerHTML = `<div class="win-hint ${ok ? 'open' : 'late'}">${ok ? '✓ اتبعتت — شوف جوالك' : '❌ ماتبعتتش: ' + esc(waErr(r.detail))}</div>`;
@@ -33385,7 +33423,7 @@ $('#usersBox').addEventListener('click', async e => {
     try { await rpc('rpt_admin_save_user', T({ p_id: id, p_data: data })); toast('تم حفظ بيانات الموظف ✓'); if (id === S.user.id) { S.user = await rpc('rpt_me', T()); } loadAdmin(); } catch (er) { toast(errText(er), true); }
   }
   if (e.target.closest('[data-reset]')) {
-    if (!confirm(`إنشاء كود جديد لـ ${u.name}؟ الكود القديم سيتوقف فوراً.`)) return;
+    if (!await askConfirm(`إنشاء كود جديد لـ ${u.name}؟ الكود القديم سيتوقف فوراً.`)) return;
     try { const r = await rpc('rpt_admin_reset_code', T({ p_id: id })); showCode(u.name, r.code); } catch (er) { toast(errText(er), true); }
   }
 });
@@ -33400,7 +33438,7 @@ $('#dAdd').onclick = async () => { const n = $('#dNew').value.trim(); if (!n) re
 $('#deptBox').addEventListener('click', async e => {
   const row = e.target.closest('[data-d]'); if (!row) return; const id = +row.dataset.d;
   if (e.target.closest('[data-dsave]')) { try { await rpc('rpt_admin_save_dept', T({ p_id: id, p_name: $('input', row).value })); toast('تم حفظ اسم القسم ✓'); $('#fDept').innerHTML = ''; loadAdmin(); } catch (er) { toast(errText(er), true); } }
-  if (e.target.closest('[data-ddel]')) { if (!confirm('حذف هذا القسم؟')) return; try { await rpc('rpt_admin_delete_dept', T({ p_id: id })); toast('تم حذف القسم'); $('#fDept').innerHTML = ''; loadAdmin(); } catch (er) { toast(errText(er), true); } }
+  if (e.target.closest('[data-ddel]')) { if (!await askConfirm('حذف هذا القسم؟')) return; try { await rpc('rpt_admin_delete_dept', T({ p_id: id })); toast('تم حذف القسم'); $('#fDept').innerHTML = ''; loadAdmin(); } catch (er) { toast(errText(er), true); } }
 });
 
 /* ================= On-page report builder (demo) =================
@@ -33706,7 +33744,7 @@ function cvBind(){
   const sh = $('#sheet');
   sh.addEventListener('input', () => { const c = selCell(); if (c) cvCalc(c.closest('table')); cvChanged(); });
   sh.addEventListener('paste', (e) => { e.preventDefault(); const tx = (e.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, tx); });
-  sh.addEventListener('click', (e) => {
+  sh.addEventListener('click', async (e) => {
     if (cvLocked()) return;
     const ck = e.target.closest('td.ck'); if (ck) { ck.textContent = ck.textContent.trim() === '✓' ? '' : '✓';
       const tr = ck.parentElement, i = [...tr.children].indexOf(ck), th = ck.closest('table').tHead.rows[0].cells;   // نفذ / لم ينفذ can't both be on
@@ -33714,7 +33752,7 @@ function cvBind(){
       cvChanged(); return; }
     const sa = e.target.closest('[data-sa]'); if (!sa) return;
     const sec = sa.closest('.rsec');
-    if (sa.dataset.sa === 'del') { if (!confirm('حذف هذا القسم؟')) return; sec.remove(); }
+    if (sa.dataset.sa === 'del') { if (!await askConfirm('حذف هذا القسم؟')) return; sec.remove(); }
     if (sa.dataset.sa === 'up' && sec.previousElementSibling) sec.previousElementSibling.before(sec);
     if (sa.dataset.sa === 'down' && sec.nextElementSibling) sec.nextElementSibling.after(sec);
     cvChanged();
@@ -33742,7 +33780,7 @@ function cvBind(){
   $('#cvWord').onclick = async () => { cvCollect(); await exportWord(CV); };
   $('#cvSubmit').onclick = async () => {
     cvCollect(); if (!CV.sections.some(filled)) return toast('اكتب محتوى في قسم واحد على الأقل', true);
-    if (!confirm('إرسال التقرير للإدارة؟')) return;
+    if (!await askConfirm('إرسال التقرير للإدارة؟')) return;
     { const ws = winState(CV); if (ws.st === 'early') { toast('الإرسال للاعتماد يفتح ' + dayTxt(ws.due) + ' الساعة ' + fmt12(WIN.from), true); return; } }
     busy(true, 'جارٍ الإرسال…'); try { cvDirty = true; await cvFlush(); const r = await rpc('rpt_submit_report', T({ p_id: CV.id })); CV.status = r.status; CV.submitted_at = r.submitted_at; busy(false); toast('تم إرسال التقرير للإدارة ✓'); go('mine'); }
     catch (e) { busy(false); toast(errText(e), true); }
