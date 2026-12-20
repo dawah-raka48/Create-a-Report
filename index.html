@@ -257,6 +257,56 @@ table.emp td .inp{padding:7px 9px}
 @media (max-width:760px){.mh{padding:18px;border-radius:20px}.mh-top{flex-wrap:wrap}.mh-new{width:100%;justify-content:center}.mh-av{width:48px;height:48px;font-size:20px}.mh-who h2{font-size:20px}
   .mwin{flex-wrap:wrap}.mwin-cd{width:100%;display:flex;justify-content:center;gap:8px;align-items:center}.mk{gap:10px}.mk>div{padding:12px}.mk i{width:38px;height:38px;font-size:17px}.mk>div>div{min-width:0}.mk b{font-size:20px}
   .mg{grid-template-columns:1fr}.mf{overflow-x:auto;flex-wrap:nowrap;width:100%}.mf button{flex:none}}
+/* ---------- all reports / review page ---------- */
+#v-review .wrap{max-width:1180px}
+.rh{position:relative;overflow:hidden;border-radius:24px;padding:24px 28px;margin-bottom:16px;color:#fff;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  background:radial-gradient(120% 140% at 0% 0%,#1f5687 0%,#17426b 45%,#0b2541 100%);box-shadow:0 14px 34px rgba(11,37,65,.18)}
+.rh:after{content:'';position:absolute;inset-inline-end:-90px;bottom:-110px;width:260px;height:260px;border-radius:50%;border:38px solid rgba(220,194,122,.12);pointer-events:none}
+.rh-t{flex:1;min-width:240px;display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.rh-ic{flex:none;width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#dcc27a,#b8963a);display:grid;place-items:center;font-size:25px;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.rh h2{margin:0;font:700 25px Messiri;color:#fff}.rh p{margin:4px 0 0;font-size:13px;color:#c8d5e4}
+.rh-k{display:flex;gap:10px;position:relative;z-index:1;flex-wrap:wrap}
+.rh-k button{min-width:104px;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:10px 14px;color:#fff;cursor:pointer;font-family:inherit;transition:.15s}
+.rh-k button:hover{background:rgba(255,255,255,.14)}.rh-k button.on{background:rgba(220,194,122,.2);border-color:rgba(220,194,122,.7)}
+.rh-k b{display:block;font:800 24px Messiri;line-height:1.2}.rh-k span{font-size:12px;color:#c8d5e4}
+.rh-k .wait b{color:#f2dfa6}.rh-k .ok b{color:#8be0b6}.rh-k .ret b{color:#f6b3a8}.rh-k .lt b{color:#f6b3a8}
+.rf{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 14px;margin-bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 4px 14px rgba(11,37,65,.04)}
+.rf-chips{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.rf-chips button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:20px;font:700 13px Taj;color:var(--muted);cursor:pointer}
+.rf-chips button.on{background:var(--blue);border-color:var(--blue);color:#fff}.rf-chips button em{font-style:normal;opacity:.7;margin-inline-start:5px}
+.rf-in{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rf .fld{margin:0;min-width:0}.rf .inp{height:40px;border-radius:12px;min-width:150px}
+.rf-s{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);width:250px;box-sizing:border-box}
+.rf-s input{border:0;outline:0;background:transparent;flex:1;min-width:0;font:14px Taj;color:var(--text)}
+.rf-s:focus-within{border-color:var(--blue-m);background:#fff}
+.rl{display:flex;flex-direction:column;gap:10px}
+.rl-bulk{display:flex;align-items:center;gap:14px;padding:4px 6px;font-size:13.5px}
+.rl-bulk label{display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}.rl-bulk .btn{margin-inline-start:auto}
+.rl-bulk input,.rr input[type=checkbox]{width:17px;height:17px;accent-color:var(--blue)}
+.rl-g{font:700 13px Messiri;color:var(--muted);margin:10px 4px 0;display:flex;align-items:center;gap:10px}
+.rl-g:after{content:'';flex:1;height:1px;background:var(--line)}
+.rr{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1.3fr) minmax(0,1.4fr) auto auto;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;cursor:pointer;transition:.16s;overflow:hidden}
+.rr:before{content:'';position:absolute;inset-inline-start:0;top:12px;bottom:12px;width:4px;border-radius:4px;background:#c9d2dd}
+.rr.approved:before{background:#1e8a5a}.rr.submitted:before{background:#d49a1c}.rr.returned:before{background:#c0392b}
+.rr:hover{border-color:#cdd8e5;box-shadow:0 10px 24px rgba(11,37,65,.08);transform:translateY(-1px)}
+.rr.nosel{grid-template-columns:auto minmax(0,1.3fr) minmax(0,1.4fr) auto auto}
+.rr-av{width:44px;height:44px;border-radius:14px;background:#eef4fb;color:var(--blue);display:grid;place-items:center;font:800 18px Messiri}
+.rr.submitted .rr-av{background:#fff4dc;color:#9a6a00}.rr.approved .rr-av{background:#e6f5ee;color:#1e8a5a}.rr.returned .rr-av{background:#fbeae8;color:#c0392b}
+.rr-who b,.rr-what b{display:block;font:700 15px Messiri;color:var(--blue);line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rr-who span,.rr-what span{display:block;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rr-what b{color:var(--text);font-family:Taj;font-size:14px}
+.rr-st{display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:end}.rr-st small{font-size:12px;color:var(--muted);white-space:nowrap}
+.rr-st .st.late{margin:0}
+.rr-act{display:flex;gap:6px}.rr-act .btn{padding:7px 12px!important;font-size:12.5px!important;border-radius:10px!important}
+.rr-go{background:var(--blue)!important;color:#fff!important;border:0!important}
+.rr.submitted .rr-go{background:#1e8a5a!important}
+.re{background:#fff;border:1px solid var(--line);border-radius:24px;padding:46px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.re i{font-style:normal;width:84px;height:84px;border-radius:50%;background:#f6f0de;display:grid;place-items:center;font-size:36px;margin-bottom:6px}
+.re h3{margin:0;font:700 19px Messiri;color:var(--blue)}.re p{margin:0;color:var(--muted);font-size:14px}
+@media (max-width:980px){.rr,.rr.nosel{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px}.rr>input{display:none}
+  .rr-what{grid-column:2/4;grid-row:2}.rr-st{grid-column:3;grid-row:1}.rr-act{grid-column:1/-1}.rr-act .btn{flex:1;justify-content:center}.rf-s{width:100%}.rf-in{width:100%}.rf .fld{flex:1}.rf .inp{min-width:0;width:100%}}
+@media (max-width:760px){.rh{padding:18px;border-radius:20px}.rh-k{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rh-k button{min-width:0;padding:8px 4px}.rh-k b{font-size:19px}.rh-k span{font-size:11px}
+  .rf-chips{flex-wrap:nowrap;overflow-x:auto}.rf-chips button{flex:none}}
 /* ---------- submission-window card ---------- */
 .win-hint{display:flex;align-items:center;gap:14px;text-align:right!important;padding:14px 16px!important;border-radius:16px!important;border:1px solid transparent;
   box-shadow:0 6px 18px rgba(11,37,65,.07);position:relative;overflow:hidden;line-height:1.6}
@@ -798,11 +848,16 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
   </div></div>
 
   <div class="view hidden" id="v-review"><div class="wrap">
-    <div class="ph"><h2 id="revTitle">تقارير القسم</h2></div>
-    <div class="filters">
-      <div class="fld" id="fStatusWrap"><label>الحالة</label><select class="inp" id="fStatus"><option value="submitted">بانتظار الاعتماد</option><option value="">الكل</option><option value="approved">معتمد</option><option value="returned">مُعاد للتعديل</option></select></div>
-      <div class="fld" id="fDeptWrap"><label>القسم</label><select class="inp" id="fDept"><option value="">كل الأقسام</option></select></div>
-      <div class="fld"><label>شهر الإرسال</label><input type="month" class="inp" id="fMonth"></div>
+    <section class="rh"><div class="rh-t"><span class="rh-ic">📚</span><div><h2 id="revTitle">تقارير القسم</h2><p id="revSub"></p></div></div>
+      <div class="rh-k" id="revKpi"></div></section>
+    <div class="rf">
+      <div class="rf-chips" id="revChips" role="group" aria-label="الحالة"></div>
+      <div class="rf-in">
+        <label class="rf-s"><span aria-hidden="true">🔍</span><input id="fQ" type="search" placeholder="ابحث باسم الموظف أو العنوان…" aria-label="بحث"></label>
+        <div class="fld" id="fDeptWrap"><select class="inp" id="fDept" aria-label="القسم"><option value="">كل الأقسام</option></select></div>
+        <div class="fld"><input type="month" class="inp" id="fMonth" aria-label="شهر الإرسال" title="شهر الإرسال"></div>
+      </div>
+      <div class="hidden" id="fStatusWrap"><select id="fStatus"><option value="submitted">بانتظار الاعتماد</option><option value="">الكل</option><option value="approved">معتمد</option><option value="returned">مُعاد للتعديل</option></select></div>
     </div>
     <div id="revList" class="loading">جارٍ التحميل…</div>
   </div></div>
@@ -33192,26 +33247,63 @@ $('#mineList').addEventListener('click', async (e) => {
 /* ---------------- review list (managers / admin) ---------------- */
 let depts = [];
 async function loadDepts(){ try { depts = (await rpc('rpt_admin_data', T())).departments || []; } catch(e){ depts = []; } }
+let REV = [], revSt = 'submitted';
 async function loadReview(){
   const isAdmin = S.user.role === 'admin';
   const pend = !isAdmin && revMode === 'pending';
   $('#revTitle').textContent = isAdmin ? 'جميع التقارير' : pend ? 'مطلوب للاعتماد' : 'تقارير القسم'; $('#fDeptWrap').classList.toggle('hidden', !isAdmin);
-  if (!isAdmin) { $('#fStatusWrap').classList.toggle('hidden', pend); if (pend) $('#fStatus').value = 'submitted'; else if ($('#fStatus').dataset.mode !== 'all') $('#fStatus').value = ''; $('#fStatus').dataset.mode = pend ? 'pending' : 'all'; }
+  $('#revSub').textContent = isAdmin ? 'كل التقارير المرسلة من الأقسام — افتح أي تقرير لمراجعته أو اعتماده' : pend ? 'التقارير اللي مستنية قرارك — اعتمد أو أرجع للتعديل' : `كل التقارير المرسلة من ${S.user.dept_name || 'القسم'}`;
+  if (!isAdmin) { if (pend) revSt = 'submitted'; else if ($('#fStatus').dataset.mode !== 'all') revSt = ''; $('#fStatus').dataset.mode = pend ? 'pending' : 'all'; }
+  $('#fStatus').value = revSt;
   if (isAdmin && $('#fDept').options.length <= 1) { await loadDepts(); $('#fDept').innerHTML = '<option value="">كل الأقسام</option>' + depts.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join(''); }
   const box = $('#revList'); box.className = 'loading'; box.textContent = 'جارٍ التحميل…';
   const m = $('#fMonth').value; let from = null, to = null;
   if (m) { const [y, mo] = m.split('-').map(Number); from = `${m}-01`; const end = new Date(y, mo, 0).getDate(); to = `${m}-${String(end).padStart(2,'0')}`; }
   try {
-    const list = await rpc('rpt_list_reports', T({ p_status: $('#fStatus').value || null, p_dept: $('#fDept').value ? +$('#fDept').value : null, p_from: from, p_to: to }));
-    box.className = '';
-    if (!list.length) { box.innerHTML = `<div class="empty">${!isAdmin && revMode === 'pending' ? '✅ مفيش تقارير مستنية اعتمادك دلوقتي' : 'لا توجد تقارير بهذه الشروط'}</div>`; return; }
-    const adm = isAdmin;
-    box.innerHTML = (adm ? `<div class="bulk"><label><input type="checkbox" id="selAll"> تحديد الكل</label><span class="muted">تم تحديد <b id="selN">0</b></span><button class="btn btn-bad btn-sm" id="bulkDel" disabled>🗑 حذف المحدد</button></div>` : '') +
-      `<table class="tbl"><thead><tr>${adm?'<th style="width:36px"></th>':''}<th>الموظف</th><th>القسم</th><th>العنوان</th><th>تاريخ الإرسال</th><th>الحالة</th>${adm?'<th style="width:70px"></th>':''}</tr></thead><tbody>` +
-      list.map(r => `<tr class="click" data-open="${r.id}">${adm?`<td><input type="checkbox" class="sel" value="${r.id}" aria-label="تحديد"></td>`:''}<td><b>${esc(r.author_name)}</b></td><td class="muted">${esc(r.dept_name||'—')}</td><td>${esc(r.title || r.type)}<div class="muted">${esc(r.type||'')}</div></td><td class="muted">${esc(fmtDT(r.submitted_at))}</td><td>${stBadge(r.status)}${lateB(r)}</td>${adm?`<td><button class="btn btn-ghost btn-sm" data-del="${r.id}" title="حذف التقرير">حذف</button></td>`:''}</tr>`).join('') + `</tbody></table>`;
+    REV = await rpc('rpt_list_reports', T({ p_status: pend ? 'submitted' : null, p_dept: $('#fDept').value ? +$('#fDept').value : null, p_from: from, p_to: to }));
+    paintReview();
   } catch (e) { box.className = 'empty'; box.textContent = errText(e); }
 }
-['#fStatus','#fDept','#fMonth'].forEach(s => $(s).addEventListener('change', loadReview));
+function paintReview(){
+  const isAdmin = S.user.role === 'admin', pend = !isAdmin && revMode === 'pending', box = $('#revList');
+  const c = (s) => REV.filter(r => r.status === s).length, late = REV.filter(r => r.is_late).length;
+  $('#revKpi').innerHTML = [['wait','submitted',c('submitted'),'بانتظار الاعتماد'],['ok','approved',c('approved'),'معتمد'],['ret','returned',c('returned'),'راجع للتعديل'],['lt','late',late,'متأخر']]
+    .filter(([k]) => !pend || k === 'wait' || k === 'lt')
+    .map(([k, f, n, l]) => `<button type="button" class="${k} ${revSt === f ? 'on' : ''}" data-rs="${f}"><b>${n}</b><span>${l}</span></button>`).join('');
+  $('#revChips').innerHTML = pend ? '' : [['', 'الكل', REV.length], ['submitted', 'بانتظار الاعتماد', c('submitted')], ['approved', 'معتمد', c('approved')], ['returned', 'راجع للتعديل', c('returned')], ['late', 'متأخر', late]]
+    .map(([k, l, n]) => `<button type="button" data-rs="${k}" class="${revSt === k ? 'on' : ''}">${l}<em>${n}</em></button>`).join('');
+  $('#revChips').classList.toggle('hidden', pend);
+  const q = ($('#fQ').value || '').trim();
+  const list = REV.filter(r => !revSt || (revSt === 'late' ? r.is_late : r.status === revSt))
+    .filter(r => !q || [r.author_name, r.title, r.type, r.dept_name].some(x => String(x || '').includes(q)))
+    .sort((a, b) => String(b.submitted_at || '').localeCompare(String(a.submitted_at || '')));
+  box.className = '';
+  if (!list.length) { const none = pend && !REV.length;
+    box.innerHTML = `<div class="re"><i>${none ? '✅' : '🗂️'}</i><h3>${none ? 'مفيش تقارير مستنية اعتمادك' : q ? 'مفيش نتائج للبحث ده' : 'مفيش تقارير بالشروط دي'}</h3><p>${none ? 'كل التقارير اتراجعت — هنبعتلك تنبيه أول ما يوصل تقرير جديد.' : 'جرّب تغيّر الحالة أو القسم أو الشهر.'}</p></div>`; return; }
+  const adm = isAdmin, MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const per = (r) => { const a = isoToDate(r.period_from), z = isoToDate(r.period_to); if (!a || !z) return ''; return a.getMonth() === z.getMonth() ? `${a.getDate()} – ${z.getDate()} ${MON[z.getMonth()]}` : `${a.getDate()} ${MON[a.getMonth()]} – ${z.getDate()} ${MON[z.getMonth()]}`; };
+  const wk = (iso) => { if (!iso) return 'بدون تاريخ'; const d = new Date(iso), t = new Date(), days = Math.floor((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+    return days <= 0 ? 'اليوم' : days === 1 ? 'أمس' : days < 7 ? 'هذا الأسبوع' : `${MON[d.getMonth()]} ${d.getFullYear()}`; };
+  let g = '', html = adm ? `<div class="rl-bulk"><label><input type="checkbox" id="selAll"> تحديد الكل</label><span class="muted">تم تحديد <b id="selN">0</b></span><button class="btn btn-bad btn-sm" id="bulkDel" disabled>🗑 حذف المحدد</button></div>` : '';
+  for (const r of list) {
+    const k = wk(r.submitted_at); if (k !== g) { g = k; html += `<div class="rl-g">${esc(k)}</div>`; }
+    const nm = String(r.author_name || '').trim();
+    html += `<article class="rr ${esc(r.status)} ${adm ? '' : 'nosel'}" data-open="${r.id}" tabindex="0">${adm ? `<input type="checkbox" class="sel" value="${r.id}" aria-label="تحديد">` : ''}
+      <span class="rr-av">${esc(nm ? nm[0] : '؟')}</span>
+      <div class="rr-who"><b>${esc(nm || '—')}</b><span>${esc(r.dept_name || '—')}</span></div>
+      <div class="rr-what"><b>${esc(r.title || r.type)}</b><span>${esc([per(r), r.type && r.type !== r.title ? r.type : ''].filter(Boolean).join(' · '))}</span></div>
+      <div class="rr-st"><div>${stBadge(r.status)}${lateB(r)}</div><small>${esc(fmtDT(r.submitted_at))}</small></div>
+      <div class="rr-act"><button type="button" class="btn btn-sm rr-go">${r.status === 'submitted' ? 'مراجعة' : 'فتح'}</button>${adm ? `<button type="button" class="btn btn-ghost btn-sm" data-del="${r.id}" title="حذف التقرير">حذف</button>` : ''}</div></article>`;
+  }
+  box.innerHTML = `<div class="rl">${html}</div>`;
+}
+const setRevSt = (v) => { revSt = v; $('#fStatus').value = ['submitted','approved','returned'].includes(v) ? v : ''; paintReview(); };
+$('#revChips').addEventListener('click', (e) => { const b = e.target.closest('[data-rs]'); if (b) setRevSt(b.dataset.rs); });
+$('#revKpi').addEventListener('click', (e) => { const b = e.target.closest('[data-rs]'); if (!b || (S.user.role !== 'admin' && revMode === 'pending')) return; setRevSt(revSt === b.dataset.rs ? '' : b.dataset.rs); });
+$('#fQ').addEventListener('input', () => paintReview());
+$('#fStatus').addEventListener('change', () => { revSt = $('#fStatus').value; paintReview(); });
+['#fDept','#fMonth'].forEach(s => $(s).addEventListener('change', loadReview));
+$('#revList').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.rr')) e.target.click(); });
 const selected = () => $$('#revList .sel:checked').map(x => x.value);
 function updSel(){ const n = selected().length; const sn = $('#selN'); if (sn) sn.textContent = n; const b = $('#bulkDel'); if (b) b.disabled = !n; }
 async function deleteReports(ids){
@@ -33224,7 +33316,7 @@ $('#revList').addEventListener('change', (e) => {
   updSel();
 });
 $('#revList').addEventListener('click', async (e) => {
-  if (e.target.closest('.sel, .bulk label, #selAll')) { e.stopPropagation(); return; }
+  if (e.target.closest('.sel, .bulk label, .rl-bulk label, #selAll')) { e.stopPropagation(); return; }
   if (e.target.closest('#bulkDel')) { const ids = selected(); if (!ids.length) return;
     if (!await askConfirm(`حذف ${ids.length} ${ids.length === 1 ? 'تقرير' : 'تقارير'} نهائياً؟`)) return; await deleteReports(ids); loadReview(); return; }
   const del = e.target.closest('[data-del]');
