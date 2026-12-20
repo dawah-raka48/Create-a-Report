@@ -186,6 +186,35 @@ table.emp td .inp{padding:7px 9px}
 .tbl td{padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px;vertical-align:middle}
 .tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#fbf8ef}
 .tbl .muted{color:var(--muted);font-size:12.5px}
+/* ---------- wide screens: the builder tools become a side panel on the right that follows the scroll ---------- */
+@media (min-width:1180px){
+  body #v-canvas:not(.hidden){display:grid;grid-template-columns:296px minmax(0,1fr);column-gap:22px;align-items:start;padding:0 22px 0 18px}
+  body #v-canvas>*{grid-column:2}
+  body #v-canvas .cv-top{grid-column:1;grid-row:1 / span 20;width:auto;margin:18px 0 0;top:calc(var(--hdr, 66px) + 14px);
+    max-height:calc(100vh - var(--hdr, 66px) - 30px);overflow:auto;scrollbar-width:thin;border-radius:20px;padding:0 0 12px}
+  body #v-canvas .cv-top::-webkit-scrollbar{width:6px}#v-canvas .cv-top::-webkit-scrollbar-thumb{background:#d5dce5;border-radius:3px}
+  body #v-canvas .cv-set{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 14px 12px;border-bottom:1px solid #edf0f4}
+  body #v-canvas .cv-set::before,#v-canvas .tb::before{grid-column:1 / -1;display:block;font:700 13px Messiri;color:var(--blue);padding:0 2px 2px}
+  body #v-canvas .cv-set::before{content:'📄 بيانات التقرير'}
+  body #v-canvas .tb::before{content:'✏️ أدوات الكتابة';width:100%;margin-bottom:2px}
+  body #v-canvas .cv-set>label{grid-column:1 / -1;justify-content:space-between}
+  body #v-canvas .cv-set>label .inp{flex:1;min-width:0;width:auto}
+  body #v-canvas .cv-set .seg{display:flex;width:100%;grid-column:1 / -1}#v-canvas .cv-set .seg button{flex:1}
+  body #v-canvas .cv-act{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0 0;margin-top:4px;border-inline-start:0;border-top:1px dashed #e3e8ef}
+  body #v-canvas .cv-act .btn{justify-content:center;padding:9px 8px;font-size:13px}
+  body #v-canvas .cv-act #cvSubmit{grid-column:1 / -1;padding:11px;font-size:14px}
+  body #v-canvas .cv-act #cvPrev{display:none}
+  body #v-canvas .tb{flex-wrap:wrap;justify-content:flex-start;gap:6px;padding:12px 14px 4px}
+  body #v-canvas .tb-g{flex:1 1 auto;justify-content:center;min-width:0;flex-wrap:wrap}
+  body #v-canvas .tb-g.tbtools,#v-canvas .tb-g:has(#cvMic){flex-basis:100%}
+  body #v-canvas .tb-g .tb-l{margin-inline-end:auto}
+  body #v-canvas .tb-g.tbtools{display:grid;grid-template-columns:1fr 1fr;gap:4px}body #v-canvas .tb-g.tbtools .tb-l{grid-column:1 / -1;margin:2px 2px 0}
+  body #v-canvas .cv-mbar{position:static;display:flex;justify-content:center;padding:6px 14px 0;font-size:12px}
+  body #v-canvas .cv-mbar #cvSetT{display:none}
+  body #v-canvas .cv-top{display:flex;flex-direction:column}#v-canvas .cv-mbar{order:3}
+  body #v-canvas .cv-banner{max-width:none;margin-inline:0}
+}
+
 /* ---------- computer: the builder's bar floats centred over the page and follows the scroll ---------- */
 @media (min-width:761px){
   #v-canvas .cv-top{position:sticky;top:calc(var(--hdr, 66px) + 10px);z-index:18;width:min(1040px, calc(100% - 40px));margin:16px auto 0;
