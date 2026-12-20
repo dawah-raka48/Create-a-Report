@@ -203,6 +203,60 @@ table.emp td .inp{padding:7px 9px}
 .ask-b .btn:focus-visible{outline:3px solid rgba(184,150,58,.55);outline-offset:2px}
 @media (max-width:760px){.ask-m{align-items:flex-end!important;padding:0!important}.ask{width:100%!important;border-radius:22px 22px 0 0!important;padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}}
 
+/* ---------- my reports page ---------- */
+#v-mine .wrap{max-width:1180px}
+.mh{position:relative;overflow:hidden;border-radius:24px;padding:26px 28px;margin-bottom:18px;color:#fff;
+  background:radial-gradient(120% 140% at 0% 0%,#1f5687 0%,#17426b 45%,#0b2541 100%);box-shadow:0 14px 34px rgba(11,37,65,.18)}
+.mh:after{content:'';position:absolute;inset-inline-end:-80px;top:-90px;width:260px;height:260px;border-radius:50%;border:38px solid rgba(220,194,122,.12);pointer-events:none}
+.mh-top{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.mh-who{flex:1;min-width:0;display:flex;align-items:center;gap:14px}
+.mh-av{flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#dcc27a,#b8963a);color:#0b2541;display:grid;place-items:center;font:800 24px Messiri;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.mh-who small{display:block;font-size:13px;color:#c8d5e4}
+.mh-who h2{margin:2px 0 4px;font:700 25px Messiri;color:#fff;line-height:1.3}
+.mh-sub{font-size:13px;color:#dcc27a;font-weight:700}
+.mh-new{flex:none;background:#dcc27a!important;color:#0b2541!important;border:0!important;padding:13px 22px!important;border-radius:14px!important;font:700 15px Messiri!important;box-shadow:0 8px 20px rgba(0,0,0,.18);gap:8px}
+.mh-new span{font-size:20px;line-height:1}.mh-new:hover{filter:brightness(1.06);transform:translateY(-1px)}
+#mineWin{position:relative;z-index:1;margin-top:20px}
+.mwin{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 16px;backdrop-filter:blur(4px)}
+.mwin-dot{flex:none;width:12px;height:12px;border-radius:50%;background:#8fb1d6;box-shadow:0 0 0 5px rgba(143,177,214,.22)}
+.mwin.open .mwin-dot{background:#43c38a;box-shadow:0 0 0 5px rgba(67,195,138,.25);animation:mwp 1.8s infinite}
+.mwin.late .mwin-dot{background:#f08a7a;box-shadow:0 0 0 5px rgba(240,138,122,.22)}
+@keyframes mwp{50%{box-shadow:0 0 0 9px rgba(67,195,138,.05)}}
+.mwin-tx{flex:1;min-width:0}.mwin-tx b{display:block;font:700 16px Messiri;color:#fff}.mwin-tx span{font-size:13px;color:#c8d5e4}
+.mwin-cd{flex:none;text-align:center;background:rgba(220,194,122,.16);border:1px dashed rgba(220,194,122,.6);border-radius:14px;padding:7px 16px}
+.mwin-cd small{display:block;font-size:11px;color:#c8d5e4}.mwin-cd b{font:800 16px Messiri;color:#f2dfa6;white-space:nowrap}
+.mk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.mk>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 14px rgba(11,37,65,.04)}
+.mk i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:20px}
+.mk>div>div{min-width:0}.mk b{display:block;font:800 24px Messiri;color:var(--blue);line-height:1.2}.mk span{font-size:12.5px;color:var(--muted)}
+.mk .k-all i{background:#eef4fb}.mk .k-draft i{background:#eef1f5}.mk .k-sub i{background:#fff4dc}.mk .k-ok i{background:#e6f5ee}
+.mf-bar{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.mf-bar h3{margin:0;flex:1;font:700 18px Messiri;color:var(--blue)}
+.mf{display:flex;gap:6px;flex-wrap:wrap}
+.mf button{border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:20px;font:700 13px Taj;color:var(--muted);cursor:pointer}
+.mf button.on{background:var(--blue);border-color:var(--blue);color:#fff}.mf button em{font-style:normal;opacity:.7;margin-inline-start:4px}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.mc{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:.18s;overflow:hidden}
+.mc:before{content:'';position:absolute;inset-inline-start:0;top:16px;bottom:16px;width:4px;border-radius:4px;background:#c9d2dd}
+.mc.approved:before{background:#1e8a5a}.mc.submitted:before{background:#d49a1c}.mc.returned:before{background:#c0392b}
+.mc:hover{border-color:#cdd8e5;box-shadow:0 12px 28px rgba(11,37,65,.09);transform:translateY(-2px)}
+.mc-h{display:flex;align-items:flex-start;gap:12px}
+.mc-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#eef1f5;font-size:19px}
+.mc.approved .mc-ic{background:#e6f5ee}.mc.submitted .mc-ic{background:#fff4dc}.mc.returned .mc-ic{background:#fbeae8}
+.mc-t{flex:1;min-width:0}.mc-t b{display:block;font:700 15.5px Messiri;color:var(--blue);line-height:1.5}
+.mc-t span{display:block;font-size:12.5px;color:var(--muted);line-height:1.7}.mc-t .mc-per{color:var(--text);font-weight:700}
+.mc-st{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.mc-note{background:#fdf3f1;border:1px solid #f3d2cc;border-radius:12px;padding:9px 12px;font-size:13px;color:#8e2b20;line-height:1.7}
+.mc-f{display:flex;align-items:center;gap:8px;border-top:1px dashed var(--line);padding-top:12px;margin-top:auto}
+.mc-f small{flex:1;font-size:12px;color:var(--muted)}
+.mc-f .btn{padding:6px 12px!important;font-size:12.5px!important;border-radius:10px!important}
+.me{background:#fff;border:1px solid var(--line);border-radius:24px;padding:46px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.me svg{margin-bottom:6px}.me h3{margin:0;font:700 20px Messiri;color:var(--blue)}.me p{margin:0 0 8px;color:var(--muted);font-size:14px;max-width:420px;line-height:1.8}
+.me .btn{padding:12px 24px!important;border-radius:14px!important;font-size:15px!important}
+@media (max-width:980px){.mk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.mh{padding:18px;border-radius:20px}.mh-top{flex-wrap:wrap}.mh-new{width:100%;justify-content:center}.mh-av{width:48px;height:48px;font-size:20px}.mh-who h2{font-size:20px}
+  .mwin{flex-wrap:wrap}.mwin-cd{width:100%;display:flex;justify-content:center;gap:8px;align-items:center}.mk{gap:10px}.mk>div{padding:12px}.mk i{width:38px;height:38px;font-size:17px}.mk>div>div{min-width:0}.mk b{font-size:20px}
+  .mg{grid-template-columns:1fr}.mf{overflow-x:auto;flex-wrap:nowrap;width:100%}.mf button{flex:none}}
 /* ---------- submission-window card ---------- */
 .win-hint{display:flex;align-items:center;gap:14px;text-align:right!important;padding:14px 16px!important;border-radius:16px!important;border:1px solid transparent;
   box-shadow:0 6px 18px rgba(11,37,65,.07);position:relative;overflow:hidden;line-height:1.6}
@@ -733,8 +787,13 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
   </div>
 
   <div class="view hidden" id="v-mine"><div class="wrap">
-    <div class="ph"><h2>تقاريري</h2><button class="btn btn-blue" data-go="new">+ تقرير جديد</button></div>
-    <div id="mineWin"></div>
+    <section class="mh">
+      <div class="mh-top"><div class="mh-who"><span class="mh-av" id="mineAv"></span><div><small id="mineHi">أهلاً بك</small><h2 id="mineName">تقاريري</h2><span class="mh-sub" id="mineSub"></span></div></div>
+        <button class="btn mh-new" data-go="new"><span>+</span> تقرير جديد</button></div>
+      <div id="mineWin"></div>
+    </section>
+    <div class="mk" id="mineKpi"></div>
+    <div class="mf-bar"><h3>تقاريري</h3><div class="mf" id="mineF"></div></div>
     <div id="mineList" class="loading">جارٍ التحميل…</div>
   </div></div>
 
@@ -33065,31 +33124,60 @@ function paintWin(){
   if (view === 'editor' && typeof MODE !== 'undefined' && MODE !== 'template') one($('#submit'), $('#winHint'), M); else $('#winHint') && $('#winHint').classList.add('hidden');
   if (view === 'canvas') one($('#cvSubmit'), $('#cvWinHint'), CV);
 }
-setInterval(paintWin, 20000);
+setInterval(() => { paintWin(); if (view === 'mine') mineWinCard(); }, 20000);
 // header height → the floating builder bar sits right under it
 const setHdr = () => { const h = $('.top'); if (h) document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px'); };
 addEventListener('resize', setHdr); setTimeout(setHdr, 300); new ResizeObserver(setHdr).observe($('.top'));
 document.addEventListener('change', (e) => { if (e.target && ['from','to','cvFrom','cvTo'].includes(e.target.id)) setTimeout(paintWin, 50); });
 const lateB = (r) => r && r.status !== 'draft' && r.submitted_at ? (r.is_late ? ' <span class="st late">متأخر</span>' : '') : '';
 function mineWinCard(){
-  const box = $('#mineWin'); if (!box) return; const w = winState(null), open = w.st === 'open';
-  box.innerHTML = `<div class="win-card ${open ? 'open' : ''}"><span class="ic">${open ? '✅' : '📅'}</span><div><b>${open ? 'الإرسال للاعتماد مفتوح دلوقتي' : 'موعد الإرسال القادم'}</b>
-    <div class="sub">${w.st === 'late' ? `${dayTxt(new Date(w.due.getTime() + 7 * 864e5))}` : dayTxt(w.due)} من ${fmt12(WIN.from)} إلى ${fmt12(WIN.to)} — جهّز تقريرك في أي يوم خلال الأسبوع</div></div></div>`;
+  const box = $('#mineWin'); if (!box) return; const w = winState(null);
+  const due = w.st === 'late' ? new Date(w.due.getTime() + 7 * 864e5) : w.due;
+  const ws = w.st === 'late' ? { start: atKsa(due, WIN.from) } : w;
+  const t = w.st === 'open' ? ['الإرسال للاعتماد مفتوح الآن', 'يقفل', winLeft(w.end - Date.now())]
+                            : ['موعد الإرسال القادم', 'يفتح بعد', winLeft(ws.start - Date.now())];
+  box.innerHTML = `<div class="mwin ${w.st === 'open' ? 'open' : ''}"><span class="mwin-dot"></span><div class="mwin-tx"><b>${t[0]}</b>
+    <span>${dayTxt(due)} · من ${fmt12(WIN.from)} إلى ${fmt12(WIN.to)} — جهّز تقريرك في أي يوم خلال الأسبوع</span></div>
+    <div class="mwin-cd"><small>${t[1]}${w.st === 'open' ? ' بعد' : ''}</small><b>${t[2]}</b></div></div>`;
 }
-
+function mineHead(){
+  const u = S.user || {}, n = String(u.name || '').trim(), h = (new Date(Date.now() + 3 * 3600e3)).getUTCHours();
+  $('#mineAv').textContent = n ? n[0] : '؟'; $('#mineName').textContent = n || 'تقاريري';
+  $('#mineHi').textContent = h < 12 ? 'صباح الخير' : 'مساء الخير';
+  $('#mineSub').textContent = [u.dept_name, u.job].filter(Boolean).join(' · ');
+}
+const MINE_IC = { draft:'📝', submitted:'⏳', approved:'✅', returned:'↩️' };
+let MINE = [], mineF = '';
+function paintMine(){
+  const box = $('#mineList'), c = (s) => MINE.filter(r => r.status === s).length;
+  $('#mineKpi').innerHTML = [['k-all','📁',MINE.length,'كل التقارير'],['k-draft','📝',c('draft') + c('returned'),'تحت الكتابة'],['k-sub','⏳',c('submitted'),'بانتظار الاعتماد'],['k-ok','✅',c('approved'),'معتمد']]
+    .map(([k, i, v, l]) => `<div class="${k}"><i>${i}</i><div><b>${v}</b><span>${l}</span></div></div>`).join('');
+  const F = [['', 'الكل', MINE.length], ['draft', 'مسودات', c('draft')], ['submitted', 'بانتظار الاعتماد', c('submitted')], ['approved', 'معتمد', c('approved')], ['returned', 'راجع للتعديل', c('returned')]];
+  $('#mineF').innerHTML = MINE.length ? F.filter(([k, , n]) => !k || n).map(([k, l, n]) => `<button type="button" data-f="${k}" class="${mineF === k ? 'on' : ''}">${l}<em>${n}</em></button>`).join('') : '';
+  box.className = '';
+  if (!MINE.length) { box.innerHTML = `<div class="me"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#f6f0de"/><rect x="28" y="20" width="40" height="52" rx="6" fill="#fff" stroke="#17426b" stroke-width="3"/><path d="M36 34h24M36 43h24M36 52h14" stroke="#b8963a" stroke-width="3" stroke-linecap="round"/><circle cx="66" cy="66" r="13" fill="#17426b"/><path d="M66 60v12M60 66h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+    <h3>لسه ما عندك تقارير</h3><p>ابدأ تقرير الأسبوع من النموذج الجاهز لوظيفتك — كل اللي بتكتبه بيتحفظ تلقائياً، وترسله للاعتماد في الموعد.</p><button class="btn btn-blue" data-go="new">+ ابدأ أول تقرير</button></div>`; return; }
+  const list = MINE.filter(r => !mineF || r.status === mineF).slice().sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
+  const MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const per = (r) => { const a = isoToDate(r.period_from), z = isoToDate(r.period_to); if (!a) return ''; if (!z) return `${a.getDate()} ${MON[a.getMonth()]} ${a.getFullYear()}`;
+    const y = z.getFullYear(), sm = a.getMonth() === z.getMonth() && a.getFullYear() === y;
+    return sm ? `${a.getDate()} – ${z.getDate()} ${MON[z.getMonth()]} ${y}` : `${a.getDate()} ${MON[a.getMonth()]} – ${z.getDate()} ${MON[z.getMonth()]} ${y}`; };
+  box.innerHTML = `<div class="mg">` + list.map(r => `<article class="mc ${esc(r.status)}" data-open="${r.id}" tabindex="0">
+    <div class="mc-h"><span class="mc-ic">${MINE_IC[r.status] || '📄'}</span><div class="mc-t"><b>${esc(r.title || r.type)}</b>${per(r) ? `<span class="mc-per">📅 ${esc(per(r))}</span>` : ''}${r.type && r.type !== r.title ? `<span>${esc(r.type)}</span>` : ''}</div></div>
+    <div class="mc-st">${stBadge(r.status)}${lateB(r)}</div>
+    ${r.status === 'returned' && r.review_note ? `<div class="mc-note"><b>ملاحظة المدير:</b> ${esc(r.review_note)}</div>` : ''}
+    <div class="mc-f"><small>${r.submitted_at ? 'أُرسل ' : 'آخر تعديل '}${esc(fmtDT(r.submitted_at || r.updated_at))}</small>
+      <button class="btn btn-ghost btn-sm" data-dup="${r.id}" title="إنشاء نسخة للفترة التالية">⧉ نسخ</button>${['draft','returned'].includes(r.status) ? `<button class="btn btn-ghost btn-sm" data-del="${r.id}">حذف</button>` : ''}</div></article>`).join('') + `</div>`;
+}
 /* ---------------- my reports ---------------- */
 async function loadMine(){
-  mineWinCard();
+  mineHead(); mineWinCard();
   const box = $('#mineList'); box.className = 'loading'; box.textContent = 'جارٍ التحميل…';
-  try {
-    const list = await rpc('rpt_my_reports', T());
-    box.className = '';
-    if (!list.length) { box.innerHTML = `<div class="empty">لا توجد تقارير بعد.<br><br><button class="btn btn-blue" data-go="new">+ ابدأ أول تقرير</button></div>`; return; }
-    box.innerHTML = `<table class="tbl"><thead><tr><th>العنوان</th><th>النوع</th><th>الحالة</th><th>آخر تحديث</th><th style="width:150px"></th></tr></thead><tbody>` +
-      list.map(r => `<tr class="click" data-open="${r.id}"><td><b>${esc(r.title || r.type)}</b>${r.status==='returned'&&r.review_note?`<div class="muted">ملاحظة: ${esc(r.review_note)}</div>`:''}</td><td class="muted">${esc(r.type||'')}</td><td>${stBadge(r.status)}${lateB(r)}</td>
-        <td class="muted">${esc(fmtDT(r.submitted_at || r.updated_at))}</td><td style="white-space:nowrap"><button class="btn btn-ghost btn-sm" data-dup="${r.id}" title="إنشاء نسخة للفترة التالية">⧉ نسخ</button> ${['draft','returned'].includes(r.status)?`<button class="btn btn-ghost btn-sm" data-del="${r.id}">حذف</button>`:''}</td></tr>`).join('') + `</tbody></table>`;
-  } catch (e) { box.className = 'empty'; box.textContent = errText(e); }
+  try { MINE = await rpc('rpt_my_reports', T()); paintMine(); }
+  catch (e) { box.className = 'empty'; box.textContent = errText(e); }
 }
+$('#mineF').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; mineF = b.dataset.f; paintMine(); });
+$('#mineList').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.mc')) e.target.click(); });
 $('#mineList').addEventListener('click', async (e) => {
   const dup = e.target.closest('[data-dup]');
   if (dup) { e.stopPropagation(); duplicateReport(dup.dataset.dup); return; }
