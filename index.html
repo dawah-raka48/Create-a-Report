@@ -283,6 +283,25 @@ table.emp td .inp{padding:7px 9px}
 .tc-new:hover{background:#faf2dc;border-color:var(--gold)}.tc-new:hover span{transform:rotate(90deg)}
 .tc-new b{font:700 15px Messiri;color:var(--blue)}.tc-new small{font-size:12.5px;color:#7a6326;line-height:1.7}
 @media (max-width:760px){.tp-h .rh-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}.tp-h .rh-k div{min-width:0;padding:8px 4px}.tp-h .rh-k b{font-size:18px}.tp-h .rh-k span{font-size:10.5px}.tp-h .mh-new{width:100%;justify-content:center}.tgrid{grid-template-columns:1fr}}
+.tsec{background:#fff;border:1px solid var(--line);border-radius:20px;margin-bottom:16px;overflow:hidden;box-shadow:0 4px 14px rgba(11,37,65,.04)}
+.tsec-h{display:flex;align-items:center;gap:10px;padding:13px 20px;background:linear-gradient(to left,#f7f3e8,#fff);border-bottom:1px solid var(--line)}
+.tsec-h b{font:700 16px Messiri;color:var(--blue)}.tsec-h em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+.tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto 84px auto;align-items:center;gap:16px;padding:13px 20px;border-bottom:1px solid #f0ece3;transition:background .15s}
+.tr:last-child{border-bottom:0}.tr:hover{background:#fbfaf6}
+.tr.off .tr-nm b,.tr.off .tr-ic{opacity:.55}
+.tr-ic{width:40px;height:40px;border-radius:12px;background:#eef3f9;display:grid;place-items:center;flex:none}
+.tr-ic i{display:block;background:#fff;border:1.5px solid var(--blue);border-top-width:4px;border-radius:3px}
+.tr-ic.land i{width:22px;height:15px}.tr-ic.port i{width:15px;height:21px}
+.tr-ic.plus{background:linear-gradient(135deg,#dcc27a,#b8963a);color:#0b2541;font:700 22px Messiri}
+.tr-nm b{display:block;font:700 15px Messiri;color:var(--blue);line-height:1.5}.tr-nm span{font-size:12.5px;color:var(--muted)}
+.tr-m{display:flex;gap:6px}.tr-m span{font-size:12px;color:var(--muted);background:var(--soft);border-radius:8px;padding:4px 9px;white-space:nowrap}
+.tr-st{justify-self:center;font:700 12px Taj;padding:4px 12px;border-radius:20px;white-space:nowrap}
+.tr.on .tr-st{background:#e6f5ee;color:#1e8a5a}.tr.off .tr-st{background:#eef1f5;color:#6b7785}
+.tr-st:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-inline-end:6px;vertical-align:1px}
+.tr-a{display:flex;gap:6px}.tr-a .btn{padding:7px 13px!important;font-size:12.5px!important;border-radius:10px!important}
+.tr.add{grid-template-columns:auto minmax(0,1fr) auto}
+.tsec.miss{border-style:dashed;border-color:#d6bd77;background:#fdfbf4}.tsec.miss .tsec-h{background:#faf3df;border-color:#eadbb0}
+@media (max-width:980px){.tr{grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px}.tr-m{grid-column:2/4;grid-row:2;flex-wrap:wrap}.tr-st{grid-column:3;grid-row:1}.tr-a{grid-column:1/-1}.tr-a .btn{flex:1}.tr.add .tr-a{grid-column:1/-1}}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -33052,17 +33071,17 @@ function paintTpls(){
   const q = ($('#tplQ').value || '').trim();
   const list = TPLS.map((t, i) => [t, i]).filter(([t]) => (tplF === '' || String(t.dept_id || 0) === tplF) && (!q || [t.name, t.job, t.dept_name].some(x => String(x || '').includes(q))));
   const groups = []; list.forEach(([t, i]) => { const g = t.dept_name || 'عام لكل الأقسام'; let G = groups.find(x => x[0] === g); if (!G) groups.push(G = [g, []]); G[1].push([t, i]); });
-  const card = ([t, i]) => { const secs = t.sections || [], tbl = secs.find(x => x.kind === 'table'), tasks = secs.filter(x => x.kind === 'table').reduce((n, x) => n + (x.rows || []).length, 0);
-    return `<article class="tc ${t.active ? '' : 'off'}">
-      <button type="button" class="tc-pv" data-te="${i}" title="فتح النموذج للتعديل">${tplThumb(t)}<span class="tc-st ${t.active ? 'on' : ''}">${t.active ? '● مفعّل' : '○ موقوف'}</span></button>
-      <div class="tc-b"><span class="tc-job">${esc(t.job || 'لكل الوظائف')}</span><b>${esc(t.name)}</b>
-        <div class="tc-m"><span>📑 ${secs.length} أقسام</span>${tbl ? `<span>✓ ${tasks} مهمة</span>` : ''}<span>${t.orient === 'portrait' ? '▯ طولي' : '▭ عرضي'}</span></div></div>
-      <div class="tc-f"><button class="btn btn-blue btn-sm" data-te="${i}">✎ تعديل</button><button class="btn btn-ghost btn-sm" data-tc="${i}">⧉ نسخ</button>
-        <button class="btn btn-ghost btn-sm tc-tg ${t.active ? '' : 'go'}" data-ta="${i}">${t.active ? 'إيقاف' : 'تفعيل'}</button></div></article>`; };
-  let html = groups.map(([g, arr]) => `<div class="tg"><div class="rl-g">${esc(g)} <em>${arr.length}</em></div><div class="tgrid">${arr.map(card).join('')}</div></div>`).join('');
+  const row = ([t, i]) => { const secs = t.sections || [], tbl = secs.find(x => x.kind === 'table'), tasks = secs.filter(x => x.kind === 'table').reduce((n, x) => n + (x.rows || []).length, 0), land = t.orient !== 'portrait';
+    return `<article class="tr ${t.active ? 'on' : 'off'}">
+      <span class="tr-ic ${land ? 'land' : 'port'}" aria-hidden="true"><i></i></span>
+      <div class="tr-nm"><b>${esc(t.name)}</b><span>${esc(t.job || 'لكل الوظائف')}</span></div>
+      <div class="tr-m"><span>${secs.length} أقسام</span>${tbl ? `<span>${tasks} مهمة</span>` : ''}<span>${land ? 'عرضي' : 'طولي'}</span></div>
+      <span class="tr-st">${t.active ? 'مفعّل' : 'موقوف'}</span>
+      <div class="tr-a"><button class="btn btn-blue btn-sm" data-te="${i}">تعديل</button><button class="btn btn-ghost btn-sm" data-tc="${i}">نسخ</button><button class="btn btn-ghost btn-sm tc-tg ${t.active ? '' : 'go'}" data-ta="${i}">${t.active ? 'إيقاف' : 'تفعيل'}</button></div></article>`; };
+  let html = groups.map(([g, arr]) => `<section class="tsec"><header class="tsec-h"><b>${esc(g)}</b><em>${arr.length} ${arr.length === 1 ? 'نموذج' : 'نماذج'}</em></header><div class="tsec-l">${arr.map(row).join('')}</div></section>`).join('');
   if (!list.length) html = `<div class="re"><i>🔍</i><h3>مفيش نماذج بالبحث ده</h3><p>جرّب اسم تاني أو اختار «الكل».</p></div>`;
-  if (tplF === '' && !q && missing.length) html += `<div class="tg"><div class="rl-g">أقسام لسه من غير نموذج <em>${missing.length}</em></div><div class="tgrid">${missing.map(d =>
-    `<button type="button" class="tc-new" data-tn="${d.id}"><span>+</span><b>نموذج لقسم ${esc(d.name)}</b><small>ابدأ من نموذج فاضي، أو ابعت PDF من القسم ونحوّله</small></button>`).join('')}</div></div>`;
+  if (tplF === '' && !q && missing.length) html += `<section class="tsec miss"><header class="tsec-h"><b>أقسام لسه من غير نموذج</b><em>${missing.length}</em></header><div class="tsec-l">${missing.map(d =>
+    `<div class="tr add"><span class="tr-ic plus" aria-hidden="true">+</span><div class="tr-nm"><b>${esc(d.name)}</b><span>ابدأ من نموذج فاضي، أو ابعت PDF من القسم ونحوّله لنموذج</span></div><div class="tr-a"><button class="btn btn-gold btn-sm" data-tn="${d.id}">+ إنشاء نموذج</button></div></div>`).join('')}</div></section>`;
   box.innerHTML = html;
 }
 $('#tplChips').addEventListener('click', (e) => { const b = e.target.closest('[data-tf]'); if (b) { tplF = b.dataset.tf; paintTpls(); } });
