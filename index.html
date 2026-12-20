@@ -247,6 +247,42 @@ table.emp td .inp{padding:7px 9px}
   #nav .nav-more:hover>button,#nav .nav-more:focus-within>button{color:var(--blue)}
   #nav .nav-more:hover .car,#nav .nav-more:focus-within .car,#nav .nav-more.open .car{transform:rotate(-90deg)}
 }
+/* ---------- templates page ---------- */
+#v-tpls .wrap{max-width:1180px}
+.tp-h .rh-k div{min-width:96px;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:10px 12px}
+.tp-h .rh-k b{display:block;font:800 22px Messiri;line-height:1.2}.tp-h .rh-k span{font-size:12px;color:#c8d5e4}
+.tp-h .rh-k .ok b{color:#fff}.tp-h .rh-k .wait b{color:#8be0b6}.tp-h .rh-k .ret b{color:#f2dfa6}
+.tp-h .mh-new{position:relative;z-index:1}
+.tg{margin-bottom:8px}.tg .rl-g em{font-style:normal;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:1px 9px;font-size:12px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin:12px 0 10px}
+.tc{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.18s}
+.tc:hover{border-color:#cdd8e5;box-shadow:0 14px 30px rgba(11,37,65,.09);transform:translateY(-2px)}
+.tc.off{opacity:.62}.tc.off:hover{opacity:1}
+.tc-pv{position:relative;height:138px;border:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:18px 0 0;background:linear-gradient(160deg,#eef3f9,#e4ebf4);border-bottom:1px solid var(--line)}
+.tc:nth-child(3n+2) .tc-pv{background:linear-gradient(160deg,#fbf5e6,#f3e9cf)}.tc:nth-child(3n) .tc-pv{background:linear-gradient(160deg,#eaf4ef,#dcede4)}
+.tt{display:flex;flex-direction:column;gap:5px;background:#fff;border-radius:7px 7px 0 0;box-shadow:0 8px 20px rgba(11,37,65,.14);padding:0 0 8px;overflow:hidden;transition:transform .25s}
+.tc:hover .tt{transform:translateY(-4px)}
+.tt.land{width:180px;height:118px}.tt.port{width:116px;height:118px}
+.tt-hd{height:16px;flex:none;background:var(--blue);border-bottom:2px solid var(--gold)}
+.tt-tl{align-self:center;width:46%;height:5px;border-radius:3px;background:#d9d2c2;flex:none}
+.tt-tb,.tt-ln{display:flex;flex-direction:column;gap:2px;margin:0 9px}
+.tt-tb i,.tt-ln i{display:block;height:5px;border-radius:2px;background:#eeeae1}
+.tt-tb i.h{height:7px;background:#17426b}.tt-ln i.h{width:40%;background:#b8963a;height:5px}.tt-ln i.s{width:70%}
+.tc-st{position:absolute;top:10px;inset-inline-start:10px;font:700 11.5px Taj;padding:3px 10px;border-radius:20px;background:#fff;color:var(--muted);box-shadow:0 2px 8px rgba(11,37,65,.08)}
+.tc-st.on{color:#1e8a5a}
+.tc-b{padding:14px 16px 4px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tc-job{font-size:12px;font-weight:700;color:var(--gold)}
+.tc-b b{font:700 15px Messiri;color:var(--blue);line-height:1.55}
+.tc-m{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tc-m span{font-size:12px;color:var(--muted);background:var(--soft);border-radius:8px;padding:3px 8px}
+.tc-f{display:flex;gap:6px;padding:12px 16px 14px;border-top:1px dashed var(--line);margin-top:10px}
+.tc-f .btn{padding:7px 12px!important;font-size:12.5px!important;border-radius:10px!important}
+.tc-f .btn-blue{flex:1}.tc-tg:hover{border-color:#e7b4ab;color:var(--bad)}.tc-tg.go{color:#1e8a5a;border-color:#9fd6bb}
+.tc-new{border:1.5px dashed #d6bd77;background:#fdf9ee;border-radius:20px;padding:22px 18px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-family:inherit;text-align:center;transition:.18s}
+.tc-new span{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#dcc27a,#b8963a);color:#0b2541;display:grid;place-items:center;font:700 24px Messiri;margin-bottom:4px;transition:transform .25s}
+.tc-new:hover{background:#faf2dc;border-color:var(--gold)}.tc-new:hover span{transform:rotate(90deg)}
+.tc-new b{font:700 15px Messiri;color:var(--blue)}.tc-new small{font-size:12.5px;color:#7a6326;line-height:1.7}
+@media (max-width:760px){.tp-h .rh-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}.tp-h .rh-k div{min-width:0;padding:8px 4px}.tp-h .rh-k b{font-size:18px}.tp-h .rh-k span{font-size:10.5px}.tp-h .mh-new{width:100%;justify-content:center}.tgrid{grid-template-columns:1fr}}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1004,8 +1040,10 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
   </div></div>
 
   <div class="view hidden" id="v-tpls"><div class="wrap">
-    <div class="ph"><h2>نماذج التقارير</h2><button class="btn btn-blue" id="tplNew">+ نموذج جديد</button></div>
-    <div class="note" style="margin-bottom:14px">النموذج هو الشكل الجاهز اللي يبدأ منه الموظف تقريره: الأقسام والجداول والمهام الثابتة. لما الموظف يدوس «تقرير جديد» يظهرله نماذج قسمه، والنموذج المطابق لوظيفته يظهر أولاً.</div>
+    <section class="rh tp-h"><div class="rh-t"><span class="rh-ic">🧩</span><div><h2>نماذج التقارير</h2><p>النموذج هو الشكل الجاهز اللي يبدأ منه الموظف تقريره — والمطابق لوظيفته بيظهر له أولاً</p></div></div>
+      <div class="rh-k" id="tplKpi"></div><button class="btn mh-new" id="tplNew"><span>+</span> نموذج جديد</button></section>
+    <div class="rf"><div class="rf-chips" id="tplChips" role="group" aria-label="القسم"></div>
+      <div class="rf-in"><label class="rf-s"><span aria-hidden="true">🔍</span><input id="tplQ" type="search" placeholder="ابحث باسم النموذج أو الوظيفة…" aria-label="بحث في النماذج"></label></div></div>
     <div id="tplList" class="loading">جارٍ التحميل…</div>
   </div></div>
 
@@ -32987,31 +33025,60 @@ function tplToEditor(t){
 const NEW_TABLE = () => ({ id:'t'+Date.now(), kind:'table', heading:'مهام الأسبوع', on:true, custom:true,
   cols:[{k:'task',label:'المهمة',type:'text',w:3},{k:'days',label:'الأيام',type:'text',w:1.2},{k:'done',label:'أنجزت',type:'check',w:.8},{k:'notdone',label:'لم تنجز',type:'check',w:.8},{k:'why',label:'الأسباب',type:'text',w:1.4},{k:'count',label:'العدد',type:'num',w:.9}],
   rows:[{}] });
+let tplF = '';
 async function loadTpls(){
   const box = $('#tplList'); box.className = 'loading'; box.textContent = 'جارٍ التحميل…';
-  try {
-    TPLS = await rpc('rpt_admin_templates', T()); if (!depts.length) await loadDepts();
-    box.className = '';
-    if (!TPLS.length) { box.innerHTML = '<div class="empty">لا توجد نماذج بعد</div>'; return; }
-    const groups = {}; TPLS.forEach((t, i) => { const g = t.dept_name || 'عام لكل الأقسام'; (groups[g] = groups[g] || []).push([t, i]); });
-    box.innerHTML = Object.entries(groups).map(([g, arr]) => `<h3 class="grp">${esc(g)}</h3><table class="tbl"><thead><tr><th>النموذج</th><th>الوظيفة المقترحة</th><th>الأقسام</th><th>الاتجاه</th><th>الحالة</th><th style="width:250px"></th></tr></thead><tbody>` +
-      arr.map(([t, i]) => { const tbl = (t.sections || []).find(x => x.kind === 'table');
-        return `<tr style="${t.active ? '' : 'opacity:.55'}"><td><b>${esc(t.name)}</b></td><td class="muted">${esc(t.job || '—')}</td>
-        <td class="muted">${(t.sections || []).length} أقسام${tbl ? ` · ${tbl.rows.length} مهام` : ''}</td><td class="muted">${t.orient === 'portrait' ? 'طولي' : 'عرضي'}</td>
-        <td>${t.active ? '<span class="st approved">مفعّل</span>' : '<span class="st draft">موقوف</span>'}</td>
-        <td style="white-space:nowrap"><button class="btn btn-blue btn-sm" data-te="${i}">تعديل</button> <button class="btn btn-ghost btn-sm" data-tc="${i}">نسخ</button> <button class="btn btn-ghost btn-sm" data-ta="${i}">${t.active ? 'إيقاف' : 'تفعيل'}</button></td></tr>`; }).join('') + `</tbody></table>`).join('');
-  } catch (e) { box.className = 'empty'; box.textContent = errText(e); }
+  try { TPLS = await rpc('rpt_admin_templates', T()); if (!depts.length) await loadDepts(); paintTpls(); }
+  catch (e) { box.className = 'empty'; box.textContent = errText(e); }
 }
+function tplThumb(t){
+  const land = t.orient !== 'portrait', secs = (t.sections || []).filter(x => x.on !== false).slice(0, 4);
+  const blk = secs.map(x => x.kind === 'table' || x.kind === 'kpi'
+    ? `<span class="tt-tb"><i class="h"></i>${Array.from({ length: Math.min(3, Math.max(1, (x.rows || []).length)) }, () => '<i></i>').join('')}</span>`
+    : `<span class="tt-ln"><i class="h"></i><i></i><i class="s"></i></span>`).join('');
+  return `<span class="tt ${land ? 'land' : 'port'}" aria-hidden="true"><span class="tt-hd"></span><span class="tt-tl"></span>${blk}</span>`;
+}
+function paintTpls(){
+  const box = $('#tplList'), on = TPLS.filter(t => t.active).length;
+  const used = new Set(TPLS.map(t => t.dept_id).filter(Boolean)), missing = depts.filter(d => !used.has(d.id));
+  $('#tplKpi').innerHTML = [['ok', TPLS.length, 'نموذج'], ['wait', on, 'مفعّل'], ['', TPLS.length - on, 'موقوف'], ['ret', missing.length, 'قسم بدون نموذج']]
+    .map(([k, n, l]) => `<div class="${k}"><b>${n}</b><span>${l}</span></div>`).join('');
+  const cnt = {}; TPLS.forEach(t => { const k = t.dept_id || 0; cnt[k] = (cnt[k] || 0) + 1; });
+  const chips = [['', 'الكل', TPLS.length]].concat(depts.filter(d => cnt[d.id]).map(d => [String(d.id), d.name, cnt[d.id]]));
+  if (cnt[0]) chips.push(['0', 'عام لكل الأقسام', cnt[0]]);
+  $('#tplChips').innerHTML = chips.map(([k, l, n]) => `<button type="button" data-tf="${k}" class="${tplF === k ? 'on' : ''}">${esc(l)}<em>${n}</em></button>`).join('');
+  box.className = '';
+  if (!TPLS.length) { box.innerHTML = `<div class="re"><i>🧩</i><h3>لسه مفيش نماذج</h3><p>اعمل أول نموذج، أو ابعت تقرير PDF من أي قسم ونحوّله لنموذج جاهز.</p></div>`; return; }
+  const q = ($('#tplQ').value || '').trim();
+  const list = TPLS.map((t, i) => [t, i]).filter(([t]) => (tplF === '' || String(t.dept_id || 0) === tplF) && (!q || [t.name, t.job, t.dept_name].some(x => String(x || '').includes(q))));
+  const groups = []; list.forEach(([t, i]) => { const g = t.dept_name || 'عام لكل الأقسام'; let G = groups.find(x => x[0] === g); if (!G) groups.push(G = [g, []]); G[1].push([t, i]); });
+  const card = ([t, i]) => { const secs = t.sections || [], tbl = secs.find(x => x.kind === 'table'), tasks = secs.filter(x => x.kind === 'table').reduce((n, x) => n + (x.rows || []).length, 0);
+    return `<article class="tc ${t.active ? '' : 'off'}">
+      <button type="button" class="tc-pv" data-te="${i}" title="فتح النموذج للتعديل">${tplThumb(t)}<span class="tc-st ${t.active ? 'on' : ''}">${t.active ? '● مفعّل' : '○ موقوف'}</span></button>
+      <div class="tc-b"><span class="tc-job">${esc(t.job || 'لكل الوظائف')}</span><b>${esc(t.name)}</b>
+        <div class="tc-m"><span>📑 ${secs.length} أقسام</span>${tbl ? `<span>✓ ${tasks} مهمة</span>` : ''}<span>${t.orient === 'portrait' ? '▯ طولي' : '▭ عرضي'}</span></div></div>
+      <div class="tc-f"><button class="btn btn-blue btn-sm" data-te="${i}">✎ تعديل</button><button class="btn btn-ghost btn-sm" data-tc="${i}">⧉ نسخ</button>
+        <button class="btn btn-ghost btn-sm tc-tg ${t.active ? '' : 'go'}" data-ta="${i}">${t.active ? 'إيقاف' : 'تفعيل'}</button></div></article>`; };
+  let html = groups.map(([g, arr]) => `<div class="tg"><div class="rl-g">${esc(g)} <em>${arr.length}</em></div><div class="tgrid">${arr.map(card).join('')}</div></div>`).join('');
+  if (!list.length) html = `<div class="re"><i>🔍</i><h3>مفيش نماذج بالبحث ده</h3><p>جرّب اسم تاني أو اختار «الكل».</p></div>`;
+  if (tplF === '' && !q && missing.length) html += `<div class="tg"><div class="rl-g">أقسام لسه من غير نموذج <em>${missing.length}</em></div><div class="tgrid">${missing.map(d =>
+    `<button type="button" class="tc-new" data-tn="${d.id}"><span>+</span><b>نموذج لقسم ${esc(d.name)}</b><small>ابدأ من نموذج فاضي، أو ابعت PDF من القسم ونحوّله</small></button>`).join('')}</div></div>`;
+  box.innerHTML = html;
+}
+$('#tplChips').addEventListener('click', (e) => { const b = e.target.closest('[data-tf]'); if (b) { tplF = b.dataset.tf; paintTpls(); } });
+$('#tplQ').addEventListener('input', () => paintTpls());
 $('#tplList').addEventListener('click', async (e) => {
+  const nb = e.target.closest('[data-tn]'); if (nb) return newTpl(+nb.dataset.tn);
   const b = e.target.closest('[data-te],[data-tc],[data-ta]'); if (!b) return;
   if (b.dataset.te) return go('editor', tplToEditor(TPLS[+b.dataset.te]));
   if (b.dataset.tc) { const t = TPLS[+b.dataset.tc]; return go('editor', tplToEditor({ ...t, id:null, name: t.name + ' (نسخة)' })); }
   const t = TPLS[+b.dataset.ta];
   try { await rpc('rpt_admin_save_template', T({ p_id: t.id, p_data: { ...t, active: !t.active } })); toast(t.active ? 'تم إيقاف النموذج' : 'تم تفعيل النموذج ✓'); loadTpls(); } catch (er) { toast(errText(er), true); }
 });
-$('#tplNew').onclick = async () => { if (!depts.length) await loadDepts();
-  go('editor', tplToEditor({ name:'نموذج جديد', orient:'landscape', type:TYPES[0], title:'', active:true,
-    sections:[NEW_TABLE(), { id:'other', kind:'list', heading:'أعمال أخرى', on:true, items:[''] }] })); };
+async function newTpl(dept){ if (!depts.length) await loadDepts();
+  go('editor', tplToEditor({ name:'نموذج جديد', orient:'landscape', type:TYPES[0], title:'', active:true, ...(dept ? { dept_id: dept } : {}),
+    sections:[NEW_TABLE(), { id:'other', kind:'list', heading:'أعمال أخرى', on:true, items:[''] }] })); }
+$('#tplNew').onclick = () => newTpl(+tplF || null);
 async function saveTemplate(){
   if (!(M.name || '').trim()) { toast('اكتب اسم النموذج', true); return; }
   try { busy(true, 'جارٍ حفظ النموذج…');
