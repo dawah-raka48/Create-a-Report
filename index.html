@@ -186,6 +186,25 @@ table.emp td .inp{padding:7px 9px}
 .tbl td{padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px;vertical-align:middle}
 .tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#fbf8ef}
 .tbl .muted{color:var(--muted);font-size:12.5px}
+/* ---------- submission-window card ---------- */
+.win-hint{display:flex;align-items:center;gap:14px;text-align:right!important;padding:14px 16px!important;border-radius:16px!important;border:1px solid transparent;
+  box-shadow:0 6px 18px rgba(11,37,65,.07);position:relative;overflow:hidden;line-height:1.6}
+.win-hint:before{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:currentColor;opacity:.85}
+.win-hint.early{background:linear-gradient(to left,#eef4fb,#fff 70%)!important;border-color:#d6e2f0;color:var(--blue)!important}
+.win-hint.open{background:linear-gradient(to left,#e6f5ee,#fff 70%)!important;border-color:#bfe3d0;color:#1e8a5a!important}
+.win-hint.late{background:linear-gradient(to left,#fdecea,#fff 70%)!important;border-color:#f3c9c3;color:#b23a2c!important}
+.wh-ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#fff;box-shadow:0 3px 10px rgba(11,37,65,.12),inset 0 0 0 2px currentColor}
+.wh-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.wh-tx b{font:700 15px Messiri;color:inherit}
+.wh-tx small{font-size:12.5px;color:#5d6b7c}
+.wh-chip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:20px;padding:4px 12px;font-size:12.5px;font-weight:700;color:var(--text)}
+.wh-chip i{font-style:normal;font-size:12px}.wh-chip em{width:1px;height:12px;background:#d5dce5;margin:0 2px}
+.wh-cd{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:96px;padding:8px 12px;border-radius:14px;background:#fff;border:1px dashed currentColor;text-align:center}
+.wh-cd span{font-size:11px;color:#5d6b7c}.wh-cd b{font:800 14px Messiri;color:inherit;white-space:nowrap}
+#cvWinHint{max-width:900px;margin:12px auto 0!important}
+@media (max-width:760px){.win-hint{flex-wrap:wrap;gap:10px;padding:12px!important}.wh-ic{width:40px;height:40px;font-size:19px}.wh-tx{flex-basis:calc(100% - 54px)}
+  .wh-cd{flex-direction:row;gap:8px;width:100%;min-width:0;padding:6px 10px}}
+
 /* ---------- wide screens: the builder tools become a side panel on the right that follows the scroll ---------- */
 @media (min-width:1180px){
   body #v-canvas:not(.hidden){display:grid;grid-template-columns:296px minmax(0,1fr);column-gap:22px;align-items:start;padding:0 22px 0 18px}
@@ -32987,12 +33006,19 @@ function winState(R){
   const d = dueFor(R && R.to), s = atKsa(d, WIN.from), e = atKsa(d, WIN.to), n = Date.now();
   return { st: R && R.status === 'returned' ? 'resend' : n < s ? 'early' : n > e ? 'late' : 'open', due:d, start:s, end:e };
 }
+function winLeft(ms){
+  const m = Math.max(0, Math.round(ms / 6e4)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60;
+  if (d >= 1) return `${d} ${d === 1 ? 'يوم' : d === 2 ? 'يومين' : d <= 10 ? 'أيام' : 'يوم'}${h ? ` و${h} ساعة` : ''}`;
+  if (h >= 1) return `${h} ساعة${mi ? ` و${mi} دقيقة` : ''}`;
+  return `${mi} دقيقة`;
+}
 function winHintHTML(w){
-  const when = `${dayTxt(w.due)} من ${fmt12(WIN.from)} إلى ${fmt12(WIN.to)}`;
-  if (w.st === 'early') return `🔒 الإرسال للاعتماد يفتح <b>${when}</b><br>جهّز تقريرك براحتك، وهيتحفظ تلقائياً لحد الموعد.`;
-  if (w.st === 'late') return `⏰ فات موعد الإرسال (${when}).<br>تقدر ترسل دلوقتي، بس التقرير هيتعلّم <b>«متأخر»</b>.`;
-  if (w.st === 'resend') return `التقرير راجع للتعديل — عدّل وأعد الإرسال في أي وقت.`;
-  return `✅ الإرسال مفتوح دلوقتي لحد <b>${fmt12(WIN.to)}</b>.`;
+  const chip = `<span class="wh-chip"><i>📅</i>${dayTxt(w.due)}<em></em><i>🕘</i>${fmt12(WIN.from)} – ${fmt12(WIN.to)}</span>`;
+  const card = (ic, title, sub, extra) => `<div class="wh-ic">${ic}</div><div class="wh-tx"><b>${title}</b>${chip}${sub ? `<small>${sub}</small>` : ''}</div>${extra || ''}`;
+  if (w.st === 'early') return card('🔒', 'الإرسال للاعتماد يفتح في الموعد', 'جهّز تقريرك براحتك، وكل اللي بتكتبه بيتحفظ تلقائياً.', `<div class="wh-cd"><span>يفتح بعد</span><b>${winLeft(w.start - Date.now())}</b></div>`);
+  if (w.st === 'late') return card('⏰', 'فات موعد الإرسال', 'تقدر ترسل دلوقتي، بس التقرير هيتعلّم «متأخر».', '<div class="wh-cd"><span>الحالة</span><b>متأخر</b></div>');
+  if (w.st === 'resend') return `<div class="wh-ic">↩️</div><div class="wh-tx"><b>التقرير راجع لك للتعديل</b><small>عدّل اللي طلبه المدير وأعد الإرسال في أي وقت.</small></div>`;
+  return card('✅', 'الإرسال مفتوح دلوقتي', 'راجع تقريرك واضغط «إرسال للإدارة».', `<div class="wh-cd"><span>يقفل بعد</span><b>${winLeft(w.end - Date.now())}</b></div>`);
 }
 function paintWin(){
   const one = (btn, hint, R) => { if (!btn || !hint) return; if (!R || btn.classList.contains('hidden') || (R.status && !['draft','returned'].includes(R.status))) { hint.classList.add('hidden'); btn.disabled = false; return; }
@@ -33001,7 +33027,7 @@ function paintWin(){
   if (view === 'editor' && typeof MODE !== 'undefined' && MODE !== 'template') one($('#submit'), $('#winHint'), M); else $('#winHint') && $('#winHint').classList.add('hidden');
   if (view === 'canvas') one($('#cvSubmit'), $('#cvWinHint'), CV);
 }
-setInterval(paintWin, 30000);
+setInterval(paintWin, 20000);
 // header height → the floating builder bar sits right under it
 const setHdr = () => { const h = $('.top'); if (h) document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px'); };
 addEventListener('resize', setHdr); setTimeout(setHdr, 300); new ResizeObserver(setHdr).observe($('.top'));
