@@ -32773,7 +32773,14 @@ const ORD_W = ['الأول','الثاني','الثالث','الرابع','الخ
 const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const ksaDay = () => { const d = new Date(Date.now() + 3 * 3600e3); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
 function thuOf(iso){ const d = isoToDate(iso); if (!d) return null; return d.getDay() === 5 ? addD(d, -1) : addD(d, (4 - d.getDay() + 7) % 7); }
-function curThu(){ const t = ksaDay(), w = t.getDay(); return w === 5 ? addD(t, -1) : addD(t, (4 - w + 7) % 7); }
+// the week to report on now: the one whose submission window is the next one that has not closed yet
+function curThu(){
+  try {
+    let d = dueFor(null); if (Date.now() > atKsa(d, WIN.to).getTime()) d = new Date(d.getTime() + 7 * 864e5);
+    const dl = new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 12);
+    return addD(dl, -((dl.getDay() - 4 + 7) % 7));
+  } catch (e) { const t = ksaDay(), w = t.getDay(); return w === 5 ? addD(t, -1) : addD(t, (4 - w + 7) % 7); }
+}
 function wkInfo(thu){ return { n: Math.ceil(thu.getDate() / 7), m: thu.getMonth(), y: thu.getFullYear(), thu, sat: addD(thu, -5) }; }
 function wkLabel(thu, noYear){ const w = wkInfo(thu); return `الأسبوع ${ORD_W[w.n - 1]} من ${MON_G[w.m]}` + (noYear ? '' : ` ${w.y}`); }
 const wkRange = (thu) => ({ from: isoDay(addD(thu, -5)), to: isoDay(thu) });
