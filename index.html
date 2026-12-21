@@ -368,6 +368,29 @@ table.emp td .inp{padding:7px 9px}
 .cv-wk .wkp{padding:8px 10px;border-radius:14px}
 .cv-wk .wkp{gap:10px}.cv-wk .wkp-t{min-width:0}.cv-wk .wkp-t b{font-size:14.5px;line-height:1.5}.cv-wk .wkp-t span{font-size:11.5px;display:block}.cv-wk .wkp-b{flex-basis:100%}.cv-wk .wkp-b button{flex:1;padding:0 6px}
 .ed-side .wkp-t{min-width:0}
+/* ---------- submission-time dialog ---------- */
+#wnd{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;padding:20px;background:rgba(6,22,43,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+#wnd.in{opacity:1}#wnd.out{opacity:0}
+.wnd-card{position:relative;width:min(430px,100%);background:#fff;border-radius:26px;padding:30px 28px 24px;text-align:center;box-shadow:0 40px 90px rgba(0,0,0,.35);transform:translateY(30px) scale(.94);transition:transform .5s cubic-bezier(.34,1.5,.5,1);overflow:hidden}
+#wnd.in .wnd-card{transform:none}
+.wnd-card:before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#17426b,#c9a24a,#17426b)}
+.wnd-card.late:before{background:linear-gradient(90deg,#c0392b,#e9a23b,#c0392b)}
+.wnd-ic{width:76px;height:76px;margin:4px auto 10px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:#eef4fb;box-shadow:0 0 0 8px rgba(23,66,107,.06)}
+.late .wnd-ic{background:#fdf1e3;box-shadow:0 0 0 8px rgba(233,162,59,.1)}
+.wnd-card h2{margin:0;font:700 22px Messiri;color:var(--blue)}
+.wnd-sub{margin:6px 0 14px;font-size:13.5px;color:var(--muted)}
+.wnd-when{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wnd-when div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 8px}
+.wnd-when small{display:block;font-size:11.5px;color:var(--muted)}.wnd-when b{font:700 14.5px Taj;color:var(--blue)}
+.wnd-cd{margin-top:12px;background:linear-gradient(135deg,#17426b,#0b2541);color:#fff;border-radius:16px;padding:12px}
+.wnd-cd small{display:block;font-size:12px;color:#c8d5e4}.wnd-cd b{font:800 24px Messiri;color:#f2dfa6}
+.wnd-note{margin:14px 0 0;font-size:13.5px;line-height:1.9;color:#3a4654}
+.wnd-act{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.wnd-ok,.wnd-no{height:46px;padding:0 26px;border-radius:14px;font:700 15px Messiri;cursor:pointer;border:0}
+.wnd-ok{background:var(--blue);color:#fff}.late .wnd-ok{background:linear-gradient(135deg,#e9a23b,#c47a14);color:#fff}
+.wnd-no{background:#fff;border:1px solid var(--line);color:var(--muted)}
+.wnd-ok:focus-visible,.wnd-no:focus-visible{outline:3px solid #c9a24a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#wnd,.wnd-card{transition:none}}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -32816,7 +32839,7 @@ const payload = (R) => ({ type:R.type, title:R.title, orient:R.orient, cal:R.cal
 
 function exportModel(R){
   const W = reportWeek(R), NX = W ? wkInfo(addD(W.thu, 7)) : null;
-  let title = (R.title || '').trim() || R.type; if (W && !/الأسبوع (الأول|الثاني|الثالث|الرابع|الخامس)/.test(title)) title += ' — ' + wkLabel(W.thu);
+  const title = (R.title || '').trim() || R.type;
   const info = [['اسم الموظف', R.author.name], ['القسم', R.author.dept || '—'], ['المسمى الوظيفي', R.author.job || '—'], ['نوع التقرير', R.type], ['الفترة', period(R) || '—'], ['تاريخ الرفع', uploadDate(R)]];
   const PLAN_RX = /المخطط|خطة|القادم/; const planHd = (sec) => NX && (sec.id === 'plan' || PLAN_RX.test(sec.heading || '')) && !/الأسبوع (الأول|الثاني|الثالث|الرابع|الخامس)/.test(sec.heading || '') ? `${sec.heading} — ${wkLabel(NX.thu)} (${shortRange(NX.sat, NX.thu)})` : sec.heading;
   const sections = R.sections.filter(filled).map(s0 => { const s = Object.assign({}, s0, { heading: planHd(s0) });
@@ -33457,8 +33480,8 @@ $('#word').onclick = () => exportWord(M);
 $('#submit').onclick = async () => {
   if (MODE === 'template') return saveTemplate();
   if (!M.sections.some(filled)) return toast('أضف محتوى لقسم واحد على الأقل قبل الإرسال', true);
-  const ws = winState(M); if (ws.st === 'early') return toast('الإرسال للاعتماد يفتح ' + dayTxt(ws.due) + ' الساعة ' + fmt12(WIN.from), true);
-  if (!await askConfirm(ws.st === 'late' ? 'انتهى موعد الإرسال، وسيُرسل التقرير موسوماً بـ«متأخر». هل تريد المتابعة؟' : 'إرسال التقرير للإدارة؟ لن تتمكن من تعديله إلا إذا أُعيد إليك.')) return;
+  const ws = winState(M); if (ws.st === 'early') { await winDialog(ws); return; }
+  if (ws.st === 'late' ? !await winDialog(ws) : !await askConfirm('إرسال التقرير للإدارة؟ لن تتمكن من تعديله إلا إذا أُعيد إليك.')) return;
   busy(true, 'جارٍ إرسال التقرير…');
   try {
     if (!M.id) dirty = true; await flushSave(); if (dirty) throw new Error('save failed');
@@ -33509,6 +33532,29 @@ function winLeft(ms){
   if (h >= 1) return `${h} ساعة${mi ? ` و${mi} دقيقة` : ''}`;
   return `${mi} دقيقة`;
 }
+function winDialog(w){
+  return new Promise((done) => {
+    const old = document.getElementById('wnd'); if (old) old.remove();
+    const early = w.st === 'early', left = winLeft((early ? w.start : w.end) - Date.now());
+    const el = document.createElement('div'); el.id = 'wnd'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'wndT');
+    el.innerHTML = `<div class="wnd-card ${early ? 'early' : 'late'}">
+      <div class="wnd-ic" aria-hidden="true">${early ? '🔒' : '⏰'}</div>
+      <h2 id="wndT">${early ? 'عذراً، لم يُفتح باب الإرسال بعد' : 'انتهى موعد الإرسال'}</h2>
+      <p class="wnd-sub">${early ? 'موعد إرسال تقرير هذا الأسبوع' : 'كان موعد إرسال تقرير هذا الأسبوع'}</p>
+      <div class="wnd-when"><div><small>اليوم</small><b>${esc(dayTxt(w.due))}</b></div><div><small>الوقت</small><b>${fmt12(WIN.from)} – ${fmt12(WIN.to)}</b></div></div>
+      ${early ? `<div class="wnd-cd"><small>يُفتح الإرسال بعد</small><b>${left}</b></div>
+        <p class="wnd-note">تقريرك محفوظ تلقائياً، ويمكنك متابعة التعديل عليه حتى يحين الموعد.</p>
+        <div class="wnd-act"><button type="button" class="wnd-ok" data-v="0">حسناً</button></div>`
+      : `<p class="wnd-note">يمكنك إرسال التقرير الآن، وسيُوسم بـ<span class="st late">متأخر</span> ويظهر ذلك في الإحصائيات.</p>
+        <div class="wnd-act"><button type="button" class="wnd-ok" data-v="1">إرسال متأخر</button><button type="button" class="wnd-no" data-v="0">إلغاء</button></div>`}
+    </div>`;
+    document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
+    const close = (v) => { el.classList.remove('in'); el.classList.add('out'); setTimeout(() => el.remove(), 300); document.removeEventListener('keydown', key); done(v); };
+    const key = (e) => { if (e.key === 'Escape') close(false); };
+    el.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) close(b.dataset.v === '1'); else if (e.target === el) close(false); });
+    document.addEventListener('keydown', key); setTimeout(() => { const b = el.querySelector('.wnd-ok'); b && b.focus({ preventScroll: true }); }, 250);
+  });
+}
 function winHintHTML(w){
   const chip = `<span class="wh-chip"><i>📅</i>${dayTxt(w.due)}<em></em><i>🕘</i>${fmt12(WIN.from)} – ${fmt12(WIN.to)}</span>`;
   const card = (ic, title, sub, extra) => `<div class="wh-ic">${ic}</div><div class="wh-tx"><b>${title}</b>${chip}${sub ? `<small>${sub}</small>` : ''}</div>${extra || ''}`;
@@ -33519,8 +33565,7 @@ function winHintHTML(w){
 }
 function paintWin(){
   const one = (btn, hint, R) => { if (!btn || !hint) return; if (!R || btn.classList.contains('hidden') || (R.status && !['draft','returned'].includes(R.status))) { hint.classList.add('hidden'); btn.disabled = false; return; }
-    const w = winState(R); hint.className = 'win-hint ' + (w.st === 'resend' ? 'open' : w.st); hint.innerHTML = winHintHTML(w); btn.disabled = w.st === 'early';
-    btn.title = w.st === 'early' ? 'الإرسال يفتح في الموعد المحدد' : ''; };
+    hint.classList.add('hidden'); btn.disabled = false; btn.title = ''; };
   if (view === 'editor' && typeof MODE !== 'undefined' && MODE !== 'template') one($('#submit'), $('#winHint'), M); else $('#winHint') && $('#winHint').classList.add('hidden');
   if (view === 'canvas') one($('#cvSubmit'), $('#cvWinHint'), CV);
 }
@@ -34401,8 +34446,8 @@ function cvBind(){
   $('#cvWord').onclick = async () => { cvCollect(); await exportWord(CV); };
   $('#cvSubmit').onclick = async () => {
     cvCollect(); if (!CV.sections.some(filled)) return toast('اكتب محتوى في قسم واحد على الأقل', true);
-    if (!await askConfirm('إرسال التقرير للإدارة؟')) return;
-    { const ws = winState(CV); if (ws.st === 'early') { toast('الإرسال للاعتماد يفتح ' + dayTxt(ws.due) + ' الساعة ' + fmt12(WIN.from), true); return; } }
+    { const ws = winState(CV); if (ws.st === 'early') { await winDialog(ws); return; }
+      if (ws.st === 'late') { if (!await winDialog(ws)) return; } else if (!await askConfirm('إرسال التقرير للإدارة؟')) return; }
     busy(true, 'جارٍ الإرسال…'); try { cvDirty = true; await cvFlush(); const r = await rpc('rpt_submit_report', T({ p_id: CV.id })); CV.status = r.status; CV.submitted_at = r.submitted_at; busy(false); toast('تم إرسال التقرير للإدارة ✓'); go('mine'); }
     catch (e) { busy(false); toast(errText(e), true); }
   };
