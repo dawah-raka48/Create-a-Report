@@ -494,6 +494,8 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 .hr-t b{display:block;font:700 14.5px Messiri;color:var(--blue)}.hr-t small,.hr-c small{display:block;font-size:11.5px;color:var(--muted)}.hr-c b{font:600 13px Taj;color:var(--text)}
 .hs{font:700 12px Taj;border-radius:20px;padding:4px 12px;white-space:nowrap}.hs.o{background:#e6f5ee;color:#1e8a5a}.hs.l{background:#fdf1dc;color:#a8701a}.hs.d{background:#eef1f5;color:#4a5868}.hs.r{background:#fdeceb;color:#b03a2e}
 @media (max-width:760px){.hr{grid-template-columns:auto 1fr 1fr;gap:6px 10px;padding:10px 12px}.hr .wkb{grid-row:1/4}.hr-t{grid-column:2/4}.hr .hs{grid-column:2/4;justify-self:start;grid-row:2}.hr-c{grid-row:3}.hr-c b{font-size:12px}#v-mystats .ms-g{grid-template-columns:repeat(3,1fr)}#v-mystats .ms-n{padding:10px}#v-mystats .ms-n b{font-size:22px}#v-mystats .ms-n span{font-size:11px}}
+.ms-win{margin-top:14px}.ms-win:empty{display:none}.ms-win .mwin{background:linear-gradient(135deg,#17426b,#0b2541);border-radius:20px;color:#fff}
+#v-mystats .rh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1219,7 +1221,6 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
       <div id="mineWin"></div>
     </section>
     <div class="mk" id="mineKpi"></div>
-    <section class="ms hidden" id="mineStats" aria-label="إحصائياتي"></section>
     <div class="mf-bar"><h3>تقاريري</h3><div class="mf" id="mineF"></div></div>
     <div id="mineList" class="loading">جارٍ التحميل…</div>
   </div></div>
@@ -1251,7 +1252,8 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
   </div></div>
 
   <div class="view hidden" id="v-mystats"><div class="wrap">
-    <section class="rh"><div class="rh-t"><span class="rh-ic">📈</span><div><h2>إحصائياتي</h2><p id="msSub">أداؤك في إعداد التقارير الأسبوعية وإرسالها</p></div></div></section>
+    <section class="rh"><div class="rh-t"><span class="rh-ic">📈</span><div><h2>إحصائياتي</h2><p id="msSub">أداؤك في إعداد التقارير الأسبوعية وإرسالها</p></div></div><button class="btn mh-new" data-go="new"><span>+</span> تقرير جديد</button></section>
+    <div id="msWin" class="ms-win"></div>
     <section class="ms" id="myStatsPage" aria-label="ملخص الأداء"></section>
     <section class="ms msh" id="myStatsHist" aria-label="سجل الأسابيع"></section>
   </div></div>
@@ -33172,7 +33174,7 @@ function navItems(){
   // department managers review and follow up — they don't write reports
   if (r === 'manager') return [['pending','مطلوب للاعتماد'], ['review','تقارير القسم'], ['dash','الإحصائيات']];
   if (r === 'admin') return [['dash','الإحصائيات'], ['review','جميع التقارير'], ['mine','تقاريري'], ['editor','تقرير جديد']];
-  return [['mine','تقاريري'], ['mystats','إحصائياتي'], ['editor','تقرير جديد']];
+  return [['mystats','إحصائياتي'], ['mine','تقاريري'], ['editor','تقرير جديد']];
 }
 const ADMIN_MENU = [['admin','👥 الموظفون والأقسام'], ['tpls','🧩 نماذج التقارير'], ['sugg','💡 مقترحات الموظفين'], ['settings','⚙ الإعدادات والتنبيهات']];
 function drawNav(){
@@ -33224,8 +33226,8 @@ function drawTabs(){
   const items = isM ? (chatOn ? [['review','تقارير القسم',IC.review], ['dash','الإحصائيات',IC.dash], ['pending','مطلوب للاعتماد',IC.check,'fab'], CHAT, ['more','حسابي',IC.me]]
                               : [['review','تقارير القسم',IC.review], ['pending','مطلوب للاعتماد',IC.check,'fab'], ['dash','الإحصائيات',IC.dash]])
     : r === 'admin' ? [['dash','الإحصائيات',IC.dash], ['review','جميع التقارير',IC.review], ['editor','تقرير جديد',IC.plus,'fab'], CHAT, ['more','الإدارة',IC.admin]]
-    : chatOn ? [['mine','تقاريري',IC.mine], ['mystats','إحصائياتي',IC.dash], ['editor','تقرير جديد',IC.plus,'fab'], CHAT, ['more','حسابي',IC.me]]
-             : [['mine','تقاريري',IC.mine], ['editor','تقرير جديد',IC.plus,'fab'], ['more','حسابي',IC.me]];
+    : chatOn ? [['mystats','إحصائياتي',IC.dash], ['mine','تقاريري',IC.mine], ['editor','تقرير جديد',IC.plus,'fab'], CHAT, ['more','حسابي',IC.me]]
+             : [['mystats','إحصائياتي',IC.dash], ['mine','تقاريري',IC.mine], ['editor','تقرير جديد',IC.plus,'fab'], ['more','حسابي',IC.me]];
   tb.className = 'tabbar' + (items.length === 3 ? ' n3' : items.length === 4 ? ' n4' : '');
   const nk = navKey(), bk = isM ? 'pending' : 'review';
   const fabOn = isM ? nk === 'pending' : ['editor','canvas'].includes(view);
@@ -33720,8 +33722,8 @@ const setHdr = () => { const h = $('.top'); if (h) document.documentElement.styl
 addEventListener('resize', setHdr); setTimeout(setHdr, 300); new ResizeObserver(setHdr).observe($('.top'));
 document.addEventListener('change', (e) => { if (e.target && ['from','to','cvFrom','cvTo'].includes(e.target.id)) setTimeout(paintWin, 50); });
 const lateB = (r) => r && r.status !== 'draft' && r.submitted_at ? (r.is_late ? ' <span class="st late">متأخر</span>' : '') : '';
-function mineWinCard(){
-  const box = $('#mineWin'); if (!box) return; const w = winState(null);
+function mineWinCard(id){
+  const box = $(id || '#mineWin'); if (!box) return; const w = winState(null);
   const due = w.st === 'late' ? new Date(w.due.getTime() + 7 * 864e5) : w.due;
   const ws = w.st === 'late' ? { start: atKsa(due, WIN.from) } : w;
   const t = w.st === 'open' ? ['الإرسال للاعتماد مفتوح الآن', 'يُغلق', winLeft(w.end - Date.now())]
@@ -33760,6 +33762,8 @@ function paintMyStats(box){
     <div class="ms-wk"><div class="ms-wk-h"><b>آخر ثمانية أسابيع</b><span><i class="ok"></i>في الموعد <i class="late"></i>متأخر <i class="no"></i>لم يُرسل</span></div><ol>${weeks.map(cell).join('')}</ol></div>${sent.length ? '' : '<div class="ms-empty">✨ ستمتلئ إحصائياتك تلقائياً بعد إرسال أول تقرير أسبوعي.</div>'}`;
 }
 async function loadMyStats(){
+  try { mineWinCard('#msWin'); } catch (e) {}
+  const nm = String((S.user || {}).name || '').trim(); $('#msSub').textContent = (nm ? `مرحباً ${nm.split(/\s+/)[0]} — ` : '') + 'أداؤك في إعداد التقارير الأسبوعية وإرسالها';
   const box = $('#myStatsPage'), hb = $('#myStatsHist'); box.innerHTML = '<div class="loading">جارٍ التحميل…</div>'; hb.innerHTML = '';
   try { MINE = await rpc('rpt_my_reports', T()); } catch (e) { box.innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
   paintMyStats(box); box.querySelector('.ms-h') && box.querySelector('.ms-h').remove();
@@ -33777,7 +33781,6 @@ $('#myStatsHist').addEventListener('click', (e) => { const b = e.target.closest(
 const MINE_IC = { draft:'📝', submitted:'⏳', approved:'✅', returned:'↩️' };
 let MINE = [], mineF = '';
 function paintMine(){
-  try { paintMyStats(); } catch (e) { console.warn(e); }
   const box = $('#mineList'), c = (s) => MINE.filter(r => r.status === s).length;
   $('#mineKpi').innerHTML = [['k-all','📁',MINE.length,'كل التقارير'],['k-draft','📝',c('draft') + c('returned'),'قيد الإعداد'],['k-sub','⏳',c('submitted'),'بانتظار الاعتماد'],['k-ok','✅',c('approved'),'معتمد']]
     .map(([k, i, v, l]) => `<div class="${k}"><i>${i}</i><div><b>${v}</b><span>${l}</span></div></div>`).join('');
@@ -34111,7 +34114,7 @@ async function pollUnread(){
   const more = $('.nav-more > button'); if (more) more.classList.toggle('dot', !!UNREAD.suggest);
   if (CH.open) chatRefresh(true);
 }
-$('#brandHome').addEventListener('click', (e) => { e.preventDefault(); if (!S.user) return; const r = S.user.role; go(r === 'manager' ? 'pending' : r === 'admin' ? 'dash' : 'mine'); });
+$('#brandHome').addEventListener('click', (e) => { e.preventDefault(); if (!S.user) return; const r = S.user.role; go(r === 'manager' ? 'pending' : r === 'admin' ? 'dash' : 'mystats'); });
 
 /* chat drawer */
 const CH = { open: false, user: null, list: null, timer: null, last: 0 };
@@ -34897,7 +34900,7 @@ function enter(user){
   S.user = user; loadFeatures(); $('#uName').textContent = user.name; $('#uDept').textContent = (user.dept_name || '') + ' · ' + ROLES[user.role];
   $('#uAv').textContent = (user.name.trim()[0] || '؟'); show('app'); view = null;
   loadWin().then(() => { paintWin(); if (view === 'mine') mineWinCard(); });
-  go(user.role === 'manager' ? 'pending' : user.role === 'admin' ? 'dash' : 'mine');
+  go(user.role === 'manager' ? 'pending' : user.role === 'admin' ? 'dash' : 'mystats');
 }
 function endSession(){ chatClose(); clearInterval(unreadTimer); $('#chatBtn').classList.add('hidden'); setTimeout(loadLoginOptions, 0); document.body.classList.remove('tabs', 'typing'); $('#tabbar').innerHTML = ''; S = { token:null, user:null }; ls.del('rpt_token'); M = null; dirty = false; $('#code').value = ''; show('login'); }
 async function login(){
