@@ -819,7 +819,11 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 @keyframes bob{50%{transform:translate(-50%,8px)}}
 .app-btn{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font:700 12.5px Taj;color:var(--blue);cursor:pointer}
 .lcard .app-link{display:block;margin:14px auto 0;border:0;background:transparent;color:var(--gold);font:700 13px Taj;cursor:pointer}
-@media (display-mode: standalone){.app-btn,.lcard .app-link{display:none!important}.top{padding-top:calc(10px + env(safe-area-inset-top))}}
+@media (display-mode: standalone){.app-btn,.lcard .app-link{display:none!important}}
+/* keep the top bar below the phone's status bar (clock, battery) */
+.top{padding-top:calc(10px + env(safe-area-inset-top,0px))!important}
+body.tabs .top{padding-top:calc(8px + env(safe-area-inset-top,0px))!important}
+@media (max-width:760px){.ch-top{padding-top:calc(14px + env(safe-area-inset-top,0px))}}
 
 .nav-more{position:relative;display:inline-block}
 .nav-more>button{border:0;background:transparent;padding:8px 13px;border-radius:9px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit}
