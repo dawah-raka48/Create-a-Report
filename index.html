@@ -333,12 +333,25 @@ table.emp td .inp{padding:7px 9px}
 .wel-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .wel-bar{position:absolute;left:34px;right:34px;bottom:14px;height:3px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
 .wel-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#C9A24A,#F2DFA6);transform-origin:right;transform:scaleX(1)}
-#wel.in .wel-bar i{transform:scaleX(0);transition:transform 6.5s linear}#wel.hold .wel-bar{opacity:0;transition:opacity .3s}
+#wel.in .wel-bar i{transform:scaleX(0);transition-property:transform;transition-timing-function:linear}#wel.hold .wel-bar{opacity:0;transition:opacity .3s}
 .wel-conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .wel-conf i{position:absolute;top:-30px;border-radius:2px;opacity:0;animation:welFall linear forwards}
 @keyframes welFall{0%{opacity:1;transform:translateY(0) rotate(var(--r))}85%{opacity:1}100%{opacity:0;transform:translateY(105vh) rotate(calc(var(--r) + 540deg))}}
 @media (prefers-reduced-motion:reduce){.wel-conf{display:none}.wel-av,.wel-av span,.wel-glow{animation:none}.wel-card,.wel-card *{transition-duration:.01s!important;transition-delay:0s!important}}
 @media (max-width:420px){.wel-card{padding:80px 22px 28px}.wel-nm{font-size:32px}.wel-card h2{font-size:26px}}
+.wc-card{margin-bottom:16px}.wc-card .card-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.wc-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.wc-col .fld{display:flex;flex-direction:column;gap:6px;margin:0}
+.wc-col .fld>span{font:700 13px Taj;color:var(--text)}.wc-col .fld small{font-weight:500;color:var(--muted);margin-inline-start:6px}
+.wc-col textarea.inp{resize:vertical;line-height:1.8;min-height:96px}
+.wc-role{display:flex;align-items:center;gap:10px}.wc-role b{flex:none;width:86px;font:700 12.5px Taj;color:var(--muted)}.wc-role .inp{flex:1;min-width:0}
+.wc-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wc-sec{display:flex;align-items:center;gap:8px}.wc-sec .inp{width:90px}.wc-sec em{font-style:normal;font-size:13px;color:var(--muted)}
+.wc-chk{display:flex;align-items:center;gap:8px;font:700 13.5px Taj;cursor:pointer}.wc-chk input{width:17px;height:17px;accent-color:var(--blue)}
+.wc-help{font-size:12.5px;color:var(--muted);line-height:2;background:var(--soft);border-radius:12px;padding:8px 12px}.wc-help code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-family:inherit;color:var(--blue);font-weight:700}
+.wc-act{display:flex;gap:8px;justify-content:flex-end;margin-top:auto}
+@media (max-width:980px){.wc-grid{grid-template-columns:1fr}.wc-row{grid-template-columns:1fr 1fr}.wc-role b{width:72px}}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1092,6 +1105,8 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
   <div class="view hidden" id="v-settings"><div class="wrap">
     <div class="ph"><h2>الإعدادات والتنبيهات</h2></div>
     <div class="card th-card"><div class="card-h"><span class="t">🎨 شكل صفحة الدخول</span><span class="muted" style="font-size:12.5px">الشكل اللي يختاره المسؤول بيظهر لكل الموظفين</span></div><div class="card-b"><div class="th-pick" id="thPick"></div></div></div>
+    <div class="card wc-card"><div class="card-h"><span class="t">👋 رسالة الترحيب</span><span class="muted" style="font-size:12.5px">بتظهر للمستخدم بعد ما يسجّل دخول</span>
+      <label class="sw" title="تشغيل/إيقاف رسالة الترحيب" style="margin-inline-start:auto"><input type="checkbox" id="wOn"><span></span></label></div><div class="card-b" id="welBox"></div></div>
     <div id="setBody" class="loading">جارٍ التحميل…</div>
   </div></div>
 
@@ -33753,7 +33768,45 @@ $('#thPick').addEventListener('click', async (e) => {
   try { await rpc('rpt_admin_set_login_theme', T({ p_theme: LTHEME })); ls.set('rpt_theme', LTHEME); toast('اتغيّر شكل صفحة الدخول لـ «' + THEMES.find(t => t[0] === LTHEME)[1] + '»'); }
   catch (er) { LTHEME = old; drawThemePick(); toast(errText(er), true); }
 });
-async function loadThemePick(){ try { const o = await rpc('rpt_login_options', {}); LTHEME = (o && o.theme) || 'classic'; } catch (e) {} drawThemePick(); }
+function drawWelCfg(){
+  const C = welCfg(WCFG), box = $('#welBox'); if (!box) return;
+  $('#wOn').checked = C.on !== false;
+  box.innerHTML = `<div class="wc-grid">
+    <div class="wc-col">
+      <label class="fld"><span>العنوان</span><input class="inp" id="wTitle" maxlength="140" value="${esc(C.title)}"></label>
+      <label class="fld"><span>جمل الترحيب <small>واحدة في كل سطر — بتظهر واحدة منهم عشوائياً</small></span><textarea class="inp" id="wLines" rows="4">${esc(C.lines.join('\n'))}</textarea></label>
+      <label class="fld"><span>الدعوات والعبارات الصغيرة <small>واحدة في كل سطر</small></span><textarea class="inp" id="wWishes" rows="4">${esc(C.wishes.join('\n'))}</textarea></label>
+      <label class="fld"><span>نص الزر</span><input class="inp" id="wBtn" maxlength="40" value="${esc(C.button)}"></label>
+    </div>
+    <div class="wc-col">
+      <div class="fld"><span>السطر الخاص بكل حساب <small>سيبه فاضي عشان يتكتب تلقائياً</small></span>
+        <div class="wc-role"><b>الموظف</b><input class="inp" id="wRe" maxlength="140" value="${esc(C.role_employee)}" placeholder="تلقائي: موعد الإرسال وحالته"></div>
+        <div class="wc-role"><b>مدير القسم</b><input class="inp" id="wRm" maxlength="140" value="${esc(C.role_manager)}" placeholder="تلقائي: تقارير فريقك مستنية متابعتك"></div>
+        <div class="wc-role"><b>المسؤول</b><input class="inp" id="wRa" maxlength="140" value="${esc(C.role_admin)}" placeholder="تلقائي: كل الأقسام والتقارير بين إيديك"></div></div>
+      <div class="wc-row">
+        <label class="fld"><span>تظهر</span><select class="inp" id="wFreq"><option value="login" ${C.freq !== 'day' ? 'selected' : ''}>مع كل تسجيل دخول</option><option value="day" ${C.freq === 'day' ? 'selected' : ''}>مرة واحدة في اليوم</option></select></label>
+        <label class="fld"><span>تقفل لوحدها بعد</span><div class="wc-sec"><input class="inp" type="number" id="wSecs" min="3" max="30" step="0.5" value="${C.secs}"><em>ثانية</em></div></label>
+      </div>
+      <label class="wc-chk"><input type="checkbox" id="wConf" ${C.confetti !== false ? 'checked' : ''}> قصاصات الاحتفال الذهبية</label>
+      <div class="wc-help">تقدر تكتب جوّه أي جملة: <code>{الاسم}</code> <code>{الاسم_الأول}</code> <code>{القسم}</code> <code>{يوم_الإرسال}</code></div>
+      <div class="wc-act"><button type="button" class="btn btn-ghost" id="wPrev">👁 معاينة</button><button type="button" class="btn btn-blue" id="wSave">حفظ رسالة الترحيب</button></div>
+    </div></div>`;
+}
+function readWelCfg(){
+  const L = (id) => $(id).value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 12);
+  return { on: $('#wOn').checked, title: $('#wTitle').value.trim(), button: $('#wBtn').value.trim(), lines: L('#wLines'), wishes: L('#wWishes'),
+    role_employee: $('#wRe').value.trim(), role_manager: $('#wRm').value.trim(), role_admin: $('#wRa').value.trim(),
+    freq: $('#wFreq').value, secs: Math.min(30, Math.max(3, +$('#wSecs').value || 6.5)), confetti: $('#wConf').checked };
+}
+async function saveWelCfg(msg){
+  try { WCFG = await rpc('rpt_admin_set_welcome', T({ p_data: readWelCfg() })); toast(msg || 'اتحفظت رسالة الترحيب'); } catch (e) { toast(errText(e), true); }
+}
+$('#welBox').addEventListener('click', (e) => {
+  if (e.target.closest('#wPrev')) welcome(S.user, readWelCfg(), true);
+  if (e.target.closest('#wSave')) saveWelCfg();
+});
+$('#wOn').addEventListener('change', () => saveWelCfg($('#wOn').checked ? 'رسالة الترحيب اشتغلت' : 'رسالة الترحيب اتقفلت'));
+async function loadThemePick(){ try { const o = await rpc('rpt_login_options', {}); LTHEME = (o && o.theme) || 'classic'; if (o && o.welcome) WCFG = o.welcome; } catch (e) {} drawThemePick(); drawWelCfg(); }
 async function loadSettings(){
   loadThemePick();
   const box = $('#setBody'); box.className = 'loading'; box.textContent = 'جارٍ التحميل…';
@@ -34343,20 +34396,34 @@ function richToDocx(x){
 /* ---------------- session ---------------- */
 function show(id){ ['login','app'].forEach(x => $('#'+x).classList.toggle('hidden', x !== id)); }
 /* ---------------- welcome greeting after sign-in ---------------- */
-function welcome(user){
+const WEL_DEF = { on:true, confetti:true, freq:'login', secs:6.5, title:'أهلاً وسهلاً بيك', button:'يلا نبدأ',
+  lines:['المنصة نوّرت بوجودك ✨', 'نوّرت المنصة وزادت بهجتها ✨', 'أهلاً بيك في بيتك التاني ✨'],
+  wishes:['يومك سعيد ومليان إنجاز', 'خطوة صغيرة كل يوم = إنجاز كبير', 'جاهزين لأسبوع مميز؟', 'ربنا يبارك في جهدك ووقتك'],
+  role_employee:'', role_manager:'', role_admin:'' };
+let WCFG = {};
+const welCfg = (o) => { const c = Object.assign({}, WEL_DEF, o || {}); ['lines','wishes'].forEach(k => { if (!Array.isArray(c[k])) c[k] = WEL_DEF[k]; }); return c; };
+function welcome(user, over, preview){
   try {
+    const C = welCfg(over || WCFG);
+    if (!preview && C.on === false) return;
+    const dayKey = 'rpt_wel_' + (user.id || user.name) + '_' + new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+    if (!preview && C.freq === 'day') { if (ls.get(dayKey)) return; try { ls.set(dayKey, '1'); } catch (e) {} }
     const old = document.getElementById('wel'); if (old) old.remove();
     const name = String(user.name || '').trim(), first = name.split(/\s+/)[0] || '';
+    const dayName = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][WIN.day] || 'الخميس';
+    const fill = (txt) => esc(String(txt || '')).replace(/\{الاسم\}/g, esc(name)).replace(/\{الاسم_الأول\}/g, esc(first)).replace(/\{القسم\}/g, esc(user.dept_name || '')).replace(/\{يوم_الإرسال\}/g, dayName);
     const h = new Date(Date.now() + 3 * 3600e3).getUTCHours();
     const hi = h >= 4 && h < 12 ? ['☀️', 'صباح الخير'] : h >= 12 && h < 17 ? ['🌤️', 'نهارك سعيد'] : ['🌙', 'مساء الخير'];
-    const lines = ['المنصة نوّرت بوجودك ✨', 'نوّرت المنصة وزادت بهجتها ✨', 'أهلاً بيك في بيتك التاني ✨'];
-    const wish = ['يومك سعيد ومليان إنجاز', 'خطوة صغيرة كل يوم = إنجاز كبير', 'جاهزين لأسبوع مميز؟', 'ربنا يبارك في جهدك ووقتك'];
+    const lines = C.lines.length ? C.lines : [''], wish = C.wishes.length ? C.wishes : [''];
     const pick = (a) => a[Math.floor(Math.random() * a.length)];
-    let role = '';
-    if (user.role === 'admin') role = 'كل الأقسام والتقارير بين إيديك';
-    else if (user.role === 'manager') role = 'تقارير فريقك مستنية متابعتك';
-    else { try { const w = winState(null); role = w.st === 'open' ? 'الإرسال للاعتماد مفتوح دلوقتي — بالتوفيق في تقريرك' : 'جهّز تقريرك براحتك، والإرسال يوم ' + ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][WIN.day] + ' — بالتوفيق'; } catch (e) { role = 'جهّز تقريرك براحتك طول الأسبوع'; } }
-    const conf = Array.from({ length: 34 }, (_, i) => { const l = Math.random() * 100, d = Math.random() * 0.9, du = 2.4 + Math.random() * 1.6, c = ['#F2DFA6', '#C9A24A', '#FFFFFF', '#8FB1D6', '#DCC27A'][i % 5], w = 6 + Math.random() * 6, r = Math.random() * 360;
+    let role = user.role === 'admin' ? C.role_admin : user.role === 'manager' ? C.role_manager : C.role_employee;
+    if (!String(role || '').trim()) {
+      if (user.role === 'admin') role = 'كل الأقسام والتقارير بين إيديك';
+      else if (user.role === 'manager') role = 'تقارير فريقك مستنية متابعتك';
+      else { try { const w = winState(null); role = w.st === 'open' ? 'الإرسال للاعتماد مفتوح دلوقتي — بالتوفيق في تقريرك' : 'جهّز تقريرك براحتك، والإرسال يوم {يوم_الإرسال} — بالتوفيق'; } catch (e) { role = 'جهّز تقريرك براحتك طول الأسبوع'; } }
+    }
+    const secs = Math.min(30, Math.max(3, +C.secs || 6.5));
+    const conf = C.confetti === false ? '' : Array.from({ length: 34 }, (_, i) => { const l = Math.random() * 100, d = Math.random() * 0.9, du = 2.4 + Math.random() * 1.6, c = ['#F2DFA6', '#C9A24A', '#FFFFFF', '#8FB1D6', '#DCC27A'][i % 5], w = 6 + Math.random() * 6, r = Math.random() * 360;
       return `<i style="left:${l.toFixed(1)}%;width:${w.toFixed(0)}px;height:${(w * (Math.random() < .5 ? 1 : 2.2)).toFixed(0)}px;background:${c};animation-delay:${d.toFixed(2)}s;animation-duration:${du.toFixed(2)}s;--r:${r.toFixed(0)}deg"></i>`; }).join('');
     const el = document.createElement('div'); el.id = 'wel'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'welT');
     el.innerHTML = `<div class="wel-conf" aria-hidden="true">${conf}</div>
@@ -34364,13 +34431,13 @@ function welcome(user){
         <div class="wel-glow" aria-hidden="true"></div>
         <div class="wel-av"><span>${esc(name ? name[0] : '؟')}</span></div>
         <div class="wel-hi">${hi[0]} ${hi[1]}</div>
-        <h2 id="welT">أهلاً وسهلاً بيك</h2>
+        <h2 id="welT">${fill(C.title || WEL_DEF.title)}</h2>
         <div class="wel-nm">${esc(name)}</div>
-        <div class="wel-ln">${pick(lines)}</div>
-        <div class="wel-role">${esc(role)}</div>
-        <div class="wel-wish">${pick(wish)}</div>
-        <button type="button" class="wel-go">يلا نبدأ <span aria-hidden="true">←</span></button>
-        <div class="wel-bar" aria-hidden="true"><i></i></div>
+        ${pick(lines) ? `<div class="wel-ln">${fill(pick(lines))}</div>` : ''}
+        ${role ? `<div class="wel-role">${fill(role)}</div>` : ''}
+        ${pick(wish) ? `<div class="wel-wish">${fill(pick(wish))}</div>` : ''}
+        <button type="button" class="wel-go">${fill(C.button || WEL_DEF.button)} <span aria-hidden="true">←</span></button>
+        <div class="wel-bar" aria-hidden="true"><i style="transition-duration:${secs}s"></i></div>
       </div>`;
     document.body.appendChild(el);
     let gone = false; const close = () => { if (gone) return; gone = true; el.classList.add('out'); setTimeout(() => el.remove(), 450); document.removeEventListener('keydown', onKey); };
@@ -34378,7 +34445,7 @@ function welcome(user){
     el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('.wel-go')) close(); });
     document.addEventListener('keydown', onKey);
     requestAnimationFrame(() => { el.classList.add('in'); setTimeout(() => { const b = el.querySelector('.wel-go'); b && b.focus({ preventScroll: true }); }, 400); });
-    const t0 = setTimeout(close, 6500); el.addEventListener('pointerenter', () => { clearTimeout(t0); el.classList.add('hold'); }, { once: true });
+    const t0 = setTimeout(close, secs * 1000); el.addEventListener('pointerenter', () => { clearTimeout(t0); el.classList.add('hold'); }, { once: true });
   } catch (e) {}
 }
 function enter(user){
@@ -34411,6 +34478,7 @@ function loginTab(t){
 async function loadLoginOptions(){
   try { const o = await rpc('rpt_login_options', {}); const on = !!(o && o.otp);
     if (o && o.theme) { try { ls.set('rpt_theme', o.theme); } catch (e) {} if (!previewTheme) loginTheme(o.theme); }
+    if (o && o.welcome) WCFG = o.welcome;
     $('#ltabs').classList.toggle('hidden', !on); $('#lForgot').classList.toggle('hidden', !on); } catch (e) {}
 }
 function waCountdown(sec){
