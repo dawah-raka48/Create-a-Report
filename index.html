@@ -32973,7 +32973,8 @@ async function makeStamp(title, name, dateStr, color, deg){
   ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-78, 0); ctx.lineTo(78, 0); ctx.stroke();
   let fs = 15; do { ctx.font = `700 ${fs}px Taj, sans-serif`; fs -= 0.5; } while (ctx.measureText(name).width > 200 && fs > 9);
   ctx.fillText(name, 0, 17);
-  ctx.font = '500 12.5px Taj, sans-serif'; ctx.fillText(dateStr, 0, 36);
+  let ds = 12.5; do { ctx.font = `600 ${ds}px Taj, sans-serif`; ds -= 0.5; } while (ctx.measureText(dateStr).width > 214 && ds > 8.5);
+  ctx.fillText(dateStr, 0, 36);
   // worn rubber-ink look
   ctx.globalCompositeOperation = 'destination-out';
   let seed = 1009 + Math.round(deg * 10); const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -32981,13 +32982,17 @@ async function makeStamp(title, name, dateStr, color, deg){
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   return (stampCache[key] = { canvas: cv, url: cv.toDataURL('image/png'), w: 220, h: 110 });
 }
+// date + time (Saudi time) printed inside a stamp
+const stampWhen = (iso, cal) => { const d = new Date(iso); if (isNaN(d)) return '';
+  const k = new Date(d.getTime() + 3 * 3600e3), h = k.getUTCHours(), m = String(k.getUTCMinutes()).padStart(2, '0');
+  const L = '\u200F'; return `${L}${fmtDate(new Date(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()), cal)}${L} · ${L}الساعة ${h % 12 || 12}:${m}${L} ${h < 12 ? 'صباحاً' : 'مساءً'}${L}`; };
 async function prepStamp(R){
   // blue stamp: the employee sent it (shown while it is with the manager and after approval)
   R._sentStamp = ['submitted','approved'].includes(R.status) && R.submitted_at
-    ? await makeStamp('تم الإرسال ✓', R.author.name, fmtDate(new Date(R.submitted_at), R.cal), '#1b4f8a', 5) : null;
+    ? await makeStamp('تم الإرسال ✓', R.author.name, stampWhen(R.submitted_at, R.cal), '#1b4f8a', 5) : null;
   // green stamp: the manager approved it
   R._stamp = R.status === 'approved'
-    ? await makeStamp('تم الاعتماد ✓', R.reviewer_name || 'مدير القسم', fmtDate(new Date(R.reviewed_at || Date.now()), R.cal), '#1d7a4c', -6) : null;
+    ? await makeStamp('تم الاعتماد ✓', R.reviewer_name || 'مدير القسم', stampWhen(R.reviewed_at || new Date().toISOString(), R.cal), '#1d7a4c', -6) : null;
 }
 
 /* ---------------- letterhead with the date in its box ---------------- */
@@ -34499,7 +34504,7 @@ function cvFit(){ const st = $('.cv-stage'), sh = $('#sheet'); if (!st || !sh) r
   if (mob) { sh.style.zoom = 1; return; } const W = CV && CV.orient === 'landscape' ? 1123 : 794; const z = Math.min(1, (st.clientWidth - 24) / W); sh.style.zoom = z; }
 window.addEventListener('resize', () => { if (view === 'canvas') cvFit(); });
 
-window.__wk = { period, thuOf, wkLabel, wkRange, addD, curThu, ksaToday: ksaDay, isoDay, nextPeriod: (a, b) => nextPeriod(a, b), em: () => exportModel(M) };
+window.__wk = { period, thuOf, wkLabel, wkRange, addD, curThu, ksaToday: ksaDay, isoDay, nextPeriod: (a, b) => nextPeriod(a, b), em: () => exportModel(M), prep: prepStamp };
 function cvWkPaint(){ const b = $('#cvWk'); if (!b || !CV) return; const ro = !!(CV.status && !['draft','returned'].includes(CV.status));
   b.innerHTML = isWeekly(CV) ? wkPickHTML(CV, 'data-cw') : ''; b.classList.toggle('ro', ro); }
 $('#cvWk').addEventListener('click', (e) => { const t = e.target.closest('[data-cw]'); if (!t || $('#cvWk').classList.contains('ro')) return;
