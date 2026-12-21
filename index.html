@@ -486,6 +486,14 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 .ms-wk li span{display:block;font-weight:700;color:var(--text)}.ms-wk li small{font-size:10.5px}
 .ms-wk .ok i,.ms-wk-h i.ok{background:#1e8a5a}.ms-wk .late i,.ms-wk-h i.late{background:#e0a33a}.ms-wk .no i,.ms-wk-h i.no{background:#e6eaef}
 @media (max-width:760px){.ms{padding:14px}.ms-g{grid-template-columns:1fr 1fr}.ms-ring{grid-column:1/-1}.ms-n{flex-direction:column;align-items:flex-start;gap:2px}.ms-wk li span{font-size:10px}.ms-wk li small{display:none}}
+.ms-empty{margin-top:12px;background:#fbf7ea;border:1px dashed #e2cf98;color:#6b5a26;border-radius:14px;padding:12px 14px;font-size:13.5px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#v-mystats .wrap{max-width:1180px}#v-mystats .ms{margin-top:16px}
+.hl{display:flex;flex-direction:column;gap:8px}
+.hr{display:grid;grid-template-columns:auto 1.4fr 1.2fr 1fr auto;align-items:center;gap:14px;width:100%;text-align:right;font-family:inherit;border:1px solid var(--line);background:#fff;border-radius:16px;padding:10px 14px;cursor:pointer;transition:.15s}
+.hr:hover{border-color:#c9d6e5;box-shadow:0 6px 16px rgba(11,37,65,.07)}
+.hr-t b{display:block;font:700 14.5px Messiri;color:var(--blue)}.hr-t small,.hr-c small{display:block;font-size:11.5px;color:var(--muted)}.hr-c b{font:600 13px Taj;color:var(--text)}
+.hs{font:700 12px Taj;border-radius:20px;padding:4px 12px;white-space:nowrap}.hs.o{background:#e6f5ee;color:#1e8a5a}.hs.l{background:#fdf1dc;color:#a8701a}.hs.d{background:#eef1f5;color:#4a5868}.hs.r{background:#fdeceb;color:#b03a2e}
+@media (max-width:760px){.hr{grid-template-columns:auto 1fr 1fr;gap:6px 10px;padding:10px 12px}.hr .wkb{grid-row:1/4}.hr-t{grid-column:2/4}.hr .hs{grid-column:2/4;justify-self:start;grid-row:2}.hr-c{grid-row:3}.hr-c b{font-size:12px}#v-mystats .ms-g{grid-template-columns:repeat(3,1fr)}#v-mystats .ms-n{padding:10px}#v-mystats .ms-n b{font-size:22px}#v-mystats .ms-n span{font-size:11px}}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1242,6 +1250,11 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
     <div id="dashBody" class="loading">جارٍ التحميل…</div>
   </div></div>
 
+  <div class="view hidden" id="v-mystats"><div class="wrap">
+    <section class="rh"><div class="rh-t"><span class="rh-ic">📈</span><div><h2>إحصائياتي</h2><p id="msSub">أداؤك في إعداد التقارير الأسبوعية وإرسالها</p></div></div></section>
+    <section class="ms" id="myStatsPage" aria-label="ملخص الأداء"></section>
+    <section class="ms msh" id="myStatsHist" aria-label="سجل الأسابيع"></section>
+  </div></div>
   <div class="view hidden" id="v-sugg"><div class="wrap">
     <section class="rh"><div class="rh-t"><span class="rh-ic">💡</span><div><h2>مقترحات الموظفين</h2><p>ما يقترحه الموظفون لتطوير العمل والمنصة بعد إرسال تقاريرهم</p></div></div><div class="rh-k" id="sgKpi"></div></section>
     <div class="rf"><div class="rf-chips" id="sgChips"></div><div class="rf-in"><label class="rf-s"><span aria-hidden="true">🔍</span><input id="sgQ" type="search" placeholder="ابحث باسم الموظف أو نص المقترح…" aria-label="بحث في المقترحات"></label></div></div>
@@ -33146,6 +33159,7 @@ let view = null;
 let revMode = 'all';
 const navKey = () => view === 'review' && S.user.role === 'manager' && revMode === 'pending' ? 'pending' : view;
 const NI = {
+  mystats:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"/><path d="M15 8h3v3"/></svg>',
   dash:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>',
   review:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 13h8M8 16h5"/></svg>',
   pending:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
@@ -33158,7 +33172,7 @@ function navItems(){
   // department managers review and follow up — they don't write reports
   if (r === 'manager') return [['pending','مطلوب للاعتماد'], ['review','تقارير القسم'], ['dash','الإحصائيات']];
   if (r === 'admin') return [['dash','الإحصائيات'], ['review','جميع التقارير'], ['mine','تقاريري'], ['editor','تقرير جديد']];
-  return [['mine','تقاريري'], ['editor','تقرير جديد']];
+  return [['mine','تقاريري'], ['mystats','إحصائياتي'], ['editor','تقرير جديد']];
 }
 const ADMIN_MENU = [['admin','👥 الموظفون والأقسام'], ['tpls','🧩 نماذج التقارير'], ['sugg','💡 مقترحات الموظفين'], ['settings','⚙ الإعدادات والتنبيهات']];
 function drawNav(){
@@ -33210,7 +33224,7 @@ function drawTabs(){
   const items = isM ? (chatOn ? [['review','تقارير القسم',IC.review], ['dash','الإحصائيات',IC.dash], ['pending','مطلوب للاعتماد',IC.check,'fab'], CHAT, ['more','حسابي',IC.me]]
                               : [['review','تقارير القسم',IC.review], ['pending','مطلوب للاعتماد',IC.check,'fab'], ['dash','الإحصائيات',IC.dash]])
     : r === 'admin' ? [['dash','الإحصائيات',IC.dash], ['review','جميع التقارير',IC.review], ['editor','تقرير جديد',IC.plus,'fab'], CHAT, ['more','الإدارة',IC.admin]]
-    : chatOn ? [['mine','تقاريري',IC.mine], ['stats','إحصائياتي',IC.dash], ['editor','تقرير جديد',IC.plus,'fab'], CHAT, ['more','حسابي',IC.me]]
+    : chatOn ? [['mine','تقاريري',IC.mine], ['mystats','إحصائياتي',IC.dash], ['editor','تقرير جديد',IC.plus,'fab'], CHAT, ['more','حسابي',IC.me]]
              : [['mine','تقاريري',IC.mine], ['editor','تقرير جديد',IC.plus,'fab'], ['more','حسابي',IC.me]];
   tb.className = 'tabbar' + (items.length === 3 ? ' n3' : items.length === 4 ? ' n4' : '');
   const nk = navKey(), bk = isM ? 'pending' : 'review';
@@ -33232,7 +33246,6 @@ function moreSheet(){
 $('.top .chip').addEventListener('click', (e) => { if (e.target.closest('#logout')) return; if (document.body.classList.contains('tabs') && innerWidth <= 760) moreSheet(); });
 $('#tabbar').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (!b) return; const k = b.dataset.tab;
   if (k === 'more') return moreSheet(); if (k === 'editor') return startNew(); if (k === 'chat') return CH.open ? chatClose() : chatOpen();
-  if (k === 'stats') { go('mine'); return setTimeout(() => { const el = $('#mineStats'); if (el && !el.classList.contains('hidden')) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); else toast('ستظهر إحصائياتك بعد إرسال أول تقرير'); }, 900); }
   go(k); });
 // hide the bar while typing on the report page so the keyboard has room
 document.addEventListener('focusin', (e) => { if (e.target.closest && e.target.closest('#sheet, #v-editor input, #v-editor textarea, #v-editor [contenteditable]')) document.body.classList.add('typing'); });
@@ -33260,6 +33273,7 @@ async function go(v, arg){
   if (v === 'tpls') loadTpls();
   if (v === 'settings') loadSettings();
   if (v === 'sugg') loadSugg();
+  if (v === 'mystats') loadMyStats();
   if (v === 'canvas') openCanvas(arg === 'new' ? null : arg);
   if (v === 'read') openRead(arg);
   window.scrollTo(0, 0);
@@ -33723,13 +33737,12 @@ function mineHead(){
   $('#mineSub').textContent = [u.dept_name, u.job].filter(Boolean).join(' · ');
 }
 /* employee's own statistics */
-function paintMyStats(){
-  const box = $('#mineStats'); if (!box) return;
+function paintMyStats(box){
+  box = box || $('#mineStats'); if (!box) return;
   const sent = MINE.filter(r => r.status !== 'draft' && r.submitted_at);
-  if (!sent.length) { box.classList.add('hidden'); return; }
   box.classList.remove('hidden');
   const byWeek = {}; sent.forEach(r => { const w = sumWeek(r); if (w) { const k = isoDay(w.thu); if (!byWeek[k] || (byWeek[k].is_late && !r.is_late)) byWeek[k] = r; } });
-  const onTime = sent.filter(r => !r.is_late).length, pct = Math.round(onTime / sent.length * 100), ok = MINE.filter(r => r.status === 'approved').length;
+  const onTime = sent.filter(r => !r.is_late).length, pct = sent.length ? Math.round(onTime / sent.length * 100) : 0, ok = MINE.filter(r => r.status === 'approved').length;
   // last 8 weeks ending at the latest closed week
   let t = curThu(); if (!byWeek[isoDay(t)]) t = addD(t, -7);
   const weeks = []; for (let i = 7; i >= 0; i--) weeks.push(isoDay(addD(t, -7 * i)));
@@ -33739,13 +33752,28 @@ function paintMyStats(){
   const R = 30, C = 2 * Math.PI * R;
   box.innerHTML = `<div class="ms-h"><h3>📈 إحصائياتي</h3><span>أداؤك في إرسال التقارير الأسبوعية</span></div>
     <div class="ms-g">
-      <div class="ms-ring"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="${R}" fill="none" stroke="#eef1f5" stroke-width="9"/><circle cx="42" cy="42" r="${R}" fill="none" stroke="${pct >= 80 ? '#1e8a5a' : pct >= 50 ? '#c9a24a' : '#e0574a'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/></svg><b>${pct}%</b><span>الالتزام بالموعد</span></div>
+      <div class="ms-ring"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="${R}" fill="none" stroke="#eef1f5" stroke-width="9"/><circle cx="42" cy="42" r="${R}" fill="none" stroke="${pct >= 80 ? '#1e8a5a' : pct >= 50 ? '#c9a24a' : '#e0574a'}" stroke-width="9" stroke-linecap="round" stroke-opacity="${sent.length ? 1 : 0}" stroke-dasharray="${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/></svg><b>${sent.length ? pct + '%' : '—'}</b><span>الالتزام بالموعد</span></div>
       <div class="ms-n"><i>🔥</i><b>${streak}</b><span>${streak === 1 ? 'أسبوع متتالٍ' : 'أسابيع متتالية'} في الموعد</span></div>
       <div class="ms-n"><i>📤</i><b>${sent.length}</b><span>تقرير مُرسل · ${onTime} في الموعد</span></div>
       <div class="ms-n"><i>✅</i><b>${ok}</b><span>تقرير معتمد</span></div>
     </div>
-    <div class="ms-wk"><div class="ms-wk-h"><b>آخر ثمانية أسابيع</b><span><i class="ok"></i>في الموعد <i class="late"></i>متأخر <i class="no"></i>لم يُرسل</span></div><ol>${weeks.map(cell).join('')}</ol></div>`;
+    <div class="ms-wk"><div class="ms-wk-h"><b>آخر ثمانية أسابيع</b><span><i class="ok"></i>في الموعد <i class="late"></i>متأخر <i class="no"></i>لم يُرسل</span></div><ol>${weeks.map(cell).join('')}</ol></div>${sent.length ? '' : '<div class="ms-empty">✨ ستمتلئ إحصائياتك تلقائياً بعد إرسال أول تقرير أسبوعي.</div>'}`;
 }
+async function loadMyStats(){
+  const box = $('#myStatsPage'), hb = $('#myStatsHist'); box.innerHTML = '<div class="loading">جارٍ التحميل…</div>'; hb.innerHTML = '';
+  try { MINE = await rpc('rpt_my_reports', T()); } catch (e) { box.innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
+  paintMyStats(box); box.querySelector('.ms-h') && box.querySelector('.ms-h').remove();
+  const L = MINE.filter(r => sumWeek(r)).sort((a, b) => String(b.period_to).localeCompare(String(a.period_to)));
+  const st = (r) => r.status === 'draft' ? '<span class="hs d">📝 مسودة</span>' : r.status === 'returned' ? '<span class="hs r">↩️ مُعاد للتعديل</span>'
+    : r.is_late ? '<span class="hs l">⏰ أُرسل متأخراً</span>' : '<span class="hs o">✓ في الموعد</span>';
+  hb.innerHTML = `<div class="ms-h"><h3>🗓️ سجل الأسابيع</h3><span>كل تقاريرك الأسبوعية، ووقت إرسالها واعتمادها</span></div>` + (L.length
+    ? `<div class="hl">` + L.map(r => { const w = sumWeek(r);
+        return `<button type="button" class="hr" data-open="${r.id}">${wkBadge(w)}<span class="hr-t"><b>${esc(wkLabel(w.thu))}</b><small>${esc(shortRange(w.sat, w.thu))}</small></span>
+          <span class="hr-c"><small>الإرسال</small><b>${r.submitted_at ? esc(fmtDT(r.submitted_at)) : '—'}</b></span>
+          <span class="hr-c"><small>الاعتماد</small><b>${r.status === 'approved' ? '✅ معتمد' : r.status === 'submitted' ? '⏳ بانتظار الاعتماد' : '—'}</b></span>${st(r)}</button>`; }).join('') + `</div>`
+    : `<div class="ms-empty">لا توجد تقارير أسبوعية بعد. <button type="button" class="btn btn-sm" data-go="new">+ ابدأ تقرير هذا الأسبوع</button></div>`);
+}
+$('#myStatsHist').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (!b) return; const r = MINE.find(x => x.id === b.dataset.open); if (r) go('editor', r); });
 const MINE_IC = { draft:'📝', submitted:'⏳', approved:'✅', returned:'↩️' };
 let MINE = [], mineF = '';
 function paintMine(){
