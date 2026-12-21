@@ -496,6 +496,13 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 @media (max-width:760px){.hr{grid-template-columns:auto 1fr 1fr;gap:6px 10px;padding:10px 12px}.hr .wkb{grid-row:1/4}.hr-t{grid-column:2/4}.hr .hs{grid-column:2/4;justify-self:start;grid-row:2}.hr-c{grid-row:3}.hr-c b{font-size:12px}#v-mystats .ms-g{grid-template-columns:repeat(3,1fr)}#v-mystats .ms-n{padding:10px}#v-mystats .ms-n b{font-size:22px}#v-mystats .ms-n span{font-size:11px}}
 .ms-win{margin-top:14px}.ms-win:empty{display:none}.ms-win .mwin{background:linear-gradient(135deg,#17426b,#0b2541);border-radius:20px;color:#fff}
 #v-mystats .rh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:760px){
+  .trow{padding:12px 12px 10px;border-radius:16px;margin-bottom:12px}
+  .trow-h{gap:8px}.trow-h .n{margin-top:10px}.trow-h .mw{flex:1}
+  .trow-h textarea{font-size:15px}
+
+  .chips{gap:8px}.chips .chip{flex:1;justify-content:center;padding:8px 12px;font-size:13.5px}
+}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1060,7 +1067,7 @@ td.pc.hi{color:#1e8a5a!important;--pcb:#d6efe2}td.pc.mid{color:#9a7419!important
   .kind{padding:12px 6px}
 }
 
-.tc.auto .inp{background:#eef6f1;color:#1e8a5a;font-weight:700;border-style:dashed}.tc.auto em{font-style:normal;font-size:10.5px;color:#1e8a5a;background:#e6f5ee;padding:1px 6px;border-radius:10px}
+.tf.auto .inp{background:#eef6f1;color:#1e8a5a;font-weight:700;border-style:dashed}.tf.auto em{font-style:normal;font-size:10.5px;color:#1e8a5a;background:#e6f5ee;padding:1px 6px;border-radius:10px}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 
 .mw{position:relative;display:block;flex:1;min-width:0}.mw>.inp{padding-left:40px}
@@ -1081,9 +1088,9 @@ td.pc.hi{color:#1e8a5a!important;--pcb:#d6efe2}td.pc.mid{color:#9a7419!important
 .dgroup-h .mgr{font-size:12.5px;color:var(--muted);margin-inline-start:auto}
 .trow{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;background:#fcfdff}
 .trow-h{display:flex;gap:8px;align-items:flex-start}.trow-h .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font:700 12px/24px Taj;text-align:center;margin-top:8px}
-.trow-h textarea{min-height:40px;height:42px;font-weight:700;resize:vertical}.trow-h .x{margin-top:5px}
-.tcells{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:8px}
-.tc span{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:3px}.tc .inp{padding:7px 9px}
+.trow-h textarea{min-height:44px;height:auto;font-weight:700;resize:none;overflow:hidden;line-height:1.7;padding-top:9px;padding-bottom:9px;white-space:pre-wrap;word-break:break-word}.trow-h .x{margin-top:5px}
+.tcells{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.tf{display:block;min-width:0}.tf span{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:0 4px 4px}.tf .inp{padding:9px 11px;width:100%;box-sizing:border-box}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;user-select:none;background:#fff}
 .chip input{display:none}.chip.on{background:#e6f5ee;border-color:#9fd6bb;color:#1e8a5a}.chip.on:before{content:'✓'}
@@ -33473,13 +33480,17 @@ function tableEd(s, si){
       ${s.rows.length > 1 ? `<button type="button" class="x" data-act="deltrow" data-s="${si}" data-r="${ri}">✕</button>` : ''}</div>`;
     const checks = rest.filter(c => c.type === 'check'), fields = rest.filter(c => c.type !== 'check');
     if (fields.length) h += `<div class="tcells">` + fields.map(c => isAutoCol(s, c)
-        ? `<label class="tc auto"><span>${esc(c.label)} <em>تلقائي</em></span><input class="inp" readonly tabindex="-1" data-s="${si}" data-r="${ri}" data-auto="${c.k}" value="${esc(r[c.k] ?? '')}"></label>`
-        : `<label class="tc"><span>${esc(c.label)}</span><input class="inp" ${c.type==='num'?'inputmode="decimal"':''} data-s="${si}" data-r="${ri}" data-tk="${c.k}" value="${esc(r[c.k] ?? '')}"></label>`).join('') + `</div>`;
+        ? `<label class="tf auto"><span>${esc(c.label)} <em>تلقائي</em></span><input class="inp" readonly tabindex="-1" data-s="${si}" data-r="${ri}" data-auto="${c.k}" value="${esc(r[c.k] ?? '')}"></label>`
+        : `<label class="tf"><span>${esc(c.label)}</span><input class="inp" ${c.type==='num'?'inputmode="decimal"':''} data-s="${si}" data-r="${ri}" data-tk="${c.k}" value="${esc(r[c.k] ?? '')}"></label>`).join('') + `</div>`;
     if (checks.length) h += `<div class="chips">` + checks.map(c => `<label class="chip ${r[c.k] ? 'on' : ''}"><input type="checkbox" data-s="${si}" data-r="${ri}" data-tk="${c.k}" ${r[c.k] ? 'checked' : ''}>${esc(c.label)}</label>`).join('') + `</div>`;
     h += `</div>`;
   });
   return h + `<button type="button" class="add" data-act="addtrow" data-s="${si}">+ إضافة ${s.cols[0] && /مهمة|المهمة/.test(s.cols[0].label) ? 'مهمة' : 'صف'}</button>`;
 }
+function fitTa(t){ if (!t || t.tagName !== 'TEXTAREA' || !t.closest('.trow-h')) return; t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+document.addEventListener('input', (e) => fitTa(e.target));
+new MutationObserver(() => requestAnimationFrame(() => $$('#ed .trow-h textarea').forEach(fitTa))).observe(document.body, { childList: true, subtree: true });
+window.addEventListener('resize', () => $$('#ed .trow-h textarea').forEach(fitTa));
 function edHTML(){
   const u = M.author;
   let h = MODE === 'template' ? tplHead() : `<div class="card"><div class="card-h"><span class="t">بيانات التقرير</span></div><div class="card-b">
