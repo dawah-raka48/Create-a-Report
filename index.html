@@ -352,6 +352,22 @@ table.emp td .inp{padding:7px 9px}
 .wc-help{font-size:12.5px;color:var(--muted);line-height:2;background:var(--soft);border-radius:12px;padding:8px 12px}.wc-help code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-family:inherit;color:var(--blue);font-weight:700}
 .wc-act{display:flex;gap:8px;justify-content:flex-end;margin-top:auto}
 @media (max-width:980px){.wc-grid{grid-template-columns:1fr}.wc-row{grid-template-columns:1fr 1fr}.wc-role b{width:72px}}
+/* ---------- week badge + picker ---------- */
+.wkb{flex:none;display:inline-flex;flex-direction:column;width:44px;border-radius:11px;overflow:hidden;background:#fff;border:1px solid #cdd8e5;text-align:center;box-shadow:0 2px 6px rgba(11,37,65,.08);line-height:1}
+.wkb i{display:block;font:700 10px Taj;font-style:normal;color:#fff;background:var(--blue);padding:3px 0 2px;white-space:nowrap;overflow:hidden}
+.wkb b{display:block;font:800 21px Messiri;color:var(--blue);padding:3px 0 4px}
+.wkb.lg{width:58px}.wkb.lg i{font-size:11.5px;padding:4px 0 3px}.wkb.lg b{font-size:28px}
+.wkb.sm{width:44px}.wkb.xs{width:30px;border-radius:7px;margin-inline-end:8px;vertical-align:middle}.wkb.xs i{font-size:8px;padding:2px 0 1px}.wkb.xs b{font-size:14px;padding:1px 0 2px}
+.rl-g .wkb{flex:none}.rl-g{font-size:14px;color:var(--blue)}
+.wkp{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(to left,#f6f9fd,#fff);border:1px solid #d8e3ef;border-radius:16px;padding:10px 12px}
+.wkp-t{flex:1;min-width:200px}.wkp-t b{display:block;font:700 16px Messiri;color:var(--blue)}.wkp-t span{font-size:12.5px;color:var(--muted);line-height:1.8}
+.wkp-b{display:flex;gap:6px}.wkp-b button{border:1px solid var(--line);background:#fff;border-radius:10px;height:34px;padding:0 12px;font:700 12.5px Taj;color:var(--blue);cursor:pointer}
+.wkp-b button:hover{background:var(--soft)}.wkp-b .now{background:var(--gold-s);border-color:#e2cf98;color:#7a5b12}
+.cv-wk{flex-basis:100%;grid-column:1/-1;width:100%;min-width:0}
+.cv-wk .wkp{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center}.cv-wk .wkp-b{grid-column:1/-1}.cv-wk:empty{display:none}.cv-wk.ro .wkp-b{display:none}
+.cv-wk .wkp{padding:8px 10px;border-radius:14px}
+.cv-wk .wkp{gap:10px}.cv-wk .wkp-t{min-width:0}.cv-wk .wkp-t b{font-size:14.5px;line-height:1.5}.cv-wk .wkp-t span{font-size:11.5px;display:block}.cv-wk .wkp-b{flex-basis:100%}.cv-wk .wkp-b button{flex:1;padding:0 6px}
+.ed-side .wkp-t{min-width:0}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1048,7 +1064,7 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
   <div class="view hidden" id="v-canvas">
     <div class="cv-top">
       <div class="cv-set">
-        <label>الفترة من <input type="date" id="cvFrom" class="inp"></label><label>إلى <input type="date" id="cvTo" class="inp"></label>
+        <div id="cvWk" class="cv-wk"></div><label>الفترة من <input type="date" id="cvFrom" class="inp"></label><label>إلى <input type="date" id="cvTo" class="inp"></label>
         <div class="seg" id="cvOrient"><button type="button" data-o="portrait">طولي</button><button type="button" data-o="landscape">عرضي</button></div>
         <div class="seg" id="cvCal"><button type="button" data-c="greg">ميلادي</button><button type="button" data-c="hijri">هجري</button></div>
         <span class="sp"></span>
@@ -32717,14 +32733,37 @@ function defaultSections(){ return [
   { id:'notes', kind:'text', heading:'ملاحظات', on:false, text:'' },
 ]; }
 function newReport(){
-  return { id:null, status:'draft', orient:'portrait', cal:'greg', type:TYPES[0], title:'', from:'', to:'', sections:defaultSections(),
+  const wr = wkRange(curThu());
+  return { id:null, status:'draft', orient:'portrait', cal:'greg', type:TYPES[0], title:'', from:wr.from, to:wr.to, sections:defaultSections(),
            author:{ name:S.user.name, dept:S.user.dept_name || '', job:S.user.job || '' }, mine:true };
 }
 const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+/* ---------- weeks: every Thursday of a month is one week; the report covers Saturday→Thursday, the plan the next Saturday→Thursday ---------- */
+const MON_G = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const ORD_W = ['الأول','الثاني','الثالث','الرابع','الخامس'];
+const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const ksaDay = () => { const d = new Date(Date.now() + 3 * 3600e3); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
+function thuOf(iso){ const d = isoToDate(iso); return d ? addD(d, (4 - d.getDay() + 7) % 7) : null; }
+function curThu(){ const t = ksaDay(), w = t.getDay(); return w === 5 ? addD(t, -1) : addD(t, (4 - w + 7) % 7); }
+function wkInfo(thu){ return { n: Math.ceil(thu.getDate() / 7), m: thu.getMonth(), y: thu.getFullYear(), thu, sat: addD(thu, -5) }; }
+function wkLabel(thu, noYear){ const w = wkInfo(thu); return `الأسبوع ${ORD_W[w.n - 1]} من ${MON_G[w.m]}` + (noYear ? '' : ` ${w.y}`); }
+const wkRange = (thu) => ({ from: isoDay(addD(thu, -5)), to: isoDay(thu) });
+const shortRange = (a, b) => a.getMonth() === b.getMonth() ? `${a.getDate()} – ${b.getDate()} ${MON_G[b.getMonth()]}` : `${a.getDate()} ${MON_G[a.getMonth()]} – ${b.getDate()} ${MON_G[b.getMonth()]}`;
+function isWeekly(R){ if (!R) return false; if (/أسبوع/.test(R.type || '')) return true; const a = isoToDate(R.from), b = isoToDate(R.to); return !!(a && b && (b - a) / 864e5 <= 7 && (b - a) >= 0); }
+function reportWeek(R){ if (!isWeekly(R)) return null; const thu = thuOf(R.to || R.from); return thu ? wkInfo(thu) : null; }
+const sumWeek = (r) => reportWeek({ type: r.type, from: r.period_from, to: r.period_to });
+const wkBadge = (w, cls) => w ? `<span class="wkb ${cls || ''}" title="${esc(wkLabel(w.thu))}" aria-label="${esc(wkLabel(w.thu))}"><i>${MON_G[w.m]}</i><b>${'١٢٣٤٥'[w.n - 1]}</b></span>` : '';
+function wkPickHTML(R, key){
+  const w = reportWeek(R) || wkInfo(curThu()), nx = wkInfo(addD(w.thu, 7)), cur = isoDay(w.thu) === isoDay(curThu());
+  return `<div class="wkp">${wkBadge(w, 'lg')}<div class="wkp-t"><b>${esc(wkLabel(w.thu))}</b>
+      <span>التقرير: من السبت ${esc(shortRange(w.sat, w.thu))} · الخطة: ${esc(wkLabel(nx.thu, true))} (${esc(shortRange(nx.sat, nx.thu))})</span></div>
+    <div class="wkp-b"><button type="button" ${key}="-1" title="الأسبوع السابق">→ السابق</button>${cur ? '' : `<button type="button" ${key}="0" class="now">هذا الأسبوع</button>`}<button type="button" ${key}="1" title="الأسبوع التالي">التالي ←</button></div></div>`;
+}
 // next period of the same length: a week becomes the following week, a month-long range the following range
 function nextPeriod(from, to){
   if (!from && !to) return { from:'', to:'' };
   const f = isoToDate(from || to), t = isoToDate(to || from);
+  if ((t - f) / 864e5 <= 7) return wkRange(addD(thuOf(isoDay(t)), 7));
   const days = Math.round((t - f) / 864e5) + 1;
   const nf = new Date(t); nf.setDate(nf.getDate() + 1);
   const nt = new Date(nf); nt.setDate(nt.getDate() + days - 1);
@@ -32770,9 +32809,11 @@ function fromServer(x){
 const payload = (R) => ({ type:R.type, title:R.title, orient:R.orient, cal:R.cal, from:R.from, to:R.to, sections:R.sections });
 
 function exportModel(R){
-  const title = (R.title || '').trim() || R.type;
-  const info = [['اسم الموظف', R.author.name], ['القسم', R.author.dept || '—'], ['المسمى الوظيفي', R.author.job || '—'], ['نوع التقرير', R.type], ['الفترة', period(R) || '—'], ['تاريخ الرفع', uploadDate(R)]];
-  const sections = R.sections.filter(filled).map(s => {
+  const W = reportWeek(R), NX = W ? wkInfo(addD(W.thu, 7)) : null;
+  let title = (R.title || '').trim() || R.type; if (W && !/الأسبوع (الأول|الثاني|الثالث|الرابع|الخامس)/.test(title)) title += ' — ' + wkLabel(W.thu);
+  const info = [['اسم الموظف', R.author.name], ['القسم', R.author.dept || '—'], ['المسمى الوظيفي', R.author.job || '—'], ['نوع التقرير', R.type], ['الفترة', W ? `${wkLabel(W.thu)} · ${period(R)}` : (period(R) || '—')], ['تاريخ الرفع', uploadDate(R)]];
+  const PLAN_RX = /المخطط|خطة|القادم/; const planHd = (sec) => NX && (sec.id === 'plan' || PLAN_RX.test(sec.heading || '')) && !/الأسبوع (الأول|الثاني|الثالث|الرابع|الخامس)/.test(sec.heading || '') ? `${sec.heading} — ${wkLabel(NX.thu)} (${shortRange(NX.sat, NX.thu)})` : sec.heading;
+  const sections = R.sections.filter(filled).map(s0 => { const s = Object.assign({}, s0, { heading: planHd(s0) });
     if (s.kind === 'text') return { kind:'text', heading:s.heading, paragraphs: s.text.split(/\n+/).map(x => x.trim()).filter(Boolean) };
     if (s.kind === 'list') return { kind:'list', heading:s.heading, items: s.items.map(x => x.trim()).filter(Boolean) };
     if (s.kind === 'note') return { kind:'note', heading:s.heading, text: s.text.trim() };
@@ -33267,6 +33308,7 @@ function edHTML(){
       <button type="button" data-act="cal" data-v="greg" class="${M.cal==='greg'?'on':''}">ميلادي</button><button type="button" data-act="cal" data-v="hijri" class="${M.cal==='hijri'?'on':''}">هجري</button></div></div>
     <div class="fld"><label>نوع التقرير</label><select class="inp" data-f="type">${TYPES.concat(TYPES.includes(M.type)?[]:[M.type]).map(t => `<option ${t===M.type?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
     <div class="fld"><label>عنوان التقرير</label><input class="inp" data-f="title" value="${esc(M.title)}" placeholder="${esc(M.type)}"></div>
+    ${MODE !== 'template' && isWeekly(M) ? `<div class="fld"><label>أسبوع التقرير</label>${wkPickHTML(M, 'data-act="wk" data-v')}</div>` : ''}
     <div class="row2"><div class="fld"><label>الفترة من</label><input type="date" class="inp" data-f="from" value="${esc(M.from)}"></div><div class="fld"><label>إلى</label><input type="date" class="inp" data-f="to" value="${esc(M.to)}"></div></div>
   </div></div>`;
   const canDel = (sec) => sec.custom || MODE === 'template';
@@ -33330,13 +33372,15 @@ $('#ed').addEventListener('input', (e) => {
   else return;
   changed();
 });
-$('#ed').addEventListener('change', (e) => { // column type/width changes reshape the row editors
+$('#ed').addEventListener('change', (e) => { // column type/width changes reshape the row editors; type/period changes show or hide the week picker
+  if (['type','from','to'].includes(e.target.dataset.f) && e.target.dataset.s === undefined) { const y = $('.editor').scrollTop; drawEditor(); $('.editor').scrollTop = y; setTimeout(paintWin, 50); return; }
   if (e.target.dataset.ck) { const y = $('.editor').scrollTop; drawEditor(); $('.editor').scrollTop = y; }
 });
 $('#ed').addEventListener('click', async (e) => {
   const t = e.target.closest('[data-act]'); if (!t || locked()) return;
   const a = t.dataset.act, s = t.dataset.s !== undefined ? M.sections[+t.dataset.s] : null;
   if (a === 'orient') M.orient = t.dataset.v; else if (a === 'cal') M.cal = t.dataset.v; else if (a === 'toggle') s.on = t.checked;
+  else if (a === 'wk') { const v = +t.dataset.v, base = (reportWeek(M) || wkInfo(curThu())).thu; Object.assign(M, wkRange(v === 0 ? curThu() : addD(base, 7 * v))); setTimeout(paintWin, 50); }
   else if (a === 'additem') s.items.push(''); else if (a === 'delitem') s.items.splice(+t.dataset.i, 1);
   else if (a === 'addrow') s.rows.push({ name:'', target:'', actual:'' }); else if (a === 'delrow') s.rows.splice(+t.dataset.r, 1);
   else if (a === 'addtrow') s.rows.push({}); else if (a === 'deltrow') s.rows.splice(+t.dataset.r, 1);
@@ -33503,7 +33547,7 @@ function paintMine(){
     const y = z.getFullYear(), sm = a.getMonth() === z.getMonth() && a.getFullYear() === y;
     return sm ? `${a.getDate()} – ${z.getDate()} ${MON[z.getMonth()]} ${y}` : `${a.getDate()} ${MON[a.getMonth()]} – ${z.getDate()} ${MON[z.getMonth()]} ${y}`; };
   box.innerHTML = `<div class="mg">` + list.map(r => `<article class="mc ${esc(r.status)}" data-open="${r.id}" tabindex="0">
-    <div class="mc-h"><span class="mc-ic">${MINE_IC[r.status] || '📄'}</span><div class="mc-t"><b>${esc(r.title || r.type)}</b>${per(r) ? `<span class="mc-per">📅 ${esc(per(r))}</span>` : ''}${r.type && r.type !== r.title ? `<span>${esc(r.type)}</span>` : ''}</div></div>
+    <div class="mc-h">${sumWeek(r) ? wkBadge(sumWeek(r)) : `<span class="mc-ic">${MINE_IC[r.status] || '📄'}</span>`}<div class="mc-t"><b>${esc(sumWeek(r) ? wkLabel(sumWeek(r).thu) : (r.title || r.type))}</b>${sumWeek(r) ? `<span>${esc(r.title || r.type)}</span>` : ''}${per(r) ? `<span class="mc-per">📅 ${esc(per(r))}</span>` : ''}${r.type && r.type !== r.title ? `<span>${esc(r.type)}</span>` : ''}</div></div>
     <div class="mc-st">${stBadge(r.status)}${lateB(r)}</div>
     ${r.status === 'returned' && r.review_note ? `<div class="mc-note"><b>ملاحظة المدير:</b> ${esc(r.review_note)}</div>` : ''}
     <div class="mc-f"><small>${r.submitted_at ? 'أُرسل ' : 'آخر تعديل '}${esc(fmtDT(r.submitted_at || r.updated_at))}</small>
@@ -33561,7 +33605,7 @@ function paintReview(){
   const q = ($('#fQ').value || '').trim();
   const list = REV.filter(r => !revSt || (revSt === 'late' ? r.is_late : r.status === revSt))
     .filter(r => !q || [r.author_name, r.title, r.type, r.dept_name].some(x => String(x || '').includes(q)))
-    .sort((a, b) => String(b.submitted_at || '').localeCompare(String(a.submitted_at || '')));
+    .sort((a, b) => String(b.period_to || '').localeCompare(String(a.period_to || '')) || String(b.submitted_at || '').localeCompare(String(a.submitted_at || '')));
   box.className = '';
   if (!list.length) { const none = pend && !REV.length;
     box.innerHTML = `<div class="re"><i>${none ? '✅' : '🗂️'}</i><h3>${none ? 'لا توجد تقارير بانتظار اعتمادك' : q ? 'لا توجد نتائج مطابقة للبحث' : 'لا توجد تقارير مطابقة لهذه الشروط'}</h3><p>${none ? 'تمت مراجعة جميع التقارير، وسيصلك تنبيه فور وصول تقرير جديد.' : 'جرّب تغيير الحالة أو القسم أو الشهر.'}</p></div>`; return; }
@@ -33571,7 +33615,7 @@ function paintReview(){
     return days <= 0 ? 'اليوم' : days === 1 ? 'أمس' : days < 7 ? 'هذا الأسبوع' : `${MON[d.getMonth()]} ${d.getFullYear()}`; };
   let g = '', html = adm ? `<div class="rl-bulk"><label><input type="checkbox" id="selAll"> تحديد الكل</label><span class="muted">تم تحديد <b id="selN">0</b></span><button class="btn btn-bad btn-sm" id="bulkDel" disabled>🗑 حذف المحدد</button></div>` : '';
   for (const r of list) {
-    const k = wk(r.submitted_at); if (k !== g) { g = k; html += `<div class="rl-g">${esc(k)}</div>`; }
+    const W = sumWeek(r), k = W ? wkLabel(W.thu) : wk(r.submitted_at); if (k !== g) { g = k; html += `<div class="rl-g">${W ? wkBadge(W, 'xs') : ''}${esc(k)}</div>`; }
     const nm = String(r.author_name || '').trim();
     html += `<article class="rr ${esc(r.status)} ${adm ? '' : 'nosel'}" data-open="${r.id}" tabindex="0">${adm ? `<input type="checkbox" class="sel" value="${r.id}" aria-label="تحديد">` : ''}
       <span class="rr-av">${esc(nm ? nm[0] : '؟')}</span>
@@ -34038,8 +34082,8 @@ function tableHTML(rows, cols, names, withNum, withChecks){
   return `<table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table>`;
 }
 const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
-function trackHTML(rows, daily, notes){
-  const heads = [{ l:'م', t:'num' }, { l:'البند', t:'' }, { l:'المستهدف', t:'target' }, ...(daily ? DAYS.map(d => ({ l:d, t:'day' })) : []), { l:'المنفذ', t:'actual' }, { l:'نسبة الإنجاز', t:'pct' }, ...(notes ? [{ l:'ملاحظات', t:'' }] : [])];
+function trackHTML(rows, daily, notes, sat){
+  const heads = [{ l:'م', t:'num' }, { l:'البند', t:'' }, { l:'المستهدف', t:'target' }, ...(daily ? (sat ? ['السبت', ...DAYS] : DAYS).map(d => ({ l:d, t:'day' })) : []), { l:'المنفذ', t:'actual' }, { l:'نسبة الإنجاز', t:'pct' }, ...(notes ? [{ l:'ملاحظات', t:'' }] : [])];
   const th = heads.map(h => `<th${h.t ? ` data-type="${h.t}"` : ''}>${esc(h.l)}</th>`).join('');
   let body = ''; for (let r = 0; r < rows; r++) body += '<tr>' + heads.map(h => h.t === 'num' ? `<td class="num">${r + 1}</td>` : '<td><br></td>').join('') + '</tr>';
   const d = document.createElement('div'); d.innerHTML = `<table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table>`; cvCalc(d.firstChild); return d.innerHTML;
@@ -34118,6 +34162,12 @@ function cvFit(){ const st = $('.cv-stage'), sh = $('#sheet'); if (!st || !sh) r
   if (mob) { sh.style.zoom = 1; return; } const W = CV && CV.orient === 'landscape' ? 1123 : 794; const z = Math.min(1, (st.clientWidth - 24) / W); sh.style.zoom = z; }
 window.addEventListener('resize', () => { if (view === 'canvas') cvFit(); });
 
+window.__wk = { thuOf, wkLabel, wkRange, addD, curThu, ksaToday: ksaDay, isoDay, nextPeriod: (a, b) => nextPeriod(a, b), em: () => exportModel(M) };
+function cvWkPaint(){ const b = $('#cvWk'); if (!b || !CV) return; const ro = !!(CV.status && !['draft','returned'].includes(CV.status));
+  b.innerHTML = isWeekly(CV) ? wkPickHTML(CV, 'data-cw') : ''; b.classList.toggle('ro', ro); }
+$('#cvWk').addEventListener('click', (e) => { const t = e.target.closest('[data-cw]'); if (!t || $('#cvWk').classList.contains('ro')) return;
+  const v = +t.dataset.cw, base = (reportWeek(CV) || wkInfo(curThu())).thu; Object.assign(CV, wkRange(v === 0 ? curThu() : addD(base, 7 * v)));
+  $('#cvFrom').value = CV.from; $('#cvTo').value = CV.to; cvWkPaint(); cvChanged(); cvPaintSheet(); setTimeout(paintWin, 50); });
 function secHTML(x){
   return `<div class="rsec" data-id="${esc(x.id)}"><div class="rsec-tools"><button type="button" data-sa="up" title="تحريك لأعلى">↑</button><button type="button" data-sa="down" title="تحريك لأسفل">↓</button><button type="button" data-sa="del" title="حذف القسم">✕</button></div>
     <div class="b-h" contenteditable="true" data-ph="عنوان القسم">${esc(x.heading)}</div>
@@ -34132,7 +34182,7 @@ function cvDraw(){
   $('#shAdd').classList.toggle('hidden', ro); $('#tb').classList.toggle('off', ro);
   $('#cvSubmit').classList.toggle('hidden', ro);
   $('#cvSubmit').textContent = CV.status === 'returned' ? 'إعادة الإرسال ➤' : 'إرسال للإدارة ➤';
-  $('#cvFrom').value = CV.from || ''; $('#cvTo').value = CV.to || '';
+  $('#cvFrom').value = CV.from || ''; $('#cvTo').value = CV.to || ''; cvWkPaint();
   $$('#cvOrient button').forEach(b => b.classList.toggle('on', b.dataset.o === CV.orient));
   $$('#cvCal button').forEach(b => b.classList.toggle('on', b.dataset.c === CV.cal));
   ['#cvFrom','#cvTo'].forEach(s => $(s).disabled = ro); $$('#cvOrient button, #cvCal button').forEach(b => b.disabled = ro);
@@ -34172,9 +34222,9 @@ function sectionWizard(){
   if (cvLocked()) return;
   const sugg = ['الإنجازات', 'الأعمال المنفذة', 'الأعمال المخطط لها للأسبوع القادم', 'البرامج والأنشطة', 'التحديات', 'التوصيات', 'ملاحظات'];
   const m = document.createElement('div'); m.className = 'modal';
-  const st = { step:1, title:'', kind:'', rows:5, cols:3, names:['البند','العدد','ملاحظات'], num:true, checks:false, daily:true, notes:false };
+  const st = { step:1, title:'', kind:'', rows:5, cols:3, names:['البند','العدد','ملاحظات'], num:true, checks:false, daily:true, notes:false, sat:false };
   const prevHTML = () => tableHTML(Math.min(st.rows, 3), st.cols, st.names, st.num, st.checks) + (st.rows > 3 ? `<div class="muted">… و${st.rows - 3} صفوف إضافية</div>` : '');
-  const trPrev = () => trackHTML(Math.min(st.rows, 3), st.daily, st.notes) + (st.rows > 3 ? `<div class="muted">… و${st.rows - 3} بنود إضافية</div>` : '');
+  const trPrev = () => trackHTML(Math.min(st.rows, 3), st.daily, st.notes, st.sat) + (st.rows > 3 ? `<div class="muted">… و${st.rows - 3} بنود إضافية</div>` : '');
   const drawPrev = () => { const p = $('#wzPrev', m); if (p) p.innerHTML = st.kind === 'track' ? trPrev() : prevHTML(); };
   const draw = () => {
     let h = `<div class="box wide wiz"><div class="wiz-steps">${[1,2,3].map(i => `<span class="${st.step >= i ? 'on' : ''}">${i}</span>`).join('<i></i>')}</div>`;
@@ -34199,8 +34249,9 @@ function sectionWizard(){
     if (st.step === 4) h += `<h3>متابعة «${esc(st.title)}»</h3>
       <div class="fld"><label>كم عدد البنود؟</label><div class="stepper"><button type="button" data-n="rows" data-d="-1">−</button><b>${st.rows}</b><button type="button" data-n="rows" data-d="1">+</button></div></div>
       <div class="fld"><label>متى تُسجَّل الأرقام؟</label><div class="seg2">
-        <button type="button" data-dl="1" class="${st.daily ? 'on' : ''}"><b>كل يوم</b><small>خانة لكل يوم من الأحد إلى الخميس، ويُجمع المنفذ تلقائياً</small></button>
+        <button type="button" data-dl="1" class="${st.daily ? 'on' : ''}"><b>كل يوم</b><small>خانة لكل يوم عمل، ويُجمع المنفذ تلقائياً</small></button>
         <button type="button" data-dl="0" class="${st.daily ? '' : 'on'}"><b>مرة واحدة</b><small>يُكتب المنفذ في نهاية الأسبوع</small></button></div></div>
+      ${st.daily ? `<label class="opt-l"><input type="checkbox" id="wzSat" ${st.sat ? 'checked' : ''}> إضافة يوم السبت (للأقسام التي تعمل يوم السبت)</label>` : ''}
       <label class="opt-l"><input type="checkbox" id="wzNotes" ${st.notes ? 'checked' : ''}> عمود ملاحظات</label>
       <div class="wiz-prev" id="wzPrev">${trPrev()}</div>
       <div class="muted small">تُحسب النسبة لكل بند على حدة (المنفذ ÷ المستهدف)، وتظهر «نسبة الإنجاز الكلية» في آخر الجدول.</div>
@@ -34210,7 +34261,7 @@ function sectionWizard(){
   };
   const finish = () => {
     stopMic();
-    const id = 's' + Date.now(), html = st.kind === 'track' ? trackHTML(st.rows, st.daily, st.notes) : st.kind === 'table' ? tableHTML(st.rows, st.cols, st.names, st.num, st.checks) : BODY[st.kind];
+    const id = 's' + Date.now(), html = st.kind === 'track' ? trackHTML(st.rows, st.daily, st.notes, st.sat) : st.kind === 'table' ? tableHTML(st.rows, st.cols, st.names, st.num, st.checks) : BODY[st.kind];
     $('#shSecs').insertAdjacentHTML('beforeend', secHTML({ id, heading: st.title, html }));
     m.remove(); $('#cvBanner').innerHTML = '';
     const el = $(`#shSecs .rsec[data-id="${id}"] .rbody`);
@@ -34218,10 +34269,10 @@ function sectionWizard(){
     placeCaret(first); el.scrollIntoView({ block:'center', behavior:'smooth' }); cvChanged();
   };
   m.addEventListener('input', (e) => { if (e.target.id === 'wzT') st.title = e.target.value; if (e.target.dataset.cn !== undefined) { st.names[+e.target.dataset.cn] = e.target.value; drawPrev(); } });
-  m.addEventListener('change', (e) => { if (e.target.id === 'wzNum') { st.num = e.target.checked; drawPrev(); } if (e.target.id === 'wzChk') { st.checks = e.target.checked; drawPrev(); } if (e.target.id === 'wzNotes') { st.notes = e.target.checked; drawPrev(); } });
+  m.addEventListener('change', (e) => { if (e.target.id === 'wzNum') { st.num = e.target.checked; drawPrev(); } if (e.target.id === 'wzChk') { st.checks = e.target.checked; drawPrev(); } if (e.target.id === 'wzNotes') { st.notes = e.target.checked; drawPrev(); } if (e.target.id === 'wzSat') { st.sat = e.target.checked; drawPrev(); } });
   m.addEventListener('keydown', (e) => { if (e.key === 'Enter' && st.step === 1) { e.preventDefault(); m.querySelector('[data-w="next"]').click(); } });
   m.addEventListener('click', (e) => {
-    const dl = e.target.closest('[data-dl]'); if (dl) { st.daily = dl.dataset.dl === '1'; $$('[data-dl]', m).forEach(b => b.classList.toggle('on', b === dl)); drawPrev(); return; }
+    const dl = e.target.closest('[data-dl]'); if (dl) { st.daily = dl.dataset.dl === '1'; return draw(); }
     const sg = e.target.closest('[data-sg]'); if (sg) { st.title = sg.dataset.sg; $('#wzT', m).value = st.title; return; }
     const w = e.target.closest('[data-w]'), k = e.target.closest('[data-k]'), n = e.target.closest('[data-n]');
     if (n) { st[n.dataset.n] = Math.max(1, Math.min(n.dataset.n === 'rows' ? 40 : 8, st[n.dataset.n] + +n.dataset.d)); return draw(); }
@@ -34321,8 +34372,8 @@ function cvBind(){
   });
   document.addEventListener('selectionchange', () => { if (view !== 'canvas') return; $('#tb .tbtools').classList.toggle('on', !!selCell()); if (inSheet()) cvRange = getSelection().getRangeAt(0).cloneRange(); });
   $('#shAdd').onclick = sectionWizard;
-  $('#cvFrom').onchange = (e) => { CV.from = e.target.value; cvChanged(); cvPaintSheet(); };
-  $('#cvTo').onchange = (e) => { CV.to = e.target.value; cvChanged(); cvPaintSheet(); };
+  $('#cvFrom').onchange = (e) => { CV.from = e.target.value; cvChanged(); cvPaintSheet(); cvWkPaint(); };
+  $('#cvTo').onchange = (e) => { CV.to = e.target.value; cvChanged(); cvPaintSheet(); cvWkPaint(); };
   $('#cvOrient').onclick = (e) => { const b = e.target.closest('[data-o]'); if (!b) return; CV.orient = b.dataset.o; $$('#cvOrient button').forEach(x => x.classList.toggle('on', x === b)); cvChanged(); cvPaintSheet(); };
   $('#cvCal').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; CV.cal = b.dataset.c; $$('#cvCal button').forEach(x => x.classList.toggle('on', x === b)); cvChanged(); cvPaintSheet(); };
   $('#cvPdf').onclick = async () => { cvCollect(); await exportPDF(CV); };
