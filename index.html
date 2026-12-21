@@ -904,7 +904,7 @@ td.pc.hi{color:#1e8a5a!important;--pcb:#d6efe2}td.pc.mid{color:#9a7419!important
   .sheet.mob .rbody th[data-type=num],.sheet.mob .rbody td.num{min-width:30px;width:30px}
   .sheet.mob .rbody th[data-type=day]{min-width:54px;width:auto}
   .sheet.mob .rbody td.ck{min-width:52px;font-size:18px}
-  .sheet.mob .rbody:has(table)::before{content:'↔ اسحب الجدول يمين وشمال لباقي الأعمدة';display:block;font-size:11.5px;color:var(--muted);margin:2px 0 4px;position:sticky;right:0}
+  .sheet.mob .rbody:has(table)::before{content:'↔ اسحب الجدول يميناً ويساراً لعرض بقية الأعمدة';display:block;font-size:11.5px;color:var(--muted);margin:2px 0 4px;position:sticky;right:0}
   .sheet.mob .sh-add{width:100%;padding:14px;font-size:15px}
   .sheet.mob .b-sign{grid-template-columns:1fr 1fr;gap:10px;font-size:12px;margin-top:20px}
   .modal .box.wiz{width:100%;max-height:92vh;overflow:auto;padding:18px 14px}
@@ -996,11 +996,11 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
     <div id="lpCode">
     <input id="code" class="code" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••" aria-label="كود الدخول">
     <button class="btn btn-blue" id="go">دخول</button>
-    <button type="button" class="lforgot hidden" id="lForgot">نسيت الكود؟ ادخل برقم جوالك على واتساب</button>
+    <button type="button" class="lforgot hidden" id="lForgot">نسيت الكود؟ ادخل برقم جوالك عبر واتساب</button>
     </div>
     <div id="lpWa" class="hidden">
       <div id="waStep1">
-        <div class="lhint">اكتب رقم جوالك المسجّل في المنصة، وهيوصلك كود دخول على واتساب.</div>
+        <div class="lhint">أدخل رقم جوالك المسجّل في المنصة، وسيصلك رمز الدخول عبر واتساب.</div>
         <input id="waPhone" class="code ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" aria-label="رقم الجوال">
         <button class="btn btn-blue" id="waSend">📩 أرسل الكود على واتساب</button>
       </div>
@@ -1104,14 +1104,14 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
 
   <div class="view hidden" id="v-settings"><div class="wrap">
     <div class="ph"><h2>الإعدادات والتنبيهات</h2></div>
-    <div class="card th-card"><div class="card-h"><span class="t">🎨 شكل صفحة الدخول</span><span class="muted" style="font-size:12.5px">الشكل اللي يختاره المسؤول بيظهر لكل الموظفين</span></div><div class="card-b"><div class="th-pick" id="thPick"></div></div></div>
-    <div class="card wc-card"><div class="card-h"><span class="t">👋 رسالة الترحيب</span><span class="muted" style="font-size:12.5px">بتظهر للمستخدم بعد ما يسجّل دخول</span>
+    <div class="card th-card"><div class="card-h"><span class="t">🎨 شكل صفحة الدخول</span><span class="muted" style="font-size:12.5px">يظهر الشكل الذي يختاره المسؤول لجميع الموظفين</span></div><div class="card-b"><div class="th-pick" id="thPick"></div></div></div>
+    <div class="card wc-card"><div class="card-h"><span class="t">👋 رسالة الترحيب</span><span class="muted" style="font-size:12.5px">تظهر للمستخدم بعد تسجيل الدخول</span>
       <label class="sw" title="تشغيل/إيقاف رسالة الترحيب" style="margin-inline-start:auto"><input type="checkbox" id="wOn"><span></span></label></div><div class="card-b" id="welBox"></div></div>
     <div id="setBody" class="loading">جارٍ التحميل…</div>
   </div></div>
 
   <div class="view hidden" id="v-tpls"><div class="wrap">
-    <section class="rh tp-h"><div class="rh-t"><span class="rh-ic">🧩</span><div><h2>نماذج التقارير</h2><p>النموذج هو الشكل الجاهز اللي يبدأ منه الموظف تقريره — والمطابق لوظيفته بيظهر له أولاً</p></div></div>
+    <section class="rh tp-h"><div class="rh-t"><span class="rh-ic">🧩</span><div><h2>نماذج التقارير</h2><p>النموذج هو الإطار الجاهز الذي يبدأ منه الموظف تقريره، ويظهر له النموذج المطابق لوظيفته أولاً</p></div></div>
       <div class="rh-k" id="tplKpi"></div><button class="btn mh-new" id="tplNew"><span>+</span> نموذج جديد</button></section>
     <div class="rf"><div class="rf-chips" id="tplChips" role="group" aria-label="القسم"></div>
       <div class="rf-in"><label class="rf-s"><span aria-hidden="true">🔍</span><input id="tplQ" type="search" placeholder="ابحث باسم النموذج أو الوظيفة…" aria-label="بحث في النماذج"></label></div></div>
@@ -32640,8 +32640,8 @@ const TYPES = ['التقرير والخطة الأسبوعية','تقرير إن
 const STATUS = { draft:'مسودة', submitted:'بانتظار الاعتماد', approved:'معتمد', returned:'مُعاد للتعديل' };
 const ROLES = { employee:'موظف', manager:'مدير قسم', admin:'مسؤول المنصة' };
 const ERR = {
-  SUBMIT_NOT_OPEN:'الإرسال للاعتماد لسه مافتحش — بيفتح في اليوم والوقت المحددين', BAD_PHONE:'رقم الجوال غير صحيح — اكتبه مثل 05xxxxxxxx', BAD_WINDOW:'وقت البداية لازم يكون قبل وقت النهاية',
-  BAD_SETTINGS:'في قيمة غير صحيحة في الإعدادات', BAD_CHANNEL:'معرّف القناة مش بالشكل الصحيح', PHONE_TAKEN:'رقم الجوال ده مسجّل لموظف تاني — كل موظف لازم يكون له رقم مختلف', NEED_TEMPLATE:'اختار القالب اللي هتجرّبه', ADMIN_NO_PHONE:'ضيف رقم جوالك في «الموظفون والأقسام» الأول',
+  SUBMIT_NOT_OPEN:'لم يُفتح الإرسال للاعتماد بعد، ويُفتح في اليوم والوقت المحددين', BAD_PHONE:'رقم الجوال غير صحيح — اكتبه مثل 05xxxxxxxx', BAD_WINDOW:'يجب أن يكون وقت البداية قبل وقت النهاية',
+  BAD_SETTINGS:'توجد قيمة غير صحيحة في الإعدادات', BAD_CHANNEL:'معرّف القناة ليس بالصيغة الصحيحة', PHONE_TAKEN:'رقم الجوال مسجّل لموظف آخر، ويجب أن يكون لكل موظف رقم مختلف', NEED_TEMPLATE:'اختر القالب الذي تريد تجربته', ADMIN_NO_PHONE:'أضف رقم جوالك أولاً في «الموظفون والأقسام»',
   AUTH_REQUIRED:'انتهت الجلسة، سجّل الدخول مرة أخرى', REPORT_LOCKED:'التقرير مُرسل ولا يمكن تعديله', FORBIDDEN:'ليست لديك صلاحية لهذا الإجراء',
   NOT_FOUND:'التقرير غير موجود أو ليس لديك صلاحية لعرضه', NOTE_REQUIRED:'اكتب ملاحظة توضح سبب الإعادة', NOT_PENDING:'تمت مراجعة هذا التقرير بالفعل',
   DEPT_HAS_USERS:'لا يمكن حذف قسم به موظفون', LAST_ADMIN:'لا يمكن إزالة صلاحية آخر مسؤول للمنصة', MANAGER_NEEDS_DEPT:'مدير القسم يجب أن يُربط بقسم',
@@ -33033,7 +33033,7 @@ async function refreshBadge(){
   try { const l = await rpc('rpt_list_reports', T({ p_status:'submitted' })); ['#pendBadge', '#pendBadge2'].forEach(q => { const b = $(q); if (b) { b.textContent = l.length; b.classList.toggle('hidden', !l.length); } }); } catch(e){}
 }
 async function go(v, arg){
-  if (view === 'editor' && MODE === 'template' && tplDirty && !await askConfirm('في تغييرات على النموذج لم تُحفظ. الخروج بدون حفظ؟')) return;
+  if (view === 'editor' && MODE === 'template' && tplDirty && !await askConfirm('توجد تغييرات على النموذج لم تُحفظ. هل تريد الخروج دون حفظ؟')) return;
   if (v === 'pending') { revMode = 'pending'; v = 'review'; } else if (v === 'review' && !(arg && arg.keep)) revMode = 'all';
   if (S.user && S.user.role === 'manager' && ['editor','canvas','mine'].includes(v) && !(arg && typeof arg === 'object' && arg.id)) { v = 'review'; revMode = 'pending'; }
   if (view === 'canvas' && v !== 'canvas') await cvFlush();
@@ -33070,8 +33070,8 @@ async function startNew(){
   list.sort((a, b) => jobMatch(S.user.job, b) - jobMatch(S.user.job, a));
   const m = document.createElement('div'); m.className = 'modal';
   m.innerHTML = `<div class="box wide"><h3>تقرير جديد</h3><div class="tpl-pick">
-    <button class="tpl-card free" data-i="free"><b>✏️ تقرير حر — اكتب على الورقة مباشرة</b><span>تحط العنوان، وتختار جدول أو نقاط أو فقرة أو «متابعة أرقام»، وتكتب جوه الورقة بأدوات تنسيق كاملة</span><em>جديد</em></button>` +
-    (last ? `<button class="tpl-card smart" data-i="last"><b>↻ ابدأ من آخر تقرير لك</b><span>«${esc(last.title || last.type)}»${last.period_from ? ' · ' + esc(fmtDate(isoToDate(last.period_from), 'greg')) + ' – ' + esc(fmtDate(isoToDate(last.period_to), 'greg')) : ''} — المهام موجودة، والأعمال المخطط لها تبقى أعمال الأسبوع ده</span><em>الأسهل</em></button>
+    <button class="tpl-card free" data-i="free"><b>✏️ تقرير حر — اكتب على الورقة مباشرة</b><span>تكتب العنوان، وتختار جدولاً أو نقاطاً أو فقرة أو «متابعة أرقام»، ثم تكتب داخل الورقة بأدوات تنسيق كاملة</span><em>جديد</em></button>` +
+    (last ? `<button class="tpl-card smart" data-i="last"><b>↻ ابدأ من آخر تقرير لك</b><span>«${esc(last.title || last.type)}»${last.period_from ? ' · ' + esc(fmtDate(isoToDate(last.period_from), 'greg')) + ' – ' + esc(fmtDate(isoToDate(last.period_to), 'greg')) : ''} — المهام محفوظة، وأصبحت الأعمال المخطط لها أعمالَ هذا الأسبوع</span><em>الأسهل</em></button>
       ` : '') + `<div class="pick-sep">أو ابدأ من نموذج</div>` +
     list.map((t, i) => `<button class="tpl-card" data-i="${i}"><b>${esc(t.name)}</b><span>${esc(t.dept_name || 'عام')}${t.job ? ' · ' + esc(t.job) : ''} · ${t.orient === 'portrait' ? 'طولي' : 'عرضي'}</span>${jobMatch(S.user.job, t) ? '<em>مقترح لك</em>' : ''}</button>`).join('') +
     `<button class="tpl-card blank" data-i="blank"><b>تقرير عام</b><span>بدون نموذج — أقسام عامة تختارها بنفسك</span></button></div>
@@ -33119,7 +33119,7 @@ function paintTpls(){
   if (cnt[0]) chips.push(['0', 'عام لكل الأقسام', cnt[0]]);
   $('#tplChips').innerHTML = chips.map(([k, l, n]) => `<button type="button" data-tf="${k}" class="${tplF === k ? 'on' : ''}">${esc(l)}<em>${n}</em></button>`).join('');
   box.className = '';
-  if (!TPLS.length) { box.innerHTML = `<div class="re"><i>🧩</i><h3>لسه مفيش نماذج</h3><p>اعمل أول نموذج، أو ابعت تقرير PDF من أي قسم ونحوّله لنموذج جاهز.</p></div>`; return; }
+  if (!TPLS.length) { box.innerHTML = `<div class="re"><i>🧩</i><h3>لا توجد نماذج بعد</h3><p>أنشئ أول نموذج، أو أرسل تقرير PDF من أي قسم لنحوّله إلى نموذج جاهز.</p></div>`; return; }
   const q = ($('#tplQ').value || '').trim();
   const list = TPLS.map((t, i) => [t, i]).filter(([t]) => (tplF === '' || String(t.dept_id || 0) === tplF) && (!q || [t.name, t.job, t.dept_name].some(x => String(x || '').includes(q))));
   const groups = []; list.forEach(([t, i]) => { const g = t.dept_name || 'عام لكل الأقسام'; let G = groups.find(x => x[0] === g); if (!G) groups.push(G = [g, []]); G[1].push([t, i]); });
@@ -33131,9 +33131,9 @@ function paintTpls(){
       <span class="tr-st">${t.active ? 'مفعّل' : 'موقوف'}</span>
       <div class="tr-a"><button class="btn btn-blue btn-sm" data-te="${i}">تعديل</button><button class="btn btn-ghost btn-sm" data-tc="${i}">نسخ</button><button class="btn btn-ghost btn-sm tc-tg ${t.active ? '' : 'go'}" data-ta="${i}">${t.active ? 'إيقاف' : 'تفعيل'}</button></div></article>`; };
   let html = groups.map(([g, arr]) => `<section class="tsec"><header class="tsec-h"><b>${esc(g)}</b><em>${arr.length} ${arr.length === 1 ? 'نموذج' : 'نماذج'}</em></header><div class="tsec-l">${arr.map(row).join('')}</div></section>`).join('');
-  if (!list.length) html = `<div class="re"><i>🔍</i><h3>مفيش نماذج بالبحث ده</h3><p>جرّب اسم تاني أو اختار «الكل».</p></div>`;
-  if (tplF === '' && !q && missing.length) html += `<section class="tsec miss"><header class="tsec-h"><b>أقسام لسه من غير نموذج</b><em>${missing.length}</em></header><div class="tsec-l">${missing.map(d =>
-    `<div class="tr add"><span class="tr-ic plus" aria-hidden="true">+</span><div class="tr-nm"><b>${esc(d.name)}</b><span>ابدأ من نموذج فاضي، أو ابعت PDF من القسم ونحوّله لنموذج</span></div><div class="tr-a"><button class="btn btn-gold btn-sm" data-tn="${d.id}">+ إنشاء نموذج</button></div></div>`).join('')}</div></section>`;
+  if (!list.length) html = `<div class="re"><i>🔍</i><h3>لا توجد نماذج مطابقة للبحث</h3><p>جرّب اسماً آخر أو اختر «الكل».</p></div>`;
+  if (tplF === '' && !q && missing.length) html += `<section class="tsec miss"><header class="tsec-h"><b>أقسام لم يُنشأ لها نموذج بعد</b><em>${missing.length}</em></header><div class="tsec-l">${missing.map(d =>
+    `<div class="tr add"><span class="tr-ic plus" aria-hidden="true">+</span><div class="tr-nm"><b>${esc(d.name)}</b><span>ابدأ من نموذج فارغ، أو أرسل ملف PDF من القسم لنحوّله إلى نموذج</span></div><div class="tr-a"><button class="btn btn-gold btn-sm" data-tn="${d.id}">+ إنشاء نموذج</button></div></div>`).join('')}</div></section>`;
   box.innerHTML = html;
 }
 $('#tplChips').addEventListener('click', (e) => { const b = e.target.closest('[data-tf]'); if (b) { tplF = b.dataset.tf; paintTpls(); } });
@@ -33182,9 +33182,9 @@ function drawBanner(){
   else if (M.status === 'approved') b.innerHTML = `<div class="banner approved"><b>تم اعتماد التقرير ✓</b> — اعتمده ${esc(M.reviewer_name || '')} في ${esc(fmtDT(M.reviewed_at))}.${M.review_note ? `<div class="note">${esc(M.review_note)}</div>` : ''}</div>`;
   else if (M.status === 'returned') b.innerHTML = `<div class="banner returned"><b>أُعيد التقرير للتعديل</b> من ${esc(M.reviewer_name || 'الإدارة')}. عدّل ما يلزم ثم أعد الإرسال.<div class="note">${esc(M.review_note || '')}</div></div>`;
   else if (M.smartFrom && M.smartFresh) b.innerHTML = `<div class="banner smart"><b>✨ بدأنا من تقريرك السابق</b> «${esc(M.smartFrom.title)}»${M.smartFrom.period ? ' (' + esc(M.smartFrom.period) + ')' : ''}.
-      <ul><li>المهام والبرامج والمواعيد الثابتة موجودة زي ما هي</li><li>علامات التنفيذ والأرقام اتمسحت عشان تكتب أرقام الأسبوع ده</li>
-      ${M.smartFrom.moved ? `<li>${M.smartFrom.moved} بند من «الأعمال المخطط لها» اتحولوا لجدول أعمال الأسبوع — علّم اللي اتنفذ</li>` : ''}<li>الفترة اتنقلت للأسبوع اللي بعده</li></ul></div>`;
-  else if (M.fromTemplate && !M.id) b.innerHTML = `<div class="banner copy"><b>تقرير جديد</b> من نموذج «${esc(M.fromTemplate)}». املأ الخانات وعلّم المهام المنجزة، وتقدر تضيف صفوف أو أقسام، ثم أرسل التقرير.</div>`;
+      <ul><li>المهام والبرامج والمواعيد الثابتة محفوظة كما هي</li><li>مُسحت علامات التنفيذ والأرقام لتسجيل أرقام هذا الأسبوع</li>
+      ${M.smartFrom.moved ? `<li>${M.smartFrom.moved} بنود من «الأعمال المخطط لها» نُقلت إلى جدول أعمال الأسبوع — حدّد ما نُفّذ منها</li>` : ''}<li>نُقلت الفترة إلى الأسبوع التالي</li></ul></div>`;
+  else if (M.fromTemplate && !M.id) b.innerHTML = `<div class="banner copy"><b>تقرير جديد</b> من نموذج «${esc(M.fromTemplate)}». املأ الخانات وحدّد المهام المنجزة، ويمكنك إضافة صفوف أو أقسام، ثم أرسل التقرير.</div>`;
   else if (M.copiedFrom) b.innerHTML = `<div class="banner copy"><b>نسخة جديدة</b> من تقرير «${esc(M.copiedFrom)}». ${M.periodMoved ? 'تم نقل الفترة تلقائياً للفترة التالية، ' : ''}عدّل الأرقام والبنود حسب الحاجة ثم أرسل التقرير.</div>`;
   else b.innerHTML = '';
   if (locked() && M.id) b.insertAdjacentHTML('beforeend', `<button class="btn btn-blue btn-sm" data-dup-current style="margin:-4px 0 14px">⧉ إنشاء نسخة من هذا التقرير للفترة التالية</button>`);
@@ -33259,7 +33259,7 @@ function edHTML(){
     <div class="who"><div><small>اسم الموظف</small><b>${esc(u.name)}</b></div><div><small>القسم</small><b>${esc(u.dept || '—')}</b></div>
       <div><small>المسمى الوظيفي</small><b>${esc(u.job || '—')}</b></div><div><small>تاريخ الرفع</small><b>${esc(uploadDate(M))}</b></div>
       <div class="auto">✓ تمت تعبئة هذه البيانات تلقائياً من حسابك</div></div>
-    ${SR ? '<div class="tips"><span>🎤 اضغط الميكروفون جنب أي خانة واتكلم بدل الكتابة</span></div>' : '<div class="tips"><span>🎤 للإملاء بالصوت استخدم ميكروفون لوحة المفاتيح في الموبايل، أو افتح المنصة من Chrome</span></div>'}
+    ${SR ? '<div class="tips"><span>🎤 اضغط على الميكروفون بجانب أي خانة وتحدّث بدلاً من الكتابة</span></div>' : '<div class="tips"><span>🎤 للإملاء بالصوت استخدم ميكروفون لوحة المفاتيح في الموبايل، أو افتح المنصة من Chrome</span></div>'}
     <div class="fld"><label>اتجاه التقرير</label><div class="orient">
       <div class="opt ${M.orient==='portrait'?'on':''}" data-act="orient" data-v="portrait">${ICON_P}<span>طولي</span></div>
       <div class="opt ${M.orient==='landscape'?'on':''}" data-act="orient" data-v="landscape">${ICON_L}<span>عرضي</span></div></div></div>
@@ -33342,7 +33342,7 @@ $('#ed').addEventListener('click', async (e) => {
   else if (a === 'addtrow') s.rows.push({}); else if (a === 'deltrow') s.rows.splice(+t.dataset.r, 1);
   else if (a === 'markall') { const k = t.dataset.col, other = checkPairs(s)[k], lbl = (s.cols.find(c => c.k === k) || {}).label || '';
     s.rows.forEach(r => { if (cellVal(r[s.cols[0].k])) { r[k] = true; if (other) r[other] = false; } });
-    toast(`تم تعليم «${lbl}» لكل الصفوف ✓ — شيل العلامة من اللي مش كده`); }
+    toast(`تم تعليم «${lbl}» لجميع الصفوف ✓ — أزل العلامة عمّا لا ينطبق`); }
   else if (a === 'clearmarks') s.rows.forEach(r => s.cols.forEach(c => { if (c.type === 'check') r[c.k] = false; }));
   else if (a === 'addcol') s.cols.push({ k:'c' + Date.now(), label:'عمود جديد', type:'text', w:1.2 });
   else if (a === 'delcol') { if (!await askConfirm('حذف هذا العمود؟')) return; s.cols.splice(+t.dataset.c, 1); }
@@ -33366,7 +33366,7 @@ function addMics(){
   $$('#ed textarea.inp, #ed input.inp[data-f="title"], #ed input.inp[data-tk]:not([inputmode])').forEach(el => {
     if (el.parentElement.classList.contains('mw')) return;
     const w = document.createElement('span'); w.className = 'mw'; el.parentNode.insertBefore(w, el); w.appendChild(el);
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'mic'; b.title = 'اضغط وتكلّم — اضغط مرة تانية للإيقاف'; b.setAttribute('aria-label', 'إملاء بالصوت');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mic'; b.title = 'اضغط وتحدّث، ثم اضغط مرة أخرى للإيقاف'; b.setAttribute('aria-label', 'إملاء بالصوت');
     b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>';
     w.appendChild(b);
   });
@@ -33379,10 +33379,10 @@ function startMic(el, btn){
   r.onresult = (e) => { let interim = '';
     for (let i = e.resultIndex; i < e.results.length; i++) { const tx = e.results[i][0].transcript; if (e.results[i].isFinal) fin += tx.trim() + ' '; else interim += tx; }
     el.value = (base + fin + interim).replace(/\s+$/, interim ? '' : ' ').trimStart(); el.dispatchEvent(new Event('input', { bubbles: true })); };
-  r.onerror = (e) => { toast(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'اسمح للمتصفح باستخدام الميكروفون من علامة القفل بجانب الرابط' : e.error === 'no-speech' ? 'مسمعتش صوت — جرّب تاني' : 'تعذّر الإملاء الصوتي', true); };
+  r.onerror = (e) => { toast(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'اسمح للمتصفح باستخدام الميكروفون من علامة القفل بجانب الرابط' : e.error === 'no-speech' ? 'لم يُلتقط أي صوت، حاول مرة أخرى' : 'تعذّر الإملاء الصوتي', true); };
   r.onend = () => { btn.classList.remove('on'); if (rec === r) { rec = null; recBtn = null; } el.value = el.value.trim(); el.dispatchEvent(new Event('input', { bubbles: true })); };
   rec = r; recBtn = btn; btn.classList.add('on'); el.focus();
-  try { r.start(); toast('🎤 اتكلم دلوقتي… واضغط الميكروفون تاني لما تخلص'); } catch(e){ btn.classList.remove('on'); }
+  try { r.start(); toast('🎤 تحدّث الآن… ثم اضغط الميكروفون مرة أخرى عند الانتهاء'); } catch(e){ btn.classList.remove('on'); }
 }
 $('#ed').addEventListener('mousedown', (e) => { if (e.target.closest('.mic')) e.preventDefault(); });
 $('#ed').addEventListener('click', (e) => { const b = e.target.closest('.mic'); if (!b) return; e.preventDefault(); e.stopPropagation();
@@ -33398,7 +33398,7 @@ $('#submit').onclick = async () => {
   if (MODE === 'template') return saveTemplate();
   if (!M.sections.some(filled)) return toast('أضف محتوى لقسم واحد على الأقل قبل الإرسال', true);
   const ws = winState(M); if (ws.st === 'early') return toast('الإرسال للاعتماد يفتح ' + dayTxt(ws.due) + ' الساعة ' + fmt12(WIN.from), true);
-  if (!await askConfirm(ws.st === 'late' ? 'فات موعد الإرسال — التقرير هيترسل ويتعلّم «متأخر». متابعة؟' : 'إرسال التقرير للإدارة؟ لن تتمكن من تعديله إلا إذا أُعيد إليك.')) return;
+  if (!await askConfirm(ws.st === 'late' ? 'انتهى موعد الإرسال، وسيُرسل التقرير موسوماً بـ«متأخر». هل تريد المتابعة؟' : 'إرسال التقرير للإدارة؟ لن تتمكن من تعديله إلا إذا أُعيد إليك.')) return;
   busy(true, 'جارٍ إرسال التقرير…');
   try {
     if (!M.id) dirty = true; await flushSave(); if (dirty) throw new Error('save failed');
@@ -33452,10 +33452,10 @@ function winLeft(ms){
 function winHintHTML(w){
   const chip = `<span class="wh-chip"><i>📅</i>${dayTxt(w.due)}<em></em><i>🕘</i>${fmt12(WIN.from)} – ${fmt12(WIN.to)}</span>`;
   const card = (ic, title, sub, extra) => `<div class="wh-ic">${ic}</div><div class="wh-tx"><b>${title}</b>${chip}${sub ? `<small>${sub}</small>` : ''}</div>${extra || ''}`;
-  if (w.st === 'early') return card('🔒', 'الإرسال للاعتماد يفتح في الموعد', 'جهّز تقريرك براحتك، وكل اللي بتكتبه بيتحفظ تلقائياً.', `<div class="wh-cd"><span>يفتح بعد</span><b>${winLeft(w.start - Date.now())}</b></div>`);
-  if (w.st === 'late') return card('⏰', 'فات موعد الإرسال', 'تقدر ترسل دلوقتي، بس التقرير هيتعلّم «متأخر».', '<div class="wh-cd"><span>الحالة</span><b>متأخر</b></div>');
-  if (w.st === 'resend') return `<div class="wh-ic">↩️</div><div class="wh-tx"><b>التقرير راجع لك للتعديل</b><small>عدّل اللي طلبه المدير وأعد الإرسال في أي وقت.</small></div>`;
-  return card('✅', 'الإرسال مفتوح دلوقتي', 'راجع تقريرك واضغط «إرسال للإدارة».', `<div class="wh-cd"><span>يقفل بعد</span><b>${winLeft(w.end - Date.now())}</b></div>`);
+  if (w.st === 'early') return card('🔒', 'الإرسال للاعتماد يفتح في الموعد', 'أعدّ تقريرك في الوقت المناسب لك، ويُحفظ كل ما تكتبه تلقائياً.', `<div class="wh-cd"><span>يفتح بعد</span><b>${winLeft(w.start - Date.now())}</b></div>`);
+  if (w.st === 'late') return card('⏰', 'فات موعد الإرسال', 'يمكنك الإرسال الآن، مع وسم التقرير بـ«متأخر».', '<div class="wh-cd"><span>الحالة</span><b>متأخر</b></div>');
+  if (w.st === 'resend') return `<div class="wh-ic">↩️</div><div class="wh-tx"><b>أُعيد إليك التقرير للتعديل</b><small>عدّل ما طلبه المدير وأعد الإرسال في أي وقت.</small></div>`;
+  return card('✅', 'باب الإرسال مفتوح الآن', 'راجع تقريرك واضغط «إرسال للإدارة».', `<div class="wh-cd"><span>يُغلق بعد</span><b>${winLeft(w.end - Date.now())}</b></div>`);
 }
 function paintWin(){
   const one = (btn, hint, R) => { if (!btn || !hint) return; if (!R || btn.classList.contains('hidden') || (R.status && !['draft','returned'].includes(R.status))) { hint.classList.add('hidden'); btn.disabled = false; return; }
@@ -33474,8 +33474,8 @@ function mineWinCard(){
   const box = $('#mineWin'); if (!box) return; const w = winState(null);
   const due = w.st === 'late' ? new Date(w.due.getTime() + 7 * 864e5) : w.due;
   const ws = w.st === 'late' ? { start: atKsa(due, WIN.from) } : w;
-  const t = w.st === 'open' ? ['الإرسال للاعتماد مفتوح الآن', 'يقفل', winLeft(w.end - Date.now())]
-                            : ['موعد الإرسال القادم', 'يفتح بعد', winLeft(ws.start - Date.now())];
+  const t = w.st === 'open' ? ['الإرسال للاعتماد مفتوح الآن', 'يُغلق', winLeft(w.end - Date.now())]
+                            : ['موعد الإرسال القادم', 'يُفتح بعد', winLeft(ws.start - Date.now())];
   box.innerHTML = `<div class="mwin ${w.st === 'open' ? 'open' : ''}"><span class="mwin-dot"></span><div class="mwin-tx"><b>${t[0]}</b>
     <span>${dayTxt(due)} · من ${fmt12(WIN.from)} إلى ${fmt12(WIN.to)} — جهّز تقريرك في أي يوم خلال الأسبوع</span></div>
     <div class="mwin-cd"><small>${t[1]}${w.st === 'open' ? ' بعد' : ''}</small><b>${t[2]}</b></div></div>`;
@@ -33490,13 +33490,13 @@ const MINE_IC = { draft:'📝', submitted:'⏳', approved:'✅', returned:'↩�
 let MINE = [], mineF = '';
 function paintMine(){
   const box = $('#mineList'), c = (s) => MINE.filter(r => r.status === s).length;
-  $('#mineKpi').innerHTML = [['k-all','📁',MINE.length,'كل التقارير'],['k-draft','📝',c('draft') + c('returned'),'تحت الكتابة'],['k-sub','⏳',c('submitted'),'بانتظار الاعتماد'],['k-ok','✅',c('approved'),'معتمد']]
+  $('#mineKpi').innerHTML = [['k-all','📁',MINE.length,'كل التقارير'],['k-draft','📝',c('draft') + c('returned'),'قيد الإعداد'],['k-sub','⏳',c('submitted'),'بانتظار الاعتماد'],['k-ok','✅',c('approved'),'معتمد']]
     .map(([k, i, v, l]) => `<div class="${k}"><i>${i}</i><div><b>${v}</b><span>${l}</span></div></div>`).join('');
-  const F = [['', 'الكل', MINE.length], ['draft', 'مسودات', c('draft')], ['submitted', 'بانتظار الاعتماد', c('submitted')], ['approved', 'معتمد', c('approved')], ['returned', 'راجع للتعديل', c('returned')]];
+  const F = [['', 'الكل', MINE.length], ['draft', 'مسودات', c('draft')], ['submitted', 'بانتظار الاعتماد', c('submitted')], ['approved', 'معتمد', c('approved')], ['returned', 'مُعاد للتعديل', c('returned')]];
   $('#mineF').innerHTML = MINE.length ? F.filter(([k, , n]) => !k || n).map(([k, l, n]) => `<button type="button" data-f="${k}" class="${mineF === k ? 'on' : ''}">${l}<em>${n}</em></button>`).join('') : '';
   box.className = '';
   if (!MINE.length) { box.innerHTML = `<div class="me"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#f6f0de"/><rect x="28" y="20" width="40" height="52" rx="6" fill="#fff" stroke="#17426b" stroke-width="3"/><path d="M36 34h24M36 43h24M36 52h14" stroke="#b8963a" stroke-width="3" stroke-linecap="round"/><circle cx="66" cy="66" r="13" fill="#17426b"/><path d="M66 60v12M60 66h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
-    <h3>لسه ما عندك تقارير</h3><p>ابدأ تقرير الأسبوع من النموذج الجاهز لوظيفتك — كل اللي بتكتبه بيتحفظ تلقائياً، وترسله للاعتماد في الموعد.</p><button class="btn btn-blue" data-go="new">+ ابدأ أول تقرير</button></div>`; return; }
+    <h3>لا توجد لديك تقارير بعد</h3><p>ابدأ تقرير الأسبوع من النموذج المُعدّ لوظيفتك؛ يُحفظ كل ما تكتبه تلقائياً، ثم ترسله للاعتماد في الموعد المحدد.</p><button class="btn btn-blue" data-go="new">+ ابدأ أول تقرير</button></div>`; return; }
   const list = MINE.filter(r => !mineF || r.status === mineF).slice().sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
   const MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const per = (r) => { const a = isoToDate(r.period_from), z = isoToDate(r.period_to); if (!a) return ''; if (!z) return `${a.getDate()} ${MON[a.getMonth()]} ${a.getFullYear()}`;
@@ -33537,7 +33537,7 @@ async function loadReview(){
   const isAdmin = S.user.role === 'admin';
   const pend = !isAdmin && revMode === 'pending';
   $('#revTitle').textContent = isAdmin ? 'جميع التقارير' : pend ? 'مطلوب للاعتماد' : 'تقارير القسم'; $('#fDeptWrap').classList.toggle('hidden', !isAdmin);
-  $('#revSub').textContent = isAdmin ? 'كل التقارير المرسلة من الأقسام — افتح أي تقرير لمراجعته أو اعتماده' : pend ? 'التقارير اللي مستنية قرارك — اعتمد أو أرجع للتعديل' : `كل التقارير المرسلة من ${S.user.dept_name || 'القسم'}`;
+  $('#revSub').textContent = isAdmin ? 'كل التقارير المرسلة من الأقسام — افتح أي تقرير لمراجعته أو اعتماده' : pend ? 'التقارير التي تنتظر قرارك — اعتمدها أو أعدها للتعديل' : `كل التقارير المرسلة من ${S.user.dept_name || 'القسم'}`;
   if (!isAdmin) { if (pend) revSt = 'submitted'; else if ($('#fStatus').dataset.mode !== 'all') revSt = ''; $('#fStatus').dataset.mode = pend ? 'pending' : 'all'; }
   $('#fStatus').value = revSt;
   if (isAdmin && $('#fDept').options.length <= 1) { await loadDepts(); $('#fDept').innerHTML = '<option value="">كل الأقسام</option>' + depts.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join(''); }
@@ -33552,10 +33552,10 @@ async function loadReview(){
 function paintReview(){
   const isAdmin = S.user.role === 'admin', pend = !isAdmin && revMode === 'pending', box = $('#revList');
   const c = (s) => REV.filter(r => r.status === s).length, late = REV.filter(r => r.is_late).length;
-  $('#revKpi').innerHTML = [['wait','submitted',c('submitted'),'بانتظار الاعتماد'],['ok','approved',c('approved'),'معتمد'],['ret','returned',c('returned'),'راجع للتعديل'],['lt','late',late,'متأخر']]
+  $('#revKpi').innerHTML = [['wait','submitted',c('submitted'),'بانتظار الاعتماد'],['ok','approved',c('approved'),'معتمد'],['ret','returned',c('returned'),'مُعاد للتعديل'],['lt','late',late,'متأخر']]
     .filter(([k]) => !pend || k === 'wait' || k === 'lt')
     .map(([k, f, n, l]) => `<button type="button" class="${k} ${revSt === f ? 'on' : ''}" data-rs="${f}"><b>${n}</b><span>${l}</span></button>`).join('');
-  $('#revChips').innerHTML = pend ? '' : [['', 'الكل', REV.length], ['submitted', 'بانتظار الاعتماد', c('submitted')], ['approved', 'معتمد', c('approved')], ['returned', 'راجع للتعديل', c('returned')], ['late', 'متأخر', late]]
+  $('#revChips').innerHTML = pend ? '' : [['', 'الكل', REV.length], ['submitted', 'بانتظار الاعتماد', c('submitted')], ['approved', 'معتمد', c('approved')], ['returned', 'مُعاد للتعديل', c('returned')], ['late', 'متأخر', late]]
     .map(([k, l, n]) => `<button type="button" data-rs="${k}" class="${revSt === k ? 'on' : ''}">${l}<em>${n}</em></button>`).join('');
   $('#revChips').classList.toggle('hidden', pend);
   const q = ($('#fQ').value || '').trim();
@@ -33564,7 +33564,7 @@ function paintReview(){
     .sort((a, b) => String(b.submitted_at || '').localeCompare(String(a.submitted_at || '')));
   box.className = '';
   if (!list.length) { const none = pend && !REV.length;
-    box.innerHTML = `<div class="re"><i>${none ? '✅' : '🗂️'}</i><h3>${none ? 'مفيش تقارير مستنية اعتمادك' : q ? 'مفيش نتائج للبحث ده' : 'مفيش تقارير بالشروط دي'}</h3><p>${none ? 'كل التقارير اتراجعت — هنبعتلك تنبيه أول ما يوصل تقرير جديد.' : 'جرّب تغيّر الحالة أو القسم أو الشهر.'}</p></div>`; return; }
+    box.innerHTML = `<div class="re"><i>${none ? '✅' : '🗂️'}</i><h3>${none ? 'لا توجد تقارير بانتظار اعتمادك' : q ? 'لا توجد نتائج مطابقة للبحث' : 'لا توجد تقارير مطابقة لهذه الشروط'}</h3><p>${none ? 'تمت مراجعة جميع التقارير، وسيصلك تنبيه فور وصول تقرير جديد.' : 'جرّب تغيير الحالة أو القسم أو الشهر.'}</p></div>`; return; }
   const adm = isAdmin, MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const per = (r) => { const a = isoToDate(r.period_from), z = isoToDate(r.period_to); if (!a || !z) return ''; return a.getMonth() === z.getMonth() ? `${a.getDate()} – ${z.getDate()} ${MON[z.getMonth()]}` : `${a.getDate()} ${MON[a.getMonth()]} – ${z.getDate()} ${MON[z.getMonth()]}`; };
   const wk = (iso) => { if (!iso) return 'بدون تاريخ'; const d = new Date(iso), t = new Date(), days = Math.floor((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
@@ -33657,11 +33657,11 @@ function stDates(r){
   if (r === 'year') return [iso(new Date(Date.UTC(y, 0, 1))), iso(t)];
   return [iso(new Date(Date.UTC(y, mo, 1))), iso(t)];
 }
-const dur = (mins) => { mins = Math.round(+mins || 0); if (mins < 1) return 'أول ما فتح الإرسال'; if (mins < 60) return `بعد ${mins} دقيقة`; const h = Math.floor(mins / 60), m = mins % 60; return `بعد ${h} ساعة${m ? ` و${m} د` : ''}`; };
+const dur = (mins) => { mins = Math.round(+mins || 0); if (mins < 1) return 'فور فتح باب الإرسال'; if (mins < 60) return `بعد ${mins} دقيقة`; const h = Math.floor(mins / 60), m = mins % 60; return `بعد ${h} ساعة${m ? ` و${m} د` : ''}`; };
 const hrs = (h) => { h = +h || 0; return h < 1 ? `${Math.max(1, Math.round(h * 60))} دقيقة` : h < 48 ? `${(+h).toFixed(1).replace('.0', '')} ساعة` : `${Math.round(h / 24)} يوم`; };
 function lbCard(title, sub, list, val){
   const md = ['🥇','🥈','🥉'];
-  return `<div class="lb"><div class="lb-h">${title}<small>${sub}</small></div>${list.length ? `<ol>${list.map((x, i) => `<li><span class="md">${md[i]}</span><span class="nm"><b>${esc(x.name || '—')}</b><span>${esc(x.dept || '')}</span></span><span class="vl">${val(x)}</span></li>`).join('')}</ol>` : '<div class="none">لسه مفيش بيانات كفاية في الفترة دي</div>'}</div>`;
+  return `<div class="lb"><div class="lb-h">${title}<small>${sub}</small></div>${list.length ? `<ol>${list.map((x, i) => `<li><span class="md">${md[i]}</span><span class="nm"><b>${esc(x.name || '—')}</b><span>${esc(x.dept || '')}</span></span><span class="vl">${val(x)}</span></li>`).join('')}</ol>` : '<div class="none">لا توجد بيانات كافية في هذه الفترة</div>'}</div>`;
 }
 async function loadDash(){
   $$('#stRange button').forEach(b => b.classList.toggle('on', b.dataset.r === stRange));
@@ -33679,16 +33679,16 @@ async function loadDash(){
         <div class="stat"><b style="font-size:24px">${k.avg_review_h == null ? '—' : hrs(k.avg_review_h)}</b><span>متوسط وقت الاعتماد</span></div></div>
       <div class="lbs">
         ${lbCard('⚡ أسرع 3 في رفع التقرير', 'أول من يرسل بعد فتح موعد الإرسال', d.fast_submit, x => dur(x.mins))}
-        ${lbCard('✅ أبكر 3 اتعتمدت تقاريرهم', 'من فتح الإرسال لحد الاعتماد', d.early_approved, x => 'خلال ' + hrs(x.hours))}
-        ${lbCard('🏅 الأكثر التزاماً بالموعد', 'أكتر تقارير في الموعد وأقل تأخير', d.committed, x => `${x.on_time} في الموعد${x.late ? ` · ${x.late} متأخر` : ''}`)}
+        ${lbCard('✅ أبكر 3 اعتُمدت تقاريرهم', 'من فتح باب الإرسال حتى الاعتماد', d.early_approved, x => 'خلال ' + hrs(x.hours))}
+        ${lbCard('🏅 الأكثر التزاماً بالموعد', 'أكثر التقارير في الموعد وأقل تأخير', d.committed, x => `${x.on_time} في الموعد${x.late ? ` · ${x.late} متأخر` : ''}`)}
         ${lbCard('⏱ أسرع المراجعين في الاعتماد', 'متوسط الوقت من الإرسال للاعتماد', d.fast_review, x => hrs(x.hours))}
       </div>
       <div class="card" style="margin-bottom:18px"><div class="card-h"><span class="t">الإحصائيات حسب القسم</span></div><div class="card-b tblw">${(d.by_dept = d.by_dept.filter(x => x.staff > 0 || x.reports > 0)).length ? `<table class="tbl" style="min-width:820px"><thead><tr><th>القسم</th><th>نسبة الإرسال</th><th>أرسلوا</th><th>في الموعد</th><th>متأخر</th><th>معتمد</th><th>مُعاد</th><th>بانتظار</th><th>وقت الاعتماد</th></tr></thead><tbody>` +
         d.by_dept.map(x => { const p = x.staff ? Math.round(x.submitters / x.staff * 100) : 0; const c = p >= 100 ? '#1e8a5a' : p >= 60 ? '#b8963a' : '#c0392b';
           return `<tr><td><b>${esc(x.name)}</b><div class="muted">${x.staff} موظف</div></td><td style="min-width:150px"><div class="prog"><span class="bar"><i style="width:${Math.min(100, p)}%;background:${c}"></i></span><b style="color:${c}">${p}%</b></div></td>
             <td>${x.submitters} / ${x.staff}</td><td style="color:#1e8a5a;font-weight:700">${x.on_time}</td><td style="color:#b23a2c;font-weight:700">${x.late || 0}</td><td>${x.approved}</td><td>${x.returned}</td><td>${x.pending}</td><td class="muted">${x.avg_review_h == null ? '—' : hrs(x.avg_review_h)}</td></tr>`; }).join('') + `</tbody></table>` : '<div class="empty">لا توجد أقسام</div>'}</div></div>
-      <div class="card"><div class="card-h"><span class="t">لم يرسلوا أي تقرير في الفترة دي (${d.missing.length})</span></div><div class="card-b">${d.missing.length ? `<table class="tbl"><thead><tr><th>الموظف</th><th>القسم</th></tr></thead><tbody>` +
-        d.missing.map(x => `<tr><td><b>${esc(x.name)}</b><div class="muted">${esc(x.job || '')}</div></td><td class="muted">${esc(x.dept_name || '—')}</td></tr>`).join('') + `</tbody></table>` : '<div class="empty">الكل أرسل 👏</div>'}</div></div>`;
+      <div class="card"><div class="card-h"><span class="t">لم يرسلوا أي تقرير في هذه الفترة (${d.missing.length})</span></div><div class="card-b">${d.missing.length ? `<table class="tbl"><thead><tr><th>الموظف</th><th>القسم</th></tr></thead><tbody>` +
+        d.missing.map(x => `<tr><td><b>${esc(x.name)}</b><div class="muted">${esc(x.job || '')}</div></td><td class="muted">${esc(x.dept_name || '—')}</td></tr>`).join('') + `</tbody></table>` : '<div class="empty">أرسل الجميع 👏</div>'}</div></div>`;
   } catch (e) { box.className = 'empty'; box.textContent = errText(e); }
 }
 $('#stRange').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; stRange = b.dataset.r; loadDash(); });
@@ -33696,31 +33696,31 @@ $('#stRange').addEventListener('click', (e) => { const b = e.target.closest('[da
 
 /* ---------------- settings (admin) ---------------- */
 const WA_TPLS = [
-  ['wa_tpl_reminder', 'تذكير يوم الإرسال', 'يوصل للي لسه مارفعش تقريره قبل نهاية الموعد', 'السلام عليكم {{1}}، نذكّرك برفع تقريرك الأسبوعي على منصة التقارير قبل الساعة {{2}} اليوم. جزاك الله خيراً.', '{{1}} اسم الموظف · {{2}} ساعة نهاية الموعد'],
-  ['wa_tpl_approved', 'تم اعتماد التقرير', 'يوصل للموظف أول ما مديره يعتمد التقرير', 'مرحباً {{1}}، تم اعتماد تقريرك «{{2}}» ✅ شكراً لجهودك.', '{{1}} اسم الموظف · {{2}} عنوان التقرير'],
-  ['wa_tpl_returned', 'التقرير راجع للتعديل', 'يوصل للموظف لما التقرير يترجع له بملاحظة', 'مرحباً {{1}}، أُعيد تقريرك «{{2}}» للتعديل. ملاحظة المراجِع: {{3}} — يرجى التعديل وإعادة الإرسال.', '{{1}} اسم الموظف · {{2}} عنوان التقرير · {{3}} الملاحظة']];
-const WA_ST = { sent:'اتبعتت', queued:'في الطريق', pending:'في الطريق', failed:'فشلت', error:'خطأ', skipped:'اتلغت' };
-const WA_DT = { not_configured:'إعدادات واتساب ناقصة', no_phone:'مفيش رقم جوال للموظف', no_template:'اسم القالب فاضي' };
+  ['wa_tpl_reminder', 'تذكير يوم الإرسال', 'يصل لمن لم يرفع تقريره قبل نهاية الموعد', 'السلام عليكم {{1}}، نذكّرك برفع تقريرك الأسبوعي على منصة التقارير قبل الساعة {{2}} اليوم. جزاك الله خيراً.', '{{1}} اسم الموظف · {{2}} ساعة نهاية الموعد'],
+  ['wa_tpl_approved', 'تم اعتماد التقرير', 'يصل للموظف فور اعتماد مديره للتقرير', 'مرحباً {{1}}، تم اعتماد تقريرك «{{2}}» ✅ شكراً لجهودك.', '{{1}} اسم الموظف · {{2}} عنوان التقرير'],
+  ['wa_tpl_returned', 'أُعيد التقرير للتعديل', 'يصل للموظف عند إعادة التقرير إليه مع ملاحظة', 'مرحباً {{1}}، أُعيد تقريرك «{{2}}» للتعديل. ملاحظة المراجِع: {{3}} — يرجى التعديل وإعادة الإرسال.', '{{1}} اسم الموظف · {{2}} عنوان التقرير · {{3}} الملاحظة']];
+const WA_ST = { sent:'أُرسلت', queued:'في الطريق', pending:'في الطريق', failed:'فشلت', error:'خطأ', skipped:'أُلغيت' };
+const WA_DT = { not_configured:'إعدادات واتساب ناقصة', no_phone:'لا يوجد رقم جوال للموظف', no_template:'اسم القالب فارغ' };
 const WA_KIND = { reminder:'تذكير', approved:'اعتماد', returned:'إعادة', test:'تجربة', otp:'كود دخول' };
 function waErr(d){
   d = String(d || '');
   if (WA_DT[d]) return WA_DT[d];
-  if (/HATIF_AUTH/.test(d)) return 'بيانات الربط مع هاتف غلط أو اتلغت (معرّف العميل أو السر)';
+  if (/HATIF_AUTH/.test(d)) return 'بيانات الربط مع هاتف غير صحيحة أو أُلغيت (معرّف العميل أو السر)';
   if (/HATIF_NOT_CONFIGURED/.test(d)) return 'بيانات الربط مع هاتف ناقصة';
-  if (/HATIF_NO_CHANNEL/.test(d)) return 'معرّف القناة فاضي';
-  if (/Template:NotFound/.test(d)) return 'القالب مش موجود في هاتف بالاسم ده (أو لسه ماتوافقش عليه)';
-  if (/Template:CannotBeSent|Template:SendFailed|Template:DeletedInMeta/.test(d)) return 'القالب ماينفعش يتبعت — راجع حالته في هاتف';
+  if (/HATIF_NO_CHANNEL/.test(d)) return 'معرّف القناة فارغ';
+  if (/Template:NotFound/.test(d)) return 'القالب غير موجود في هاتف بهذا الاسم (أو لم يُعتمد بعد)';
+  if (/Template:CannotBeSent|Template:SendFailed|Template:DeletedInMeta/.test(d)) return 'لا يمكن إرسال القالب، راجع حالته في هاتف';
   if (/WorkspaceRestricted|HTTP 402/.test(d)) return 'حساب هاتف موقوف مؤقتاً (رصيد أو اشتراك)';
-  if (/InvalidMobileNumberFormat/.test(d)) return 'رقم الجوال مش بالصيغة الصحيحة';
-  if (/ContactBlocked/.test(d)) return 'الرقم ده حاظر رسائل الجمعية';
-  if (/TrialOutboundRestricted/.test(d)) return 'حساب هاتف تجريبي — مايقدرش يبعت لأرقام خارجية';
-  if (/HTTP 404/.test(d)) return 'القناة مش موجودة — راجع معرّف القناة';
-  if (/RateLimit|HTTP 429/.test(d)) return 'رسائل كتير في دقيقة — هتتبعت تاني بعد شوية';
+  if (/InvalidMobileNumberFormat/.test(d)) return 'رقم الجوال ليس بالصيغة الصحيحة';
+  if (/ContactBlocked/.test(d)) return 'هذا الرقم يحظر رسائل الجمعية';
+  if (/TrialOutboundRestricted/.test(d)) return 'حساب هاتف تجريبي ولا يمكنه الإرسال لأرقام خارجية';
+  if (/HTTP 404/.test(d)) return 'القناة غير موجودة، راجع معرّف القناة';
+  if (/RateLimit|HTTP 429/.test(d)) return 'رسائل كثيرة في دقيقة واحدة، وستُعاد المحاولة بعد قليل';
   return d;
 }
 let ST = null;
 /* ---------------- login themes ---------------- */
-const THEMES = [['classic','الكلاسيكي','الشكل الحالي: بطاقة بيضاء على خلفية كحلية'],['desert','ليلة الصحراء','نجوم وهلال وكثبان ذهبية'],['orbit','المدار الذهبي','بوابة في النص وحواليها مدارات'],['arch','بوابة الزخرفة','قوس ذهبي على نقش إسلامي']];
+const THEMES = [['classic','الكلاسيكي','الشكل الحالي: بطاقة بيضاء على خلفية كحلية'],['desert','ليلة الصحراء','نجوم وهلال وكثبان ذهبية'],['orbit','المدار الذهبي','بوابة في المنتصف تحيط بها مدارات'],['arch','بوابة الزخرفة','قوس ذهبي على نقش إسلامي']];
 const previewTheme = (() => { try { const v = new URLSearchParams(location.search).get('preview'); return THEMES.some(t => t[0] === v) ? v : null; } catch (e) { return null; } })();
 function loginTheme(th){
   if (!THEMES.some(t => t[0] === th)) th = 'classic';
@@ -33765,7 +33765,7 @@ $('#thPick').addEventListener('click', async (e) => {
   if (e.target.closest('[data-pv]')) { e.stopPropagation(); return; }
   const b = e.target.closest('[data-th]'); if (!b || b.dataset.th === LTHEME) return;
   const old = LTHEME; LTHEME = b.dataset.th; drawThemePick();
-  try { await rpc('rpt_admin_set_login_theme', T({ p_theme: LTHEME })); ls.set('rpt_theme', LTHEME); toast('اتغيّر شكل صفحة الدخول لـ «' + THEMES.find(t => t[0] === LTHEME)[1] + '»'); }
+  try { await rpc('rpt_admin_set_login_theme', T({ p_theme: LTHEME })); ls.set('rpt_theme', LTHEME); toast('تم تغيير شكل صفحة الدخول إلى «' + THEMES.find(t => t[0] === LTHEME)[1] + '»'); }
   catch (er) { LTHEME = old; drawThemePick(); toast(errText(er), true); }
 });
 function drawWelCfg(){
@@ -33774,21 +33774,21 @@ function drawWelCfg(){
   box.innerHTML = `<div class="wc-grid">
     <div class="wc-col">
       <label class="fld"><span>العنوان</span><input class="inp" id="wTitle" maxlength="140" value="${esc(C.title)}"></label>
-      <label class="fld"><span>جمل الترحيب <small>واحدة في كل سطر — بتظهر واحدة منهم عشوائياً</small></span><textarea class="inp" id="wLines" rows="4">${esc(C.lines.join('\n'))}</textarea></label>
+      <label class="fld"><span>جمل الترحيب <small>جملة في كل سطر، وتظهر إحداها عشوائياً</small></span><textarea class="inp" id="wLines" rows="4">${esc(C.lines.join('\n'))}</textarea></label>
       <label class="fld"><span>الدعوات والعبارات الصغيرة <small>واحدة في كل سطر</small></span><textarea class="inp" id="wWishes" rows="4">${esc(C.wishes.join('\n'))}</textarea></label>
       <label class="fld"><span>نص الزر</span><input class="inp" id="wBtn" maxlength="40" value="${esc(C.button)}"></label>
     </div>
     <div class="wc-col">
-      <div class="fld"><span>السطر الخاص بكل حساب <small>سيبه فاضي عشان يتكتب تلقائياً</small></span>
+      <div class="fld"><span>السطر الخاص بكل حساب <small>اتركه فارغاً ليُكتب تلقائياً</small></span>
         <div class="wc-role"><b>الموظف</b><input class="inp" id="wRe" maxlength="140" value="${esc(C.role_employee)}" placeholder="تلقائي: موعد الإرسال وحالته"></div>
-        <div class="wc-role"><b>مدير القسم</b><input class="inp" id="wRm" maxlength="140" value="${esc(C.role_manager)}" placeholder="تلقائي: تقارير فريقك مستنية متابعتك"></div>
-        <div class="wc-role"><b>المسؤول</b><input class="inp" id="wRa" maxlength="140" value="${esc(C.role_admin)}" placeholder="تلقائي: كل الأقسام والتقارير بين إيديك"></div></div>
+        <div class="wc-role"><b>مدير القسم</b><input class="inp" id="wRm" maxlength="140" value="${esc(C.role_manager)}" placeholder="تلقائي: تقارير فريقك بانتظار متابعتك"></div>
+        <div class="wc-role"><b>المسؤول</b><input class="inp" id="wRa" maxlength="140" value="${esc(C.role_admin)}" placeholder="تلقائي: جميع الأقسام والتقارير بين يديك"></div></div>
       <div class="wc-row">
         <label class="fld"><span>تظهر</span><select class="inp" id="wFreq"><option value="login" ${C.freq !== 'day' ? 'selected' : ''}>مع كل تسجيل دخول</option><option value="day" ${C.freq === 'day' ? 'selected' : ''}>مرة واحدة في اليوم</option></select></label>
-        <label class="fld"><span>تقفل لوحدها بعد</span><div class="wc-sec"><input class="inp" type="number" id="wSecs" min="3" max="30" step="0.5" value="${C.secs}"><em>ثانية</em></div></label>
+        <label class="fld"><span>تُغلق تلقائياً بعد</span><div class="wc-sec"><input class="inp" type="number" id="wSecs" min="3" max="30" step="0.5" value="${C.secs}"><em>ثانية</em></div></label>
       </div>
       <label class="wc-chk"><input type="checkbox" id="wConf" ${C.confetti !== false ? 'checked' : ''}> قصاصات الاحتفال الذهبية</label>
-      <div class="wc-help">تقدر تكتب جوّه أي جملة: <code>{الاسم}</code> <code>{الاسم_الأول}</code> <code>{القسم}</code> <code>{يوم_الإرسال}</code></div>
+      <div class="wc-help">يمكنك استخدام هذه الكلمات داخل أي جملة: <code>{الاسم}</code> <code>{الاسم_الأول}</code> <code>{القسم}</code> <code>{يوم_الإرسال}</code></div>
       <div class="wc-act"><button type="button" class="btn btn-ghost" id="wPrev">👁 معاينة</button><button type="button" class="btn btn-blue" id="wSave">حفظ رسالة الترحيب</button></div>
     </div></div>`;
 }
@@ -33799,13 +33799,13 @@ function readWelCfg(){
     freq: $('#wFreq').value, secs: Math.min(30, Math.max(3, +$('#wSecs').value || 6.5)), confetti: $('#wConf').checked };
 }
 async function saveWelCfg(msg){
-  try { WCFG = await rpc('rpt_admin_set_welcome', T({ p_data: readWelCfg() })); toast(msg || 'اتحفظت رسالة الترحيب'); } catch (e) { toast(errText(e), true); }
+  try { WCFG = await rpc('rpt_admin_set_welcome', T({ p_data: readWelCfg() })); toast(msg || 'تم حفظ رسالة الترحيب'); } catch (e) { toast(errText(e), true); }
 }
 $('#welBox').addEventListener('click', (e) => {
   if (e.target.closest('#wPrev')) welcome(S.user, readWelCfg(), true);
   if (e.target.closest('#wSave')) saveWelCfg();
 });
-$('#wOn').addEventListener('change', () => saveWelCfg($('#wOn').checked ? 'رسالة الترحيب اشتغلت' : 'رسالة الترحيب اتقفلت'));
+$('#wOn').addEventListener('change', () => saveWelCfg($('#wOn').checked ? 'تم تفعيل رسالة الترحيب' : 'تم إيقاف رسالة الترحيب'));
 async function loadThemePick(){ try { const o = await rpc('rpt_login_options', {}); LTHEME = (o && o.theme) || 'classic'; if (o && o.welcome) WCFG = o.welcome; } catch (e) {} drawThemePick(); drawWelCfg(); }
 async function loadSettings(){
   loadThemePick();
@@ -33817,7 +33817,7 @@ function drawSettings(){
   $('#setBody').innerHTML = `<div class="set-grid">
   <div>
     <div class="card"><div class="card-h"><span class="t">📅 موعد رفع التقارير للاعتماد</span></div><div class="card-b">
-      <div class="set-note">الموظف يقدر يجهّز تقريره ويعدّل فيه طول الأسبوع، لكن زر «إرسال للإدارة» بيفتح بس في اليوم والوقت ده. اللي يرسل بعد الموعد التقرير بيوصل عادي ويتعلّم <span class="st late">متأخر</span> ويظهر في الإحصائيات.</div>
+      <div class="set-note">يستطيع الموظف إعداد تقريره وتعديله طوال الأسبوع، ولا يُتاح زر «إرسال للإدارة» إلا في اليوم والوقت المحددين. ومن يرسل بعد الموعد يصل تقريره ويُوسم بـ <span class="st late">متأخر</span> ويظهر في الإحصائيات.</div>
       <div class="set-row" style="margin-top:12px">
         <div class="fld"><label>اليوم</label><select class="inp" id="sDay">${WDAYS.map((d, i) => `<option value="${i}" ${i === x.win_day ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
         <div class="fld"><label>من الساعة</label><input type="time" class="inp" id="sFrom" value="${esc(x.win_from || '08:00')}"></div>
@@ -33828,28 +33828,28 @@ function drawSettings(){
     </div></div>
     <div class="card"><div class="card-h"><span class="t">📱 أرقام جوالات الموظفين</span></div><div class="card-b">
       <div class="cover"><b>${x.phones.with} من ${x.phones.all}</b> موظف عندهم رقم جوال<span class="bar"><i style="width:${cov}%;background:${cov >= 100 ? '#1e8a5a' : '#b8963a'}"></i></span><b>${cov}%</b></div>
-      <div class="set-note">التنبيهات بتوصل بس للي عنده رقم. الأرقام بتتضاف من صفحة «الموظفون والأقسام» (عمود الجوال). اكتب الرقم بأي شكل: 05xxxxxxxx أو 9665xxxxxxxx.</div>
+      <div class="set-note">تصل التنبيهات فقط لمن لديه رقم مسجّل. تُضاف الأرقام من صفحة «الموظفون والأقسام» (عمود الجوال)، ويمكن كتابة الرقم بأي صيغة: 05xxxxxxxx أو 9665xxxxxxxx.</div>
       <button class="btn btn-ghost btn-sm" data-goadmin style="margin-top:8px">👥 فتح الموظفون والأقسام</button>
     </div></div>
     <div class="card"><div class="card-h"><span class="t">🧾 سجل رسائل واتساب</span><button class="btn btn-ghost btn-sm" id="sLogR">↻ تحديث</button></div><div class="card-b tblw">
       ${x.log.length ? `<table class="tbl" style="min-width:520px"><thead><tr><th>الوقت</th><th>الموظف</th><th>النوع</th><th>الحالة</th></tr></thead><tbody>${x.log.map(l => `<tr><td class="muted">${esc(fmtDT(l.at))}</td><td><b>${esc(l.name || '—')}</b><div class="muted" dir="ltr" style="text-align:right">${esc(l.phone || '')}</div></td><td>${WA_KIND[l.kind] || esc(l.kind)}</td>
-        <td><span class="pill ${esc(l.status)}">${WA_ST[l.status] || esc(l.status)}</span>${l.detail ? `<div class="muted" style="font-size:11.5px;max-width:240px">${esc(waErr(l.detail))}</div>` : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">لسه مفيش رسائل</div>'}
+        <td><span class="pill ${esc(l.status)}">${WA_ST[l.status] || esc(l.status)}</span>${l.detail ? `<div class="muted" style="font-size:11.5px;max-width:240px">${esc(waErr(l.detail))}</div>` : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">لا توجد رسائل بعد</div>'}
     </div></div>
   </div>
   <div>
     <div class="card"><div class="card-h"><span class="t">💬 تنبيهات واتساب</span><label class="sw" title="تشغيل/إيقاف التنبيهات"><input type="checkbox" id="sWaOn" ${x.wa_enabled ? 'checked' : ''}><span></span></label></div><div class="card-b">
-      <div class="set-note">المنصة بتبعت تلقائياً: <b>تذكير يوم الإرسال</b> للموظف اللي لسه مارفعش، و<b>إشعار للموظف</b> لما تقريره يتعتمد أو يترجع. الرسائل بتطلع من السيرفر، وبيانات الربط محفوظة في قاعدة البيانات ومش بتظهر لأي حد.</div>
+      <div class="set-note">ترسل المنصة تلقائياً: <b>تذكير يوم الإرسال</b> للموظف الذي لم يرفع تقريره بعد، و<b>إشعار للموظف</b> عند اعتماد تقريره أو إعادته. تُرسل الرسائل من الخادم، وبيانات الربط محفوظة في قاعدة البيانات ولا تظهر لأحد.</div>
       <div class="fld" style="margin-top:10px"><label>مزوّد الخدمة</label><div class="seg" id="sProv"><button type="button" data-p="hatif" class="${x.wa_provider === 'hatif' ? 'on' : ''}">هاتف Hatif</button><button type="button" data-p="meta" class="${x.wa_provider === 'meta' ? 'on' : ''}">Meta مباشر</button></div></div>
       <div id="pvHatif" class="${x.wa_provider === 'hatif' ? '' : 'hidden'}">
-        <div class="cover" style="margin:4px 0 8px">${x.hatif_connected ? '<span class="pill sent">✓ متصل بهاتف</span>' : x.hatif_has_secret ? '<span class="pill skipped">محفوظ — لسه ماتجرّبش الربط</span>' : '<span class="pill queued">غير مربوط</span>'}</div>
-        <details class="guide" style="margin:6px 0 10px" ${x.hatif_has_secret ? '' : 'open'}><summary>إزاي أجيب البيانات من هاتف؟</summary><ol>
+        <div class="cover" style="margin:4px 0 8px">${x.hatif_connected ? '<span class="pill sent">✓ متصل بهاتف</span>' : x.hatif_has_secret ? '<span class="pill skipped">محفوظ — لم يُختبر الربط بعد</span>' : '<span class="pill queued">غير مربوط</span>'}</div>
+        <details class="guide" style="margin:6px 0 10px" ${x.hatif_has_secret ? '' : 'open'}><summary>كيف أحصل على البيانات من هاتف؟</summary><ol>
           <li>ادخل لوحة <b>هاتف</b> ← <b>الإعدادات ← ربط API</b>.</li>
-          <li>من «بيانات اعتماد API» اضغط <b>إنشاء معرف العميل والسر</b> وانسخهم هنا. ⚠ إنشاء بيانات جديدة بيوقّف القديمة فوراً — لو مستخدمينها في نظام تاني حدّثوه.</li>
-          <li>انسخ <b>معرّف القناة</b> اللي تحت اسم «جمعية الدعوة والإرشاد بالراكة»، أو اضغط «اختبار الربط» هنا ونختارها.</li>
-          <li>من <b>القوالب</b> في هاتف اعمل القوالب الـ3 اللي تحت بنفس الاسم والنص (اللغة: العربية، الفئة: Utility) واستنى موافقة واتساب.</li>
-          <li>فعّل الزر فوق واحفظ، وجرّب رسالة.</li></ol></details>
+          <li>من «بيانات اعتماد API» اضغط <b>إنشاء معرف العميل والسر</b> وانسخهم هنا. ⚠ إنشاء بيانات جديدة يوقف البيانات القديمة فوراً، فإن كانت مستخدمة في نظام آخر فيجب تحديثه.</li>
+          <li>انسخ <b>معرّف القناة</b> المدرج باسم «جمعية الدعوة والإرشاد بالراكة»، أو اضغط «اختبار الربط» هنا لاختيارها.</li>
+          <li>من <b>القوالب</b> أنشئ في هاتف القوالب الثلاثة أدناه بالاسم والنص نفسيهما (اللغة: العربية، الفئة: Utility) ثم انتظر موافقة واتساب.</li>
+          <li>فعّل الزر في الأعلى واحفظ، ثم جرّب إرسال رسالة.</li></ol></details>
         <div class="fld"><label>معرّف العميل — Client ID</label><input class="inp" id="hCid" dir="ltr" autocomplete="off" value="${esc(x.hatif_client_id || '')}"></div>
-        <div class="fld"><label>السر — Client Secret</label><div class="tok"><input class="inp" id="hSec" type="password" autocomplete="off" placeholder="${x.hatif_has_secret ? 'محفوظ ••••' + esc(x.hatif_secret_tail) + ' — اكتب سر جديد لو اتغيّر' : 'الصق السر هنا'}">${x.hatif_has_secret ? '<button class="btn btn-ghost btn-sm" id="hDel" title="حذف بيانات الربط">🗑</button>' : ''}</div></div>
+        <div class="fld"><label>السر — Client Secret</label><div class="tok"><input class="inp" id="hSec" type="password" autocomplete="off" placeholder="${x.hatif_has_secret ? 'محفوظ ••••' + esc(x.hatif_secret_tail) + ' — اكتب سراً جديداً إذا تغيّر' : 'الصق السر هنا'}">${x.hatif_has_secret ? '<button class="btn btn-ghost btn-sm" id="hDel" title="حذف بيانات الربط">🗑</button>' : ''}</div></div>
         <div class="fld"><label>معرّف القناة — Channel ID</label><div class="tok"><input class="inp" id="hCh" dir="ltr" autocomplete="off" value="${esc(x.hatif_channel_id || '')}" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"><button class="btn btn-ghost btn-sm" id="hTest">🔌 اختبار الربط</button></div><div id="hChList"></div></div>
       </div>
       <div id="pvMeta" class="${x.wa_provider === 'meta' ? '' : 'hidden'}">
@@ -33857,26 +33857,26 @@ function drawSettings(){
           <div class="fld"><label>Phone number ID</label><input class="inp" id="sPid" dir="ltr" inputmode="numeric" value="${esc(x.wa_phone_id || '')}" placeholder="123456789012345"></div>
           <div class="fld"><label>إصدار الـAPI</label><input class="inp" id="sVer" dir="ltr" value="${esc(x.wa_version || 'v21.0')}"></div>
         </div>
-        <div class="fld"><label>Access token</label><div class="tok"><input class="inp" id="sTok" type="password" autocomplete="off" placeholder="${x.has_token ? 'محفوظ ••••' + esc(x.token_tail) + ' — اكتب توكن جديد لو عاوز تغيّره' : 'الصق التوكن هنا'}">${x.has_token ? '<button class="btn btn-ghost btn-sm" id="sTokDel" title="حذف التوكن المحفوظ">🗑</button>' : ''}</div></div>
+        <div class="fld"><label>Access token</label><div class="tok"><input class="inp" id="sTok" type="password" autocomplete="off" placeholder="${x.has_token ? 'محفوظ ••••' + esc(x.token_tail) + ' — اكتب توكناً جديداً إذا أردت تغييره' : 'الصق التوكن هنا'}">${x.has_token ? '<button class="btn btn-ghost btn-sm" id="sTokDel" title="حذف التوكن المحفوظ">🗑</button>' : ''}</div></div>
       </div>
       <div class="set-row" style="grid-template-columns:1fr 1fr">
         <div class="fld"><label>كود لغة القوالب</label><input class="inp" id="sLang" dir="ltr" value="${esc(x.wa_lang || 'ar')}"></div>
         <div class="fld"><label>التذكير قبل نهاية الموعد بـ (دقيقة)</label><input type="number" class="inp" id="sRem" min="10" max="600" step="10" value="${x.wa_remind_min}"></div>
       </div>
-      <div class="set-sec">قوالب الرسائل (لازم تتعمل بنفس الأسماء في ${x.wa_provider === 'hatif' ? 'هاتف' : 'Meta'})</div>
+      <div class="set-sec">قوالب الرسائل (يجب إنشاؤها بالأسماء نفسها في ${x.wa_provider === 'hatif' ? 'هاتف' : 'Meta'})</div>
       <div class="tplbox" style="border-color:#bfe3d0;background:#f4fbf7"><div class="hd"><b>🔐 كود الدخول بواتساب</b><label class="sw" title="تشغيل/إيقاف الدخول بواتساب"><input type="checkbox" id="sOtpOn" ${x.otp_enabled ? 'checked' : ''}><span></span></label><input class="inp" data-tpl="wa_tpl_otp" value="${esc(x.wa_tpl_otp || '')}" style="width:150px"></div>
-        <div class="set-note">لما الموظف ينسى كوده يكتب رقم جواله في صفحة الدخول ويوصله كود مؤقت (10 دقائق) على واتساب. كوده الأصلي بيفضل زي ما هو.<br>
-        اعمل القالب في هاتف من نوع <b>مصادقة (Authentication)</b> وفعّل زر <b>«نسخ الرمز»</b> — واتساب بيكتب نص الرسالة بنفسه («… هو رمز التحقق الخاص بك»)، والمنصة بتبعت الكود بس.</div></div>
+        <div class="set-note">إذا نسي الموظف كوده يكتب رقم جواله في صفحة الدخول فيصله رمز مؤقت (صالح 10 دقائق) عبر واتساب، ويبقى كوده الأصلي دون تغيير.<br>
+        أنشئ القالب في هاتف من نوع <b>مصادقة (Authentication)</b> وفعّل زر <b>«نسخ الرمز»</b> — يكتب واتساب نص الرسالة بنفسه («… هو رمز التحقق الخاص بك»)، وترسل المنصة الرمز فقط.</div></div>
       ${WA_TPLS.map(([k, t, d, body, vars]) => `<div class="tplbox"><div class="hd"><b>${t}</b><input class="inp" data-tpl="${k}" value="${esc(x[k] || '')}" style="width:170px"></div>
         <div class="set-note" style="margin-bottom:6px">${d}</div><div class="body">${esc(body)}</div><div class="hd" style="margin:6px 0 0"><span class="set-note" style="flex:1">${vars}</span><button class="btn btn-ghost btn-sm" data-copy="${esc(body)}">نسخ النص</button></div></div>`).join('')}
       <button class="btn btn-blue" id="sSaveWa">حفظ إعدادات واتساب</button>
       <div class="set-sec">رسالة تجريبية</div>
-      <div class="set-note">${me ? `هتوصل على جوالك <span dir="ltr">${esc(me)}</span> بالقالب اللي تختاره (لازم يكون اتوافق عليه). احفظ الإعدادات الأول.` : '⚠ ضيف رقم جوالك الأول في «الموظفون والأقسام» عشان توصلك الرسالة التجريبية.'}</div>
+      <div class="set-note">${me ? `ستصل إلى جوالك <span dir="ltr">${esc(me)}</span> بالقالب الذي تختاره (يجب أن يكون معتمداً). احفظ الإعدادات أولاً.` : '⚠ أضف رقم جوالك أولاً في «الموظفون والأقسام» لتصلك الرسالة التجريبية.'}</div>
       <div class="tok" style="margin-top:8px">${x.wa_provider === 'hatif' ? `<select class="inp" id="sTestTpl">${[...WA_TPLS, ['wa_tpl_otp', 'كود الدخول']].map(([k, t]) => `<option value="${esc(x[k] || '')}">${t} — ${esc(x[k] || '')}</option>`).join('')}</select>` : '<input class="inp" id="sTestTpl" value="hello_world">'}<button class="btn btn-gold" id="sTest" ${me ? '' : 'disabled'}>إرسال تجربة</button></div>
       <div id="sTestRes"></div>
     </div></div>
   </div></div>`;
-  const winTxt = () => { $('#sWinTxt').innerHTML = `الإرسال هيكون كل <b>${WDAYS[+$('#sDay').value]}</b> من <b>${fmt12($('#sFrom').value)}</b> إلى <b>${fmt12($('#sTo').value)}</b> بتوقيت السعودية.`; };
+  const winTxt = () => { $('#sWinTxt').innerHTML = `يكون الإرسال كل <b>${WDAYS[+$('#sDay').value]}</b> من <b>${fmt12($('#sFrom').value)}</b> إلى <b>${fmt12($('#sTo').value)}</b> بتوقيت السعودية.`; };
   winTxt(); ['#sDay','#sFrom','#sTo'].forEach(q => $(q).addEventListener('input', winTxt));
 }
 async function saveSettings(data, msg){
@@ -33888,9 +33888,9 @@ $('#setBody').addEventListener('change', async (e) => {
   const id = e.target.id; if (id !== 'sWaOn' && id !== 'sOtpOn') return;
   const on = e.target.checked, key = id === 'sWaOn' ? 'wa_enabled' : 'otp_enabled';
   if (id === 'sWaOn' && on && !(ST.wa_provider === 'hatif' ? (ST.hatif_client_id && ST.hatif_has_secret && ST.hatif_channel_id) : (ST.wa_phone_id && ST.has_token))) {
-    e.target.checked = false; return toast('احفظ بيانات الربط الأول، وبعدين شغّل التنبيهات', true); }
+    e.target.checked = false; return toast('احفظ بيانات الربط أولاً، ثم فعّل التنبيهات', true); }
   try { ST = await rpc('rpt_admin_save_settings', T({ p_data: { [key]: on } }));
-    toast(id === 'sWaOn' ? (on ? '✓ تنبيهات واتساب اتشغّلت — والدخول بواتساب ظهر في صفحة الدخول' : 'تنبيهات واتساب اتقفلت') : (on ? '✓ الدخول بكود واتساب اتشغّل' : 'الدخول بكود واتساب اتقفل'));
+    toast(id === 'sWaOn' ? (on ? '✓ تم تفعيل تنبيهات واتساب، وأصبح الدخول عبر واتساب متاحاً في صفحة الدخول' : 'تم إيقاف تنبيهات واتساب') : (on ? '✓ تم تفعيل الدخول برمز واتساب' : 'تم إيقاف الدخول برمز واتساب'));
   } catch (er) { e.target.checked = !on; toast(errText(er), true); }
 });
 $('#setBody').addEventListener('click', async (e) => {
@@ -33901,27 +33901,27 @@ $('#setBody').addEventListener('click', async (e) => {
     const d = { wa_enabled: $('#sWaOn').checked, otp_enabled: $('#sOtpOn').checked, wa_provider: prov, wa_lang: $('#sLang').value.trim(), wa_remind_min: +$('#sRem').value || 60 };
     $$('[data-tpl]').forEach(i => d[i.dataset.tpl] = i.value.trim());
     if (prov === 'hatif') { d.hatif_client_id = $('#hCid').value.trim(); d.hatif_channel_id = $('#hCh').value.trim(); const sc = $('#hSec').value.trim(); if (sc) d.hatif_client_secret = sc;
-      if (d.wa_enabled && (!d.hatif_client_id || !d.hatif_channel_id || (!sc && !ST.hatif_has_secret))) return toast('عشان تفعّل التنبيهات حط معرّف العميل والسر ومعرّف القناة', true); }
+      if (d.wa_enabled && (!d.hatif_client_id || !d.hatif_channel_id || (!sc && !ST.hatif_has_secret))) return toast('لتفعيل التنبيهات أدخل معرّف العميل والسر ومعرّف القناة', true); }
     else { d.wa_phone_id = toLatin($('#sPid').value).trim(); d.wa_version = $('#sVer').value.trim(); const tk = $('#sTok').value.trim(); if (tk) d.wa_token = tk;
-      if (d.wa_enabled && (!d.wa_phone_id || (!tk && !ST.has_token))) return toast('عشان تفعّل التنبيهات حط Phone number ID والـAccess token', true); }
+      if (d.wa_enabled && (!d.wa_phone_id || (!tk && !ST.has_token))) return toast('لتفعيل التنبيهات أدخل Phone number ID والـAccess token', true); }
     return saveSettings(d, 'تم حفظ إعدادات واتساب ✓'); }
-  if (t.id === 'hDel') { if (!await askConfirm('حذف بيانات الربط مع هاتف؟ التنبيهات هتقف لحد ما تحط بيانات جديدة.')) return; return saveSettings({ hatif_clear: true, wa_enabled: false }, 'تم حذف بيانات الربط'); }
+  if (t.id === 'hDel') { if (!await askConfirm('حذف بيانات الربط مع هاتف؟ ستتوقف التنبيهات حتى تضيف بيانات جديدة.')) return; return saveSettings({ hatif_clear: true, wa_enabled: false }, 'تم حذف بيانات الربط'); }
   if (t.id === 'hTest') {
     const d = { wa_provider: 'hatif', hatif_client_id: $('#hCid').value.trim(), hatif_channel_id: $('#hCh').value.trim() }; const sc = $('#hSec').value.trim(); if (sc) d.hatif_client_secret = sc;
-    if (!d.hatif_client_id || (!sc && !ST.hatif_has_secret)) return toast('حط معرّف العميل والسر الأول', true);
+    if (!d.hatif_client_id || (!sc && !ST.hatif_has_secret)) return toast('أدخل معرّف العميل والسر أولاً', true);
     try { busy(true, 'جارٍ الاتصال بهاتف…'); ST = await rpc('rpt_admin_save_settings', T({ p_data: d })); const r = await rpc('rpt_admin_hatif_channels', T()); busy(false);
       const box = $('#hChList');
       if (!r.ok) { box.innerHTML = `<div class="win-hint late">❌ ${esc(waErr(r.error))}</div>`; return; }
       $('.cover', $('#pvHatif')).innerHTML = '<span class="pill sent">✓ متصل بهاتف</span>';
-      box.innerHTML = `<div class="win-hint open">✓ الربط شغال. ${r.channels.length ? 'اختار القناة:' : 'مفيش قنوات واتساب في الحساب ده.'}</div>` + r.channels.map(c => `<button type="button" class="tplbox" data-ch="${esc(c.id)}" style="display:block;width:100%;text-align:right;cursor:pointer;margin:6px 0 0">
+      box.innerHTML = `<div class="win-hint open">✓ الربط يعمل بنجاح. ${r.channels.length ? 'اختر القناة:' : 'لا توجد قنوات واتساب في هذا الحساب.'}</div>` + r.channels.map(c => `<button type="button" class="tplbox" data-ch="${esc(c.id)}" style="display:block;width:100%;text-align:right;cursor:pointer;margin:6px 0 0">
         <b style="color:var(--blue)">${esc(c.name || 'قناة واتساب')}</b> <span dir="ltr" class="set-note">${esc(c.phone || '')}</span>${c.test ? ' <span class="pill skipped">تجريبية</span>' : ''}${c.templates === false ? ' <span class="pill failed">القوالب غير متاحة</span>' : ''}
         <div class="set-note" dir="ltr" style="text-align:right">${esc(c.id)}</div></button>`).join('');
     } catch (er) { busy(false); toast(errText(er), true); } return; }
-  if (t.dataset.ch) { $('#hCh').value = t.dataset.ch; $$('[data-ch]').forEach(b => b.style.borderColor = b === t ? 'var(--blue)' : ''); toast('اتختارت القناة — اضغط «حفظ إعدادات واتساب»'); return; }
-  if (t.id === 'sTokDel') { if (!await askConfirm('حذف التوكن المحفوظ؟ التنبيهات هتقف لحد ما تحط توكن جديد.')) return; return saveSettings({ wa_clear_token: true, wa_enabled: false }, 'تم حذف التوكن'); }
+  if (t.dataset.ch) { $('#hCh').value = t.dataset.ch; $$('[data-ch]').forEach(b => b.style.borderColor = b === t ? 'var(--blue)' : ''); toast('تم اختيار القناة — اضغط «حفظ إعدادات واتساب»'); return; }
+  if (t.id === 'sTokDel') { if (!await askConfirm('حذف التوكن المحفوظ؟ ستتوقف التنبيهات حتى تضيف توكناً جديداً.')) return; return saveSettings({ wa_clear_token: true, wa_enabled: false }, 'تم حذف التوكن'); }
   if (t.id === 'sTest') { try { busy(true, 'جارٍ الإرسال…'); const r = await rpc('rpt_admin_wa_test', T({ p_template: $('#sTestTpl').value.trim(), p_lang: '' })); busy(false);
       const ok = r.status === 'sent' || r.status === 'queued';
-      $('#sTestRes').innerHTML = `<div class="win-hint ${ok ? 'open' : 'late'}">${ok ? '✓ اتبعتت — شوف جوالك' : '❌ ماتبعتتش: ' + esc(waErr(r.detail))}</div>`;
+      $('#sTestRes').innerHTML = `<div class="win-hint ${ok ? 'open' : 'late'}">${ok ? '✓ تم الإرسال — تحقّق من جوالك' : '❌ لم تُرسل: ' + esc(waErr(r.detail))}</div>`;
       setTimeout(async () => { try { ST = await rpc('rpt_admin_settings', T()); const keep = $('#sTestRes').innerHTML; drawSettings(); $('#sTestRes').innerHTML = keep; } catch (e) {} }, ok ? 3000 : 300); } catch (er) { busy(false); toast(errText(er), true); } return; }
   if (t.id === 'sLogR') return loadSettings();
   if (t.dataset.goadmin !== undefined) return go('admin');
@@ -34140,7 +34140,7 @@ function cvDraw(){
   bn.innerHTML = CV.status === 'submitted' ? `<div class="banner submitted"><b>تم إرسال التقرير ✓</b> — بانتظار اعتماد الإدارة.</div>`
     : CV.status === 'approved' ? `<div class="banner approved"><b>تم اعتماد التقرير ✓</b> — ${esc(CV.reviewer_name || '')}</div>`
     : CV.status === 'returned' ? `<div class="banner returned"><b>أُعيد التقرير للتعديل</b><div class="note">${esc(CV.review_note || '')}</div></div>`
-    : (!CV.sections.length ? `<div class="banner smart"><b>✏️ اكتب على الورقة مباشرة.</b> اكتب العنوان فوق، ثم اضغط «+ إضافة قسم جديد» واختار جدول أو نقاط أو فقرة. استخدم شريط الأدوات للتنسيق، و🎤 للإملاء بالصوت.</div>` : '');
+    : (!CV.sections.length ? `<div class="banner smart"><b>✏️ اكتب على الورقة مباشرة.</b> اكتب العنوان في الأعلى، ثم اضغط «+ إضافة قسم جديد» واختر جدولاً أو نقاطاً أو فقرة. استخدم شريط الأدوات للتنسيق، و🎤 للإملاء بالصوت.</div>` : '');
   cvPaintSheet(); paintWin();
 }
 function cvCollect(){
@@ -34173,20 +34173,20 @@ function sectionWizard(){
   const sugg = ['الإنجازات', 'الأعمال المنفذة', 'الأعمال المخطط لها للأسبوع القادم', 'البرامج والأنشطة', 'التحديات', 'التوصيات', 'ملاحظات'];
   const m = document.createElement('div'); m.className = 'modal';
   const st = { step:1, title:'', kind:'', rows:5, cols:3, names:['البند','العدد','ملاحظات'], num:true, checks:false, daily:true, notes:false };
-  const prevHTML = () => tableHTML(Math.min(st.rows, 3), st.cols, st.names, st.num, st.checks) + (st.rows > 3 ? `<div class="muted">… و${st.rows - 3} صفوف كمان</div>` : '');
-  const trPrev = () => trackHTML(Math.min(st.rows, 3), st.daily, st.notes) + (st.rows > 3 ? `<div class="muted">… و${st.rows - 3} بنود كمان</div>` : '');
+  const prevHTML = () => tableHTML(Math.min(st.rows, 3), st.cols, st.names, st.num, st.checks) + (st.rows > 3 ? `<div class="muted">… و${st.rows - 3} صفوف إضافية</div>` : '');
+  const trPrev = () => trackHTML(Math.min(st.rows, 3), st.daily, st.notes) + (st.rows > 3 ? `<div class="muted">… و${st.rows - 3} بنود إضافية</div>` : '');
   const drawPrev = () => { const p = $('#wzPrev', m); if (p) p.innerHTML = st.kind === 'track' ? trPrev() : prevHTML(); };
   const draw = () => {
     let h = `<div class="box wide wiz"><div class="wiz-steps">${[1,2,3].map(i => `<span class="${st.step >= i ? 'on' : ''}">${i}</span>`).join('<i></i>')}</div>`;
     if (st.step === 1) h += `<h3>عنوان القسم</h3><div class="mw"><input class="inp big" id="wzT" value="${esc(st.title)}" placeholder="مثال: الإنجازات"></div>
       <div class="sugg">${sugg.map(x => `<button type="button" class="chip" data-sg="${esc(x)}">${esc(x)}</button>`).join('')}</div>
       <div class="wiz-nav"><button class="btn btn-ghost" data-w="cancel">إلغاء</button><button class="btn btn-blue" data-w="next">التالي ←</button></div>`;
-    if (st.step === 2) h += `<h3>«${esc(st.title)}» يكون على شكل إيه؟</h3><div class="kinds">
+    if (st.step === 2) h += `<h3>«${esc(st.title)}» ما شكله؟</h3><div class="kinds">
         <button type="button" class="kind hot" data-k="track"><b>📊</b><span>متابعة أرقام</span><small>مستهدف ومنفذ ونسبة</small></button>
         <button type="button" class="kind" data-k="table"><b>▦</b><span>جدول</span><small>صفوف وأعمدة</small></button>
         <button type="button" class="kind" data-k="ul"><b>•</b><span>نقاط</span><small>بنود تحت بعض</small></button>
         <button type="button" class="kind" data-k="ol"><b>1.</b><span>نقاط مرقّمة</span><small>بنود بأرقام</small></button>
-        <button type="button" class="kind" data-k="p"><b>¶</b><span>فقرة</span><small>كلام عادي</small></button></div>
+        <button type="button" class="kind" data-k="p"><b>¶</b><span>فقرة</span><small>نص عادي</small></button></div>
       <div class="wiz-nav"><button class="btn btn-ghost" data-w="back">→ رجوع</button></div>`;
     if (st.step === 3) h += `<h3>شكل الجدول</h3><div class="row2">
         <div class="fld"><label>عدد الصفوف</label><div class="stepper"><button type="button" data-n="rows" data-d="-1">−</button><b>${st.rows}</b><button type="button" data-n="rows" data-d="1">+</button></div></div>
@@ -34197,13 +34197,13 @@ function sectionWizard(){
       <div class="wiz-prev" id="wzPrev">${prevHTML()}</div>
       <div class="wiz-nav"><button class="btn btn-ghost" data-w="back">→ رجوع</button><button class="btn btn-ok" data-w="done">✓ أضف الجدول للورقة</button></div>`;
     if (st.step === 4) h += `<h3>متابعة «${esc(st.title)}»</h3>
-      <div class="fld"><label>كام بند؟</label><div class="stepper"><button type="button" data-n="rows" data-d="-1">−</button><b>${st.rows}</b><button type="button" data-n="rows" data-d="1">+</button></div></div>
-      <div class="fld"><label>بتسجّل الأرقام إمتى؟</label><div class="seg2">
-        <button type="button" data-dl="1" class="${st.daily ? 'on' : ''}"><b>كل يوم</b><small>خانة لكل يوم من الأحد للخميس، والمنفذ يتجمع لوحده</small></button>
-        <button type="button" data-dl="0" class="${st.daily ? '' : 'on'}"><b>مرة واحدة</b><small>تكتب المنفذ في آخر الأسبوع</small></button></div></div>
+      <div class="fld"><label>كم عدد البنود؟</label><div class="stepper"><button type="button" data-n="rows" data-d="-1">−</button><b>${st.rows}</b><button type="button" data-n="rows" data-d="1">+</button></div></div>
+      <div class="fld"><label>متى تُسجَّل الأرقام؟</label><div class="seg2">
+        <button type="button" data-dl="1" class="${st.daily ? 'on' : ''}"><b>كل يوم</b><small>خانة لكل يوم من الأحد إلى الخميس، ويُجمع المنفذ تلقائياً</small></button>
+        <button type="button" data-dl="0" class="${st.daily ? '' : 'on'}"><b>مرة واحدة</b><small>يُكتب المنفذ في نهاية الأسبوع</small></button></div></div>
       <label class="opt-l"><input type="checkbox" id="wzNotes" ${st.notes ? 'checked' : ''}> عمود ملاحظات</label>
       <div class="wiz-prev" id="wzPrev">${trPrev()}</div>
-      <div class="muted small">النسبة بتتحسب لكل بند لوحده (المنفذ ÷ المستهدف)، و«نسبة الإنجاز الكلية» بتظهر في آخر الجدول.</div>
+      <div class="muted small">تُحسب النسبة لكل بند على حدة (المنفذ ÷ المستهدف)، وتظهر «نسبة الإنجاز الكلية» في آخر الجدول.</div>
       <div class="wiz-nav"><button class="btn btn-ghost" data-w="back">→ رجوع</button><button class="btn btn-ok" data-w="done">✓ أضف الجدول للورقة</button></div>`;
     m.innerHTML = h + '</div>';
     if (st.step === 1) { const i = $('#wzT', m); i.focus(); i.select(); if (SR) { const b = document.createElement('button'); b.type = 'button'; b.className = 'mic'; b.innerHTML = '🎤'; i.parentElement.appendChild(b); b.onclick = () => recBtn === b ? stopMic() : startMic(i, b); } }
@@ -34243,21 +34243,21 @@ function renumber(tb){ $$('tr', tb).forEach((tr, i) => { const c = tr.querySelec
 
 /* ---------- toolbar ---------- */
 function tableOp(op){
-  const c = selCell(); if (!c) { toast('اضغط جوه الجدول الأول', true); return; }
+  const c = selCell(); if (!c) { toast('اضغط داخل الجدول أولاً', true); return; }
   const tr = c.parentElement, table = c.closest('table'), idx = [...tr.children].indexOf(c), tb = table.tBodies[0];
   const heads = [...table.tHead.rows[0].cells];
   if (op === 'rowAdd') { const nr = document.createElement('tr'); heads.forEach(h => { const td = document.createElement('td'); if (h.dataset.type === 'num') td.className = 'num'; else if (h.dataset.type === 'check') td.className = 'ck'; else td.innerHTML = '<br>'; nr.appendChild(td); });
     if (tr.parentElement.tagName === 'THEAD') tb.prepend(nr); else if (tr.parentElement.tagName === 'TFOOT') tb.append(nr); else tr.after(nr); renumber(tb); cvCalc(table); placeCaret(nr.querySelector('td:not(.num):not(.ck):not(.rs)') || nr.cells[0]); }
-  if (op === 'rowDel') { if (tr.parentElement.tagName === 'THEAD') return toast('مينفعش تحذف صف العناوين', true); if (tr.parentElement.tagName === 'TFOOT') return toast('السطر ده بيتحسب تلقائياً', true); if (tb.rows.length === 1) return toast('الجدول لازم يكون فيه صف واحد على الأقل', true); const nx = tr.nextElementSibling || tr.previousElementSibling; tr.remove(); renumber(tb); if (nx) placeCaret(nx.cells[Math.min(idx, nx.cells.length - 1)]); }
+  if (op === 'rowDel') { if (tr.parentElement.tagName === 'THEAD') return toast('لا يمكن حذف صف العناوين', true); if (tr.parentElement.tagName === 'TFOOT') return toast('يُحسب هذا السطر تلقائياً', true); if (tb.rows.length === 1) return toast('يجب أن يحتوي الجدول على صف واحد على الأقل', true); const nx = tr.nextElementSibling || tr.previousElementSibling; tr.remove(); renumber(tb); if (nx) placeCaret(nx.cells[Math.min(idx, nx.cells.length - 1)]); }
   if (op === 'colAdd') { [...table.rows].forEach(row => { const ref = row.cells[idx]; if (!ref) return; const n = document.createElement(ref.tagName); if (ref.tagName === 'TH') n.textContent = 'عمود جديد'; else n.innerHTML = '<br>'; ref.after(n); }); placeCaret(table.tHead.rows[0].cells[idx + 1]); }
-  if (op === 'colDel') { if (heads.length === 1) return toast('الجدول لازم يكون فيه عمود واحد على الأقل', true); [...table.rows].forEach(row => row.cells[idx] && row.cells[idx].remove()); }
+  if (op === 'colDel') { if (heads.length === 1) return toast('يجب أن يحتوي الجدول على عمود واحد على الأقل', true); [...table.rows].forEach(row => row.cells[idx] && row.cells[idx].remove()); }
   cvCalc(table); cvChanged();
 }
 function tbExec(cmd, val){
   if (cvLocked()) return;
   if (cmd === 'mic') return cvMic();
   if (cmd.startsWith('t:')) return tableOp(cmd.slice(2));
-  if (!inSheet()) { toast('اضغط جوه الورقة في المكان اللي عايز تعدّله', true); return; }
+  if (!inSheet()) { toast('اضغط داخل الورقة في الموضع الذي تريد تعديله', true); return; }
   if (cmd === 'check') { const c = selCell(); if (c) { c.classList.add('ck'); c.textContent = c.textContent.trim() === '✓' ? '' : '✓'; cvChanged(); return; } document.execCommand('insertText', false, '✓'); return; }
   document.execCommand('styleWithCSS', false, true);
   document.execCommand(cmd, false, val);
@@ -34278,15 +34278,15 @@ function cvMic(){
   if (!SR) return toast('الإملاء بالصوت غير متاح في هذا المتصفح — جرّب Chrome', true);
   const b = $('#tbMic');
   if (rec && recBtn === b) { stopMic(); return; }
-  if (!inSheet()) { toast('اضغط في المكان اللي عايز تكتب فيه الأول', true); return; }
+  if (!inSheet()) { toast('اضغط أولاً في الموضع الذي تريد الكتابة فيه', true); return; }
   stopMic(); cvRange = getSelection().getRangeAt(0).cloneRange();
   const r = new SR(); r.lang = 'ar-SA'; r.interimResults = false; r.continuous = true;
   r.onresult = (e) => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) {
       const s = getSelection(); s.removeAllRanges(); s.addRange(cvRange); document.execCommand('insertText', false, e.results[i][0].transcript.trim() + ' ');
       cvRange = s.getRangeAt(0).cloneRange(); cvChanged(); } };
-  r.onerror = (e) => toast(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'اسمح للمتصفح باستخدام الميكروفون' : e.error === 'no-speech' ? 'مسمعتش صوت — جرّب تاني' : 'تعذّر الإملاء', true);
+  r.onerror = (e) => toast(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'اسمح للمتصفح باستخدام الميكروفون' : e.error === 'no-speech' ? 'لم يُلتقط أي صوت، حاول مرة أخرى' : 'تعذّر الإملاء', true);
   r.onend = () => { b.classList.remove('on'); if (rec === r) { rec = null; recBtn = null; } };
-  rec = r; recBtn = b; b.classList.add('on'); try { r.start(); toast('🎤 اتكلم… واضغط «إملاء» تاني لما تخلص'); } catch(e){ b.classList.remove('on'); }
+  rec = r; recBtn = b; b.classList.add('on'); try { r.start(); toast('🎤 تحدّث… ثم اضغط «إملاء» مرة أخرى عند الانتهاء'); } catch(e){ b.classList.remove('on'); }
 }
 
 function cvBind(){
@@ -34396,9 +34396,9 @@ function richToDocx(x){
 /* ---------------- session ---------------- */
 function show(id){ ['login','app'].forEach(x => $('#'+x).classList.toggle('hidden', x !== id)); }
 /* ---------------- welcome greeting after sign-in ---------------- */
-const WEL_DEF = { on:true, confetti:true, freq:'login', secs:6.5, title:'أهلاً وسهلاً بيك', button:'يلا نبدأ',
-  lines:['المنصة نوّرت بوجودك ✨', 'نوّرت المنصة وزادت بهجتها ✨', 'أهلاً بيك في بيتك التاني ✨'],
-  wishes:['يومك سعيد ومليان إنجاز', 'خطوة صغيرة كل يوم = إنجاز كبير', 'جاهزين لأسبوع مميز؟', 'ربنا يبارك في جهدك ووقتك'],
+const WEL_DEF = { on:true, confetti:true, freq:'login', secs:6.5, title:'أهلاً وسهلاً بك', button:'ابدأ الآن',
+  lines:['أنارت المنصة بحضورك ✨', 'سعداء بوجودك معنا ✨', 'حياك الله في منصتك ✨'],
+  wishes:['نتمنى لك يوماً سعيداً حافلاً بالإنجاز', 'خطوة صغيرة كل يوم تصنع إنجازاً كبيراً', 'نتطلع معك إلى أسبوع مميز', 'بارك الله في جهدك ووقتك'],
   role_employee:'', role_manager:'', role_admin:'' };
 let WCFG = {};
 const welCfg = (o) => { const c = Object.assign({}, WEL_DEF, o || {}); ['lines','wishes'].forEach(k => { if (!Array.isArray(c[k])) c[k] = WEL_DEF[k]; }); return c; };
@@ -34413,14 +34413,14 @@ function welcome(user, over, preview){
     const dayName = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][WIN.day] || 'الخميس';
     const fill = (txt) => esc(String(txt || '')).replace(/\{الاسم\}/g, esc(name)).replace(/\{الاسم_الأول\}/g, esc(first)).replace(/\{القسم\}/g, esc(user.dept_name || '')).replace(/\{يوم_الإرسال\}/g, dayName);
     const h = new Date(Date.now() + 3 * 3600e3).getUTCHours();
-    const hi = h >= 4 && h < 12 ? ['☀️', 'صباح الخير'] : h >= 12 && h < 17 ? ['🌤️', 'نهارك سعيد'] : ['🌙', 'مساء الخير'];
+    const hi = h >= 4 && h < 12 ? ['☀️', 'صباح الخير'] : h >= 12 && h < 17 ? ['🌤️', 'طاب يومك'] : ['🌙', 'مساء الخير'];
     const lines = C.lines.length ? C.lines : [''], wish = C.wishes.length ? C.wishes : [''];
     const pick = (a) => a[Math.floor(Math.random() * a.length)];
     let role = user.role === 'admin' ? C.role_admin : user.role === 'manager' ? C.role_manager : C.role_employee;
     if (!String(role || '').trim()) {
-      if (user.role === 'admin') role = 'كل الأقسام والتقارير بين إيديك';
-      else if (user.role === 'manager') role = 'تقارير فريقك مستنية متابعتك';
-      else { try { const w = winState(null); role = w.st === 'open' ? 'الإرسال للاعتماد مفتوح دلوقتي — بالتوفيق في تقريرك' : 'جهّز تقريرك براحتك، والإرسال يوم {يوم_الإرسال} — بالتوفيق'; } catch (e) { role = 'جهّز تقريرك براحتك طول الأسبوع'; } }
+      if (user.role === 'admin') role = 'جميع الأقسام والتقارير بين يديك';
+      else if (user.role === 'manager') role = 'تقارير فريقك بانتظار متابعتك';
+      else { try { const w = winState(null); role = w.st === 'open' ? 'باب الإرسال للاعتماد مفتوح الآن — بالتوفيق في تقريرك' : 'أعدّ تقريرك في الوقت المناسب لك، والإرسال يوم {يوم_الإرسال} — مع تمنياتنا بالتوفيق'; } catch (e) { role = 'أعدّ تقريرك في أي وقت خلال الأسبوع'; } }
     }
     const secs = Math.min(30, Math.max(3, +C.secs || 6.5));
     const conf = C.confetti === false ? '' : Array.from({ length: 34 }, (_, i) => { const l = Math.random() * 100, d = Math.random() * 0.9, du = 2.4 + Math.random() * 1.6, c = ['#F2DFA6', '#C9A24A', '#FFFFFF', '#8FB1D6', '#DCC27A'][i % 5], w = 6 + Math.random() * 6, r = Math.random() * 360;
@@ -34488,16 +34488,16 @@ function waCountdown(sec){
 }
 async function waRequest(){
   const ph = toLatin($('#waPhone').value).trim(); const btn = $('#waSend');
-  if (ph.replace(/\D/g, '').length < 9) { $('#lerr').textContent = 'اكتب رقم الجوال صح، مثلاً 05xxxxxxxx'; return; }
+  if (ph.replace(/\D/g, '').length < 9) { $('#lerr').textContent = 'أدخل رقم الجوال بصيغة صحيحة، مثل 05xxxxxxxx'; return; }
   btn.disabled = true; $('#waResend').disabled = true; $('#lerr').textContent = '';
   try {
     const r = await rpc('rpt_request_otp', { p_phone: ph });
     if (!r.ok) {
-      $('#lerr').textContent = r.reason === 'wait' ? 'استنى دقيقة قبل ما تطلب كود تاني' : r.reason === 'locked' ? 'طلبات كتير — حاول تاني بعد نص ساعة أو ادخل بالكود' : r.reason === 'bad_phone' ? 'رقم الجوال مش صحيح' : 'الدخول بواتساب مش متاح دلوقتي — ادخل بالكود';
+      $('#lerr').textContent = r.reason === 'wait' ? 'يُرجى الانتظار دقيقة قبل طلب رمز جديد' : r.reason === 'locked' ? 'تجاوزت عدد الطلبات المسموح، حاول بعد نصف ساعة أو ادخل بالكود' : r.reason === 'bad_phone' ? 'رقم الجوال غير صحيح' : 'الدخول عبر واتساب غير متاح حالياً، يُرجى الدخول بالكود';
       if (r.reason === 'wait' && !$('#waStep2').classList.contains('hidden')) waCountdown(r.seconds || 60);
     } else {
       waPhoneVal = ph; $('#waStep1').classList.add('hidden'); $('#waStep2').classList.remove('hidden');
-      $('#waSentTo').innerHTML = `لو الرقم <b dir="ltr">${esc(ph)}</b> مسجّل في المنصة، هيوصلك كود من 6 أرقام على واتساب خلال ثواني.<br>الكود صالح لمدة 10 دقائق.`;
+      $('#waSentTo').innerHTML = `لو الرقم <b dir="ltr">${esc(ph)}</b> مسجّلاً في المنصة، فسيصلك رمز مكوّن من 6 أرقام عبر واتساب خلال ثوانٍ.<br>الكود صالح لمدة 10 دقائق.`;
       $('#waCode').value = ''; setTimeout(() => $('#waCode').focus(), 50); waCountdown(60);
     }
   } catch (e) { $('#lerr').textContent = errText(e); }
@@ -34509,7 +34509,7 @@ async function waLogin(){
   $('#waGo').disabled = true; $('#lerr').textContent = '';
   try {
     const r = await rpc('rpt_login_otp', { p_phone: waPhoneVal, p_code: code });
-    if (!r.ok) { $('#lerr').textContent = r.reason === 'locked' ? 'محاولات كثيرة خاطئة، انتظر 10 دقائق' : r.reason === 'expired' ? 'الكود انتهى أو اتلغى — اطلب كود جديد' : 'الكود غلط، راجعه وجرّب تاني';
+    if (!r.ok) { $('#lerr').textContent = r.reason === 'locked' ? 'محاولات كثيرة خاطئة، انتظر 10 دقائق' : r.reason === 'expired' ? 'انتهت صلاحية الرمز أو أُلغي، اطلب رمزاً جديداً' : 'الرمز غير صحيح، تحقق منه وحاول مرة أخرى';
       c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
     else { clearInterval(waTimer); S.token = r.token; ls.set('rpt_token', r.token); waReset(); enter(r.user); welcome(r.user); }
   } catch (e) { $('#lerr').textContent = errText(e); }
@@ -34560,7 +34560,7 @@ const PWA = (() => {
     if (!can() || snoozed() || $('.inst')) return;
     const b = document.createElement('div'); b.className = 'inst'; b.setAttribute('role', 'dialog');
     b.innerHTML = `<img src="${ICON}" alt=""><div class="tx"><b>ثبّت منصة التقارير</b>
-      <span>${isMobile ? 'افتحها من الشاشة الرئيسية بضغطة زي أي تطبيق، وبشاشة كاملة.' : 'افتحها من سطح المكتب أو شريط المهام في نافذة لوحدها.'}</span></div>
+      <span>${isMobile ? 'افتحها من الشاشة الرئيسية بضغطة واحدة كأي تطبيق، وبشاشة كاملة.' : 'افتحها من سطح المكتب أو شريط المهام في نافذة مستقلة.'}</span></div>
       <div class="ac"><button class="btn btn-blue btn-sm" data-go-inst>${deferred ? 'تثبيت' : 'الطريقة'}</button><button class="btn btn-ghost btn-sm" data-later>لاحقاً</button></div>`;
     document.body.appendChild(b);
     b.addEventListener('click', (e) => {
@@ -34570,25 +34570,25 @@ const PWA = (() => {
   }
   async function install(){
     if (deferred) { deferred.prompt(); const r = await deferred.userChoice.catch(() => ({})); deferred = null; refreshButtons();
-      if (r && r.outcome === 'accepted') toast('تم تثبيت التطبيق ✓ هتلاقيه على ' + (isMobile ? 'الشاشة الرئيسية' : 'سطح المكتب / قائمة البرامج')); else snooze(3); return; }
+      if (r && r.outcome === 'accepted') toast('تم تثبيت التطبيق ✓ ستجده على ' + (isMobile ? 'الشاشة الرئيسية' : 'سطح المكتب / قائمة البرامج')); else snooze(3); return; }
     guide();
   }
   function guide(){
     const m = document.createElement('div'); m.className = 'modal';
     let steps, note = '';
     if (isIOS && (inApp || !isSafari)) {
-      steps = [`اضغط على <b>⋯</b> أو زر المشاركة واختار <b>«فتح في Safari»</b> (أو انسخ الرابط وافتحه في Safari).`, `في Safari اضغط زر المشاركة <span class="k">⬆︎</span> تحت في نص الشاشة.`, `انزل واختار <b>«إضافة إلى الشاشة الرئيسية»</b> <span class="k">＋</span>.`, `اضغط <b>«إضافة»</b> فوق — وهتلاقي أيقونة المنصة على الشاشة الرئيسية.`];
-      note = 'الآيفون بيسمح بتثبيت المواقع من Safari بس (أو Chrome في الإصدارات الحديثة من زر المشاركة).';
+      steps = [`اضغط على <b>⋯</b> أو زر المشاركة واختر <b>«فتح في Safari»</b> (أو انسخ الرابط وافتحه في Safari).`, `في Safari اضغط زر المشاركة <span class="k">⬆︎</span> في أسفل منتصف الشاشة.`, `انزل واختر <b>«إضافة إلى الشاشة الرئيسية»</b> <span class="k">＋</span>.`, `اضغط <b>«إضافة»</b> في الأعلى، وستجد أيقونة المنصة على الشاشة الرئيسية.`];
+      note = 'يسمح الآيفون بتثبيت المواقع من Safari فقط (أو Chrome في الإصدارات الحديثة من زر المشاركة).';
     } else if (isIOS) {
-      steps = [`اضغط زر المشاركة <span class="k">⬆︎</span> ${/iPad/.test(ua) || navigator.maxTouchPoints > 1 && !/iPhone/.test(ua) ? 'فوق جنب العنوان' : 'تحت في نص الشاشة'}.`, `انزل في القائمة واختار <b>«إضافة إلى الشاشة الرئيسية»</b> <span class="k">＋</span>.`, `خلّي الاسم «منصة التقارير» واضغط <b>«إضافة»</b>.`, `افتح المنصة من الأيقونة الجديدة على الشاشة الرئيسية.`];
-      note = 'بعد الإضافة المنصة بتفتح بشاشة كاملة من غير شريط المتصفح، وبتفضل مسجّل دخولك.';
+      steps = [`اضغط زر المشاركة <span class="k">⬆︎</span> ${/iPad/.test(ua) || navigator.maxTouchPoints > 1 && !/iPhone/.test(ua) ? 'في الأعلى بجانب العنوان' : 'في أسفل منتصف الشاشة'}.`, `انزل في القائمة واختر <b>«إضافة إلى الشاشة الرئيسية»</b> <span class="k">＋</span>.`, `أبقِ الاسم «منصة التقارير» واضغط <b>«إضافة»</b>.`, `افتح المنصة من الأيقونة الجديدة على الشاشة الرئيسية.`];
+      note = 'بعد الإضافة تُفتح المنصة بشاشة كاملة دون شريط المتصفح، ويبقى تسجيل دخولك محفوظاً.';
     } else if (isAndroid) {
-      steps = [inApp ? `افتح الرابط في <b>Chrome</b> (من ⋮ اختار «فتح في Chrome»).` : `اضغط على <span class="k">⋮</span> فوق في الزاوية.`, `اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.`, `اضغط <b>«تثبيت»</b> للتأكيد.`, `هتلاقي أيقونة «منصة التقارير» مع باقي التطبيقات.`];
-      note = 'لو الخيار مش ظاهر، حدّث متصفح Chrome أو جرّب Samsung Internet: ☰ ← «إضافة الصفحة إلى» ← «الشاشة الرئيسية».';
+      steps = [inApp ? `افتح الرابط في <b>Chrome</b> (من ⋮ اختر «فتح في Chrome»).` : `اضغط على <span class="k">⋮</span> في الزاوية العلوية.`, `اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.`, `اضغط <b>«تثبيت»</b> للتأكيد.`, `ستجد أيقونة «منصة التقارير» مع بقية التطبيقات.`];
+      note = 'إن لم يظهر الخيار، حدّث متصفح Chrome أو جرّب Samsung Internet: ☰ ← «إضافة الصفحة إلى» ← «الشاشة الرئيسية».';
     } else if (isMacSafari) {
-      steps = [`من القائمة فوق اختار <b>«ملف»</b> (File).`, `اختار <b>«إضافة إلى Dock»</b> (Add to Dock).`, `اضغط <b>«إضافة»</b> — والمنصة هتظهر في الـDock كتطبيق.`];
+      steps = [`من القائمة العلوية اختر <b>«ملف»</b> (File).`, `اختر <b>«إضافة إلى Dock»</b> (Add to Dock).`, `اضغط <b>«إضافة»</b> وستظهر المنصة في شريط Dock كتطبيق.`];
     } else {
-      steps = [`في Chrome أو Edge اضغط أيقونة التثبيت <span class="k">⊕</span> في آخر شريط العنوان فوق.`, `أو من القائمة <span class="k">⋮</span> اختار <b>«تثبيت منصة التقارير»</b> / «التطبيقات ← تثبيت».`, `اضغط <b>«تثبيت»</b> — وهتفتح في نافذة لوحدها ويتعمل لها اختصار على سطح المكتب.`];
+      steps = [`في Chrome أو Edge اضغط أيقونة التثبيت <span class="k">⊕</span> في نهاية شريط العنوان بالأعلى.`, `أو من القائمة <span class="k">⋮</span> اختر <b>«تثبيت منصة التقارير»</b> / «التطبيقات ← تثبيت».`, `اضغط <b>«تثبيت»</b> وستُفتح في نافذة مستقلة مع اختصار على سطح المكتب.`];
     }
     m.innerHTML = `<div class="box ins-box"><h3><img src="${ICON}" alt="">تثبيت منصة التقارير ${isIOS ? 'على الآيفون' : isAndroid ? 'على أندرويد' : 'على الكمبيوتر'}</h3>
       <ol class="ins-steps">${steps.map(x => `<li><span>${x}</span></li>`).join('')}</ol>${note ? `<div class="ins-note">${note}</div>` : ''}
