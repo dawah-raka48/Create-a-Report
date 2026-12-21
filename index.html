@@ -32708,7 +32708,13 @@ function fmtDate(d, cal){
 }
 const isoToDate = (s) => { if(!s) return null; const [y,m,d] = String(s).slice(0,10).split('-').map(Number); return new Date(y, m-1, d, 12); };
 const uploadDate = (R) => fmtDate(R.submitted_at ? new Date(R.submitted_at) : new Date(), R.cal);
-function period(R){ const a = fmtDate(isoToDate(R.from), R.cal), b = fmtDate(isoToDate(R.to), R.cal); if (a && b) return `من ${a} إلى ${b}`; return a || b || ''; }
+function fmtShort(d, cal){
+  if (!(d instanceof Date) || isNaN(d)) return '';
+  try { const p = {}; new Intl.DateTimeFormat(cal === 'hijri' ? 'en-u-ca-islamic-umalqura-nu-latn' : 'en-GB', { day:'2-digit', month:'2-digit', year:'numeric' }).formatToParts(d).forEach(x => p[x.type] = x.value);
+    return `${p.day}/${p.month}/${String(p.year).replace(/\D/g, '')}`; } catch (e) { return d.toLocaleDateString('en-GB'); }
+}
+function period(R){ const a = fmtShort(isoToDate(R.from), R.cal), b = fmtShort(isoToDate(R.to), R.cal), suf = R.cal === 'hijri' ? 'هـ' : 'م';
+  if (a && b) return `من ${a} إلى ${b}${suf}`; return (a || b) ? (a || b) + suf : ''; }
 function pct(r){
   const t = parseFloat(toLatin(r.target).replace(/[^\d.]/g,'')), a = parseFloat(toLatin(r.actual).replace(/[^\d.]/g,''));
   if (!isFinite(t) || !isFinite(a) || t === 0) return { txt:'—', v:null, color:'#6b7a8c' };
@@ -32743,7 +32749,7 @@ const MON_G = ['يناير','فبراير','مارس','أبريل','مايو','�
 const ORD_W = ['الأول','الثاني','الثالث','الرابع','الخامس'];
 const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const ksaDay = () => { const d = new Date(Date.now() + 3 * 3600e3); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
-function thuOf(iso){ const d = isoToDate(iso); return d ? addD(d, (4 - d.getDay() + 7) % 7) : null; }
+function thuOf(iso){ const d = isoToDate(iso); if (!d) return null; return d.getDay() === 5 ? addD(d, -1) : addD(d, (4 - d.getDay() + 7) % 7); }
 function curThu(){ const t = ksaDay(), w = t.getDay(); return w === 5 ? addD(t, -1) : addD(t, (4 - w + 7) % 7); }
 function wkInfo(thu){ return { n: Math.ceil(thu.getDate() / 7), m: thu.getMonth(), y: thu.getFullYear(), thu, sat: addD(thu, -5) }; }
 function wkLabel(thu, noYear){ const w = wkInfo(thu); return `الأسبوع ${ORD_W[w.n - 1]} من ${MON_G[w.m]}` + (noYear ? '' : ` ${w.y}`); }
@@ -32811,7 +32817,7 @@ const payload = (R) => ({ type:R.type, title:R.title, orient:R.orient, cal:R.cal
 function exportModel(R){
   const W = reportWeek(R), NX = W ? wkInfo(addD(W.thu, 7)) : null;
   let title = (R.title || '').trim() || R.type; if (W && !/الأسبوع (الأول|الثاني|الثالث|الرابع|الخامس)/.test(title)) title += ' — ' + wkLabel(W.thu);
-  const info = [['اسم الموظف', R.author.name], ['القسم', R.author.dept || '—'], ['المسمى الوظيفي', R.author.job || '—'], ['نوع التقرير', R.type], ['الفترة', W ? `${wkLabel(W.thu)} · ${period(R)}` : (period(R) || '—')], ['تاريخ الرفع', uploadDate(R)]];
+  const info = [['اسم الموظف', R.author.name], ['القسم', R.author.dept || '—'], ['المسمى الوظيفي', R.author.job || '—'], ['نوع التقرير', R.type], ['الفترة', period(R) || '—'], ['تاريخ الرفع', uploadDate(R)]];
   const PLAN_RX = /المخطط|خطة|القادم/; const planHd = (sec) => NX && (sec.id === 'plan' || PLAN_RX.test(sec.heading || '')) && !/الأسبوع (الأول|الثاني|الثالث|الرابع|الخامس)/.test(sec.heading || '') ? `${sec.heading} — ${wkLabel(NX.thu)} (${shortRange(NX.sat, NX.thu)})` : sec.heading;
   const sections = R.sections.filter(filled).map(s0 => { const s = Object.assign({}, s0, { heading: planHd(s0) });
     if (s.kind === 'text') return { kind:'text', heading:s.heading, paragraphs: s.text.split(/\n+/).map(x => x.trim()).filter(Boolean) };
@@ -32863,8 +32869,9 @@ async function prepStamp(R){
 /* ---------------- letterhead with the date in its box ---------------- */
 const bgCache = {};
 function loadImg(src){ return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
-async function composedBg(orient, dateStr){
-  const key = orient + '|' + dateStr; if (bgCache[key]) return bgCache[key];
+const wkStr = (R) => { const W = reportWeek(R); return W ? wkLabel(W.thu) : ''; };
+async function composedBg(orient, dateStr, weekStr){
+  const key = orient + '|' + dateStr + '|' + (weekStr || ''); if (bgCache[key]) return bgCache[key];
   try { await document.fonts.load('700 14px Messiri', 'التاريخ 0123'); } catch(e){}
   const img = await loadImg(BG[orient]);
   const cv = document.createElement('canvas'); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
@@ -32873,6 +32880,15 @@ async function composedBg(orient, dateStr){
   let fs = 14; ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#17426b';
   do { ctx.font = `700 ${fs * s}px Messiri, Taj, sans-serif`; fs -= 0.5; } while (ctx.measureText(dateStr).width > room && fs > 8);
   ctx.fillText(dateStr, (DATEBOX.x + (DATEBOX.w - DATEBOX.label) / 2) * s, (DATEBOX.y + DATEBOX.h / 2 + 1) * s);
+  if (weekStr) {
+    const x = DATEBOX.x, y = DATEBOX.y + DATEBOX.h + 7, w = DATEBOX.w, h = 25, r = 12.5;
+    ctx.beginPath(); ctx.moveTo((x + r) * s, y * s); ctx.arcTo((x + w) * s, y * s, (x + w) * s, (y + h) * s, r * s); ctx.arcTo((x + w) * s, (y + h) * s, x * s, (y + h) * s, r * s);
+    ctx.arcTo(x * s, (y + h) * s, x * s, y * s, r * s); ctx.arcTo(x * s, y * s, (x + w) * s, y * s, r * s); ctx.closePath();
+    ctx.fillStyle = '#fbf5e6'; ctx.fill(); ctx.lineWidth = 1.2 * s; ctx.strokeStyle = '#c9a24a'; ctx.stroke();
+    let f2 = 13; ctx.fillStyle = '#7a5b12';
+    do { ctx.font = `700 ${f2 * s}px Messiri, Taj, sans-serif`; f2 -= 0.5; } while (ctx.measureText(weekStr).width > (w - 16) * s && f2 > 8);
+    ctx.fillText(weekStr, (x + w / 2) * s, (y + h / 2 + 1) * s);
+  }
   return (bgCache[key] = { canvas: cv, url: cv.toDataURL('image/jpeg', 0.9) });
 }
 
@@ -32928,7 +32944,7 @@ function paginate(container, B, orient, bgUrl){
 }
 async function renderInto(R, box, avail){
   await prepStamp(R);
-  const bg = await composedBg(R.orient, uploadDate(R));
+  const bg = await composedBg(R.orient, uploadDate(R), wkStr(R));
   const pages = paginate($('#stage'), blocks(exportModel(R)), R.orient, bg.url);
   if (box) {
     const L = LAYOUT[R.orient], s = Math.min(1, Math.max(260, avail) / L.W);
@@ -32968,7 +32984,7 @@ async function exportWord(R){
   if (!R.sections.some(filled)) return toast('أضف محتوى لقسم واحد على الأقل قبل التنزيل', true);
   busy(true, 'جارٍ تجهيز ملف Word…');
   try {
-    const bg = await composedBg(R.orient, uploadDate(R));
+    const bg = await composedBg(R.orient, uploadDate(R), wkStr(R));
     const blob = await new Promise(r => bg.canvas.toBlob(r, 'image/jpeg', 0.9));
     await prepStamp(R); const em = exportModel(R);
     em.sections.forEach(x => { if (x.kind === 'rich') x.blocks = richToDocx(x); });
@@ -34139,10 +34155,10 @@ const BODY = { table: null, ul: '<ul><li><br></li></ul>', ol: '<ol><li><br></li>
 /* ---------- sheet ---------- */
 async function cvPaintSheet(){
   const sh = $('#sheet'); sh.className = 'sheet ' + CV.orient + (isMob() ? ' mob' : '');
-  const bg = await composedBg(CV.orient, uploadDate(CV)), L = LAYOUT[CV.orient];
+  const bg = await composedBg(CV.orient, uploadDate(CV), wkStr(CV)), L = LAYOUT[CV.orient];
   const cut = (y0, y1) => { const k = bg.canvas.width / L.W, c = document.createElement('canvas'); c.width = bg.canvas.width; c.height = Math.round((y1 - y0) * k);
     c.getContext('2d').drawImage(bg.canvas, 0, Math.round(y0 * k), c.width, c.height, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .9); };
-  const key = CV.orient + '|' + uploadDate(CV);
+  const key = CV.orient + '|' + uploadDate(CV) + '|' + wkStr(CV);
   if (!cvSlices[key]) cvSlices[key] = { head: cut(0, L.content.top - 8), mid: cut(L.content.top + 60, L.content.top + 260), foot: cut(L.H - 92, L.H) };
   const sl = cvSlices[key];
   // on a phone the page is shown at full width with only the letterhead top, so the text stays readable; the A4 page is in «معاينة» and the PDF
@@ -34162,7 +34178,7 @@ function cvFit(){ const st = $('.cv-stage'), sh = $('#sheet'); if (!st || !sh) r
   if (mob) { sh.style.zoom = 1; return; } const W = CV && CV.orient === 'landscape' ? 1123 : 794; const z = Math.min(1, (st.clientWidth - 24) / W); sh.style.zoom = z; }
 window.addEventListener('resize', () => { if (view === 'canvas') cvFit(); });
 
-window.__wk = { thuOf, wkLabel, wkRange, addD, curThu, ksaToday: ksaDay, isoDay, nextPeriod: (a, b) => nextPeriod(a, b), em: () => exportModel(M) };
+window.__wk = { period, thuOf, wkLabel, wkRange, addD, curThu, ksaToday: ksaDay, isoDay, nextPeriod: (a, b) => nextPeriod(a, b), em: () => exportModel(M) };
 function cvWkPaint(){ const b = $('#cvWk'); if (!b || !CV) return; const ro = !!(CV.status && !['draft','returned'].includes(CV.status));
   b.innerHTML = isWeekly(CV) ? wkPickHTML(CV, 'data-cw') : ''; b.classList.toggle('ro', ro); }
 $('#cvWk').addEventListener('click', (e) => { const t = e.target.closest('[data-cw]'); if (!t || $('#cvWk').classList.contains('ro')) return;
