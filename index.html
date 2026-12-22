@@ -33487,10 +33487,12 @@ function tableEd(s, si){
   });
   return h + `<button type="button" class="add" data-act="addtrow" data-s="${si}">+ إضافة ${s.cols[0] && /مهمة|المهمة/.test(s.cols[0].label) ? 'مهمة' : 'صف'}</button>`;
 }
-function fitTa(t){ if (!t || t.tagName !== 'TEXTAREA' || !t.closest('.trow-h')) return; t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
-document.addEventListener('input', (e) => fitTa(e.target));
-new MutationObserver(() => requestAnimationFrame(() => $$('#ed .trow-h textarea').forEach(fitTa))).observe(document.body, { childList: true, subtree: true });
-window.addEventListener('resize', () => $$('#ed .trow-h textarea').forEach(fitTa));
+function fitTa(t){ if (!t || t.tagName !== 'TEXTAREA' || !t.closest('.trow-h') || !t.offsetParent) return;
+  const box = t.closest('.ed-in') || document.scrollingElement, top = box.scrollTop, h = t.offsetHeight;
+  t.style.height = '0px'; const need = t.scrollHeight + 2; t.style.height = need + 'px'; if (box.scrollTop !== top) box.scrollTop = top; return need !== h; }
+const fitAll = () => requestAnimationFrame(() => $$('#ed .trow-h textarea').forEach(fitTa));
+document.addEventListener('input', (e) => { if (e.target.closest && e.target.closest('#ed')) fitTa(e.target); });
+let fitW = innerWidth; window.addEventListener('resize', () => { if (Math.abs(innerWidth - fitW) > 30) { fitW = innerWidth; fitAll(); } });
 function edHTML(){
   const u = M.author;
   let h = MODE === 'template' ? tplHead() : `<div class="card"><div class="card-h"><span class="t">بيانات التقرير</span></div><div class="card-b">
@@ -33529,7 +33531,7 @@ function edHTML(){
     (MODE === 'template' ? `<button type="button" class="add" data-act="addsec" data-v="table">+ جدول</button><button type="button" class="add" data-act="addsec" data-v="kpi">+ مؤشرات أداء</button><button type="button" class="add" data-act="addsec" data-v="note">+ تنبيه أسفل التقرير</button>` : '') + `</div>`;
   return h;
 }
-function drawEditor(){ stopMic(); $('#ed').innerHTML = edHTML(); drawBanner(); addMics(); }
+function drawEditor(){ stopMic(); $('#ed').innerHTML = edHTML(); drawBanner(); addMics(); fitAll(); }
 function changed(){ clearTimeout(renderTimer); renderTimer = setTimeout(renderPreview, 280);
   if (MODE === 'template') { tplDirty = true; setSaved('تغييرات غير محفوظة — اضغط «حفظ النموذج»'); return; }
   if (!locked()) { dirty = true; setSaved('جارٍ الحفظ…'); clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 1200); } }
