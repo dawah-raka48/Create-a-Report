@@ -512,6 +512,28 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 @keyframes movedFlash{0%{box-shadow:0 0 0 3px #c9a24a;background:#fbf4df}100%{box-shadow:0 0 0 0 rgba(201,162,74,0)}}
 @media (max-width:760px){.mv{gap:4px}.mv button{width:34px;height:26px;font-size:11px;border-radius:8px}}
 @media (prefers-reduced-motion:reduce){.moved{animation:none}}
+.b-tr.g{grid-auto-rows:minmax(22px,auto)}.b-tr.g>div{border-bottom:1px solid #e9ddb6;border-left:1px solid #e9ddb6}.b-tr.g{border-bottom:0}.b-tr>div.z{background:var(--soft)}
+.tbl-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}.tbl-tools .btn svg{vertical-align:-3px}
+.mg-note{font:700 11.5px Taj;color:#8a6d1f;background:#fbf4df;border-radius:20px;padding:3px 10px}
+.mg-cell{background:repeating-linear-gradient(-45deg,#f6f7f9 0 8px,#eef1f5 8px 16px)!important;color:var(--muted);font-size:12.5px;display:flex;align-items:center;min-height:42px;flex:1;cursor:default}
+#tbd{position:fixed;inset:0;z-index:9995;display:grid;place-items:center;padding:16px;background:rgba(6,22,43,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.tbd-card{width:min(760px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:#fff;border-radius:24px;box-shadow:0 40px 90px rgba(0,0,0,.35);overflow:hidden;animation:tbdIn .3s cubic-bezier(.3,1.3,.5,1)}
+@keyframes tbdIn{from{transform:translateY(16px) scale(.97);opacity:0}}
+.tbd-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px 10px}.tbd-h h2{margin:0;font:700 20px Messiri;color:var(--blue)}.tbd-h p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.tbd-x{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;color:var(--muted)}
+.tbd-tabs{display:flex;gap:6px;padding:0 20px;border-bottom:1px solid var(--line)}.tbd-tabs button{border:0;background:none;padding:10px 14px;font:700 14px Taj;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tbd-tabs button.on{color:var(--blue);border-bottom-color:#c9a24a}.tbd-tabs em{font-style:normal;background:#c9a24a;color:#fff;border-radius:10px;padding:0 7px;font-size:11px}
+.tbd-b{padding:14px 20px;overflow:auto;flex:1}.tbd-hint{margin:0 0 12px;font-size:13px;color:#4a5868;line-height:1.8}
+.tbd-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tbd-c{display:flex;align-items:center;gap:8px}.tbd-c span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:700 12px Taj;color:var(--blue)}
+.tbd-gw{overflow:auto;border:1px solid var(--line);border-radius:14px;max-height:46vh}
+.tbd-g{border-collapse:collapse;width:max-content;min-width:100%;font-size:12.5px}.tbd-g th{background:var(--blue);color:#fff;padding:7px 8px;font-weight:700;position:sticky;top:0;white-space:nowrap;border:1px solid rgba(255,255,255,.2)}
+.tbd-g tbody th{background:var(--soft);color:var(--blue);position:static}
+.tbd-g td{display:table-cell;border:1px solid #e3e8ef;padding:0;min-width:74px;height:38px;vertical-align:middle}.tbd-g td button{display:block;width:100%;min-height:38px;height:100%;border:0;background:#fff;padding:6px 8px;font:13px Taj;text-align:center;cursor:pointer;color:var(--text)}
+.tbd-g td button:hover{background:#f3f7fb}.tbd-g td.tbd-mg{background:#fbf4df}.tbd-g td.tbd-mg button{background:transparent}.tbd-g td.tbd-sel,.tbd-g td.tbd-sel button{background:#dbe8f6}.tbd-g td.tbd-sel{box-shadow:inset 0 0 0 2px #1f5687}
+.tbd-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tbd-f{display:flex;gap:8px;padding:12px 20px 16px;border-top:1px solid var(--line)}
+@media (max-width:760px){.tbd-cols{grid-template-columns:1fr}#tbd{padding:0;place-items:end stretch}.tbd-card{border-radius:24px 24px 0 0;max-height:92vh}}
+@media (prefers-reduced-motion:reduce){.tbd-card{animation:none}}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -32657,11 +32679,12 @@ MAX: 9026 };
     const cell = (children, o = {}) => new TableCell({
       children: Array.isArray(children) ? children : [children],
       width: o.w ? { size: o.w, type: WidthType.PERCENTAGE } : undefined,
+      rowSpan: o.rs > 1 ? o.rs : undefined,
       shading: o.fill ? { type: ShadingType.CLEAR, color: 'auto', fill: o.fill } : undefined,
       verticalAlign: o.top ? VerticalAlign.TOP : VerticalAlign.CENTER,
       margins: { top: 70, bottom: 70, left: 110, right: 110 },
       borders: o.borders,
-      columnSpan: o.span,
+      columnSpan: o.cs > 1 ? o.cs : o.span,
     });
 
     const W = layout.W, H = layout.H, C = layout.content;
@@ -32722,12 +32745,14 @@ MAX: 9026 };
         const sz = 17;
         const hr = new TableRow({ tableHeader: true, children: ['م', ...s.cols.map((c) => c.label)].map((h, i) =>
           cell(para([run(h, { size: sz, bold: true, color: 'FFFFFF' })], { align: AlignmentType.CENTER, before: 0, after: 0, line: 240 }), { fill: BLUE, w: widths[i] })) });
-        const dr = s.rows.map((r, i) => new TableRow({ cantSplit: true, children: [
+        const MM = {}; (s.merges || []).forEach((m) => { for (let r = m.r; r < m.r + m.rs; r++) for (let c = m.c; c < m.c + m.cs; c++) MM[r + ',' + c] = { m, anchor: r === m.r && c === m.c }; });
+        const dr = s.rows.map((r, i) => new TableRow({ cantSplit: !(s.merges || []).length, children: [
           cell(para([run(String(i + 1), { size: sz, bold: true, color: BLUE })], { align: AlignmentType.CENTER, before: 0, after: 0, line: 240 }), { w: widths[0], fill: i % 2 ? 'FFFFFF' : SOFT }),
-          ...s.cols.map((c, ci) => { const v = r[c.k];
+          ...s.cols.map((c, ci) => { const k = MM[i + ',' + ci]; if (k && !k.anchor) return null; const v = r[c.k];
             const txt = c.type === 'check' ? (v ? '✓' : '') : (v == null ? '' : String(v));
+            const w = k ? widths.slice(ci + 1, ci + 1 + k.m.cs).reduce((a, b) => a + b, 0) : widths[ci + 1];
             return cell(para([run(txt, { size: c.type === 'check' ? 22 : sz, bold: c.type === 'check', color: c.type === 'check' ? '1E8A5A' : TEXT })],
-              { align: c.type === 'text' ? undefined : AlignmentType.CENTER, before: 0, after: 0, line: 240 }), { w: widths[ci + 1], fill: i % 2 ? 'FFFFFF' : SOFT }); }),
+              { align: c.type === 'text' && !k ? undefined : AlignmentType.CENTER, before: 0, after: 0, line: 240 }), { w, fill: i % 2 ? 'FFFFFF' : SOFT, cs: k ? k.m.cs : 1, rs: k ? k.m.rs : 1 }); }).filter(Boolean),
         ] }));
         body.push(new Table({ rows: [hr, ...dr], visuallyRightToLeft: true, width: { size: 100, type: WidthType.PERCENTAGE }, layout: TableLayoutType.FIXED,
           borders: { ...allBorders(line(GOLD_L, 8)), insideHorizontal: line(GOLD_L, 4), insideVertical: line(GOLD_L, 4) } }));
@@ -32996,7 +33021,10 @@ function exportModel(R){
     if (s.kind === 'list') return { kind:'list', heading:s.heading, items: s.items.map(x => x.trim()).filter(Boolean) };
     if (s.kind === 'note') return { kind:'note', heading:s.heading, text: s.text.trim() };
     if (s.kind === 'rich') return { kind:'rich', heading:s.heading, html: s.html };
-    if (s.kind === 'table') return { kind:'table', heading:s.heading, cols: s.cols, rows: s.rows.filter(r => s.cols.some(c => cellVal(r[c.k]))) };
+    if (s.kind === 'table') { const MM = mergeMap(s), keep = s.rows.map((r, ri) => s.cols.some(c => cellVal(r[c.k])) || s.cols.some((c, ci) => MM[ri + ',' + ci]));
+      const idx = []; keep.forEach((k, i) => { if (k) idx.push(i); });
+      const merges = (s.merges || []).map(m => ({ ...m, r: idx.indexOf(m.r) })).filter(m => m.r >= 0);
+      return { kind:'table', heading:s.heading, cols: s.cols, rows: idx.map(i => s.rows[i]), merges }; }
     return { kind:'kpi', heading:s.heading, rows: s.rows.filter(r => r.name.trim()).map(r => { const p = pct(r); return { name:r.name, target:r.target || '—', actual:r.actual || '—', pct:p.txt, pctColor:p.color.slice(1).toUpperCase() }; }) };
   });
   const approval = R.status === 'approved' && R._stamp ? R._stamp : null;
@@ -33083,8 +33111,17 @@ function blocks(em){
       const grid = '26px ' + s.cols.map(c => `${+c.w || 1}fr`).join(' ');
       const head = { cls:'b-tr h', keep:true, kpiHead:true, grid, html: '<div class="c">م</div>' + s.cols.map(c => `<div class="${c.type === 'text' ? '' : 'c'}">${esc(c.label)}</div>`).join('') };
       B.push(head);
-      s.rows.forEach((r, i) => B.push({ cls:'b-tr' + (i % 2 ? '' : ' z'), grid, repeatHead: head, html: `<div class="c"><b>${i+1}</b></div>` +
-        s.cols.map(c => c.type === 'check' ? `<div class="c">${r[c.k] ? '<span class="ck">✓</span>' : ''}</div>` : `<div class="${c.type === 'num' ? 'c' : ''}">${esc(r[c.k] ?? '')}</div>`).join('') }));
+      const ms = s.merges || [], MM = mergeMap(s), val = (r, c) => c.type === 'check' ? (r[c.k] ? '<span class="ck">✓</span>' : '') : esc(r[c.k] ?? '');
+      if (!ms.length) s.rows.forEach((r, i) => B.push({ cls:'b-tr' + (i % 2 ? '' : ' z'), grid, repeatHead: head, html: `<div class="c"><b>${i+1}</b></div>` +
+        s.cols.map(c => c.type === 'check' ? `<div class="c">${val(r, c)}</div>` : `<div class="${c.type === 'num' ? 'c' : ''}">${val(r, c)}</div>`).join('') }));
+      else for (let i = 0; i < s.rows.length;) {
+        let end = i, grow = true; while (grow) { grow = false; ms.forEach(m => { const last = m.r + m.rs - 1; if (m.r >= i && m.r <= end && last > end) { end = last; grow = true; } }); }
+        let html = '';
+        for (let r = i; r <= end; r++) { const z = r % 2 ? '' : ' z', gr = r - i + 1;
+          html += `<div class="c${z}" style="grid-row:${gr};grid-column:1"><b>${r + 1}</b></div>`;
+          s.cols.forEach((c, ci) => { const k = MM[r + ',' + ci]; if (k && !k.anchor) return; const rs = k ? k.m.rs : 1, cs = k ? k.m.cs : 1;
+            html += `<div class="${k || c.type !== 'text' ? 'c' : ''}${z}" style="grid-row:${gr} / span ${rs};grid-column:${ci + 2} / span ${cs}">${val(s.rows[r], c)}</div>`; }); }
+        B.push({ cls:'b-tr g', grid, repeatHead: head, html }); i = end + 1; }
     }
     if (s.kind === 'text') s.paragraphs.forEach(p => B.push({ cls:'b-p', para:true, text:p }));
     if (s.kind === 'list') s.items.forEach((it, i) => B.push({ cls:'b-li', html:`<span class="n">${i+1}</span><span>${esc(it)}</span>` }));
@@ -33468,6 +33505,16 @@ function checkPairs(s){
 }
 // every positive check column (أُسندت، أنجزت، نفذ…) gets a "mark all" button
 const posChecks = (s) => s.cols.filter(c => c.type === 'check' && !/^لم\s/.test(c.label));
+/* merged cells: s.merges = [{ r, c, rs, cs }] — row / column of the top cell, and how many rows / columns it covers */
+function mergeMap(s){ const M = {}; (s.merges || []).forEach(m => { for (let r = m.r; r < m.r + m.rs; r++) for (let c = m.c; c < m.c + m.cs; c++) M[r + ',' + c] = { m, anchor: r === m.r && c === m.c }; }); return M; }
+function fixMerges(s){ const R = (s.rows || []).length, C = (s.cols || []).length;
+  s.merges = (s.merges || []).filter(m => m.r >= 0 && m.c >= 0 && m.rs >= 1 && m.cs >= 1 && (m.rs > 1 || m.cs > 1) && m.r + m.rs <= R && m.c + m.cs <= C);
+  if (!s.merges.length) delete s.merges; }
+function mergesAfter(s, op, i, j){ if (!s.merges) return;
+  if (op === 'delrow') s.merges.forEach(m => { if (i < m.r) m.r--; else if (i < m.r + m.rs) m.rs--; });
+  if (op === 'delcol') s.merges.forEach(m => { if (i < m.c) m.c--; else if (i < m.c + m.cs) m.cs--; });
+  if (op === 'swap') { const n = s.merges.length; s.merges = s.merges.filter(m => !((i >= m.r && i < m.r + m.rs) || (j >= m.r && j < m.r + m.rs))); if (s.merges.length < n) toast('أُلغي دمج الخلايا في الصفين بعد تغيير ترتيبهما'); }
+  fixMerges(s); }
 function tableEd(s, si){
   let h = '';
   const pos = posChecks(s);
@@ -33482,17 +33529,20 @@ function tableEd(s, si){
       ${s.cols.length > 1 ? `<button type="button" class="x" data-act="delcol" data-s="${si}" data-c="${ci}">✕</button>` : '<span></span>'}</div>`).join('') +
       `<button type="button" class="add" data-act="addcol" data-s="${si}">+ إضافة عمود</button></div>`;
   }
-  const [first, ...rest] = s.cols;
+  h += `<div class="tbl-tools"><button type="button" class="btn btn-ghost btn-sm" data-act="tblset" data-s="${si}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/></svg> عناوين الأعمدة ودمج الخلايا</button>${(s.merges || []).length ? `<span class="mg-note">${s.merges.length} دمج</span>` : ''}</div>`;
+  const [first, ...rest] = s.cols, MM = mergeMap(s), covered = (ri, c) => { const x = MM[ri + ',' + s.cols.indexOf(c)]; return x && !x.anchor ? x.m : null; };
+  const mgTxt = (m, ri, c) => m.r < ri ? '↥ مدموجة مع الصف ' + (m.r + 1) : '⇥ مدموجة مع «' + s.cols[m.c].label + '»';
   s.rows.forEach((r, ri) => {
+    const fm = covered(ri, first);
     h += `<div class="trow"><div class="trow-h"><span class="n">${ri+1}</span>
-      <textarea class="inp" data-s="${si}" data-r="${ri}" data-tk="${first.k}" placeholder="${esc(first.label)}">${esc(r[first.k] ?? '')}</textarea>
+      ${fm ? `<div class="inp mg-cell">${esc(mgTxt(fm, ri, first))}</div>` : `<textarea class="inp" data-s="${si}" data-r="${ri}" data-tk="${first.k}" placeholder="${esc(first.label)}">${esc(r[first.k] ?? '')}</textarea>`}
 ${s.rows.length > 1 ? `<span class="mv" role="group" aria-label="ترتيب"><button type="button" data-act="mv" data-k="rows" data-s="${si}" data-i="${ri}" data-d="-1" title="نقل لأعلى" aria-label="نقل لأعلى" ${ri === 0 ? 'disabled' : ''}>▲</button><button type="button" data-act="mv" data-k="rows" data-s="${si}" data-i="${ri}" data-d="1" title="نقل لأسفل" aria-label="نقل لأسفل" ${ri === s.rows.length - 1 ? 'disabled' : ''}>▼</button></span>` : ''}
       ${s.rows.length > 1 ? `<button type="button" class="x" data-act="deltrow" data-s="${si}" data-r="${ri}" title="حذف الصف" aria-label="حذف الصف">✕</button>` : ''}</div>`;
     const checks = rest.filter(c => c.type === 'check'), fields = rest.filter(c => c.type !== 'check');
-    if (fields.length) h += `<div class="tcells">` + fields.map(c => isAutoCol(s, c)
+    if (fields.length) h += `<div class="tcells">` + fields.map(c => covered(ri, c) ? `<label class="tf"><span>${esc(c.label)}</span><div class="inp mg-cell">${esc(mgTxt(covered(ri, c), ri, c))}</div></label>` : isAutoCol(s, c)
         ? `<label class="tf auto"><span>${esc(c.label)} <em>تلقائي</em></span><input class="inp" readonly tabindex="-1" data-s="${si}" data-r="${ri}" data-auto="${c.k}" value="${esc(r[c.k] ?? '')}"></label>`
         : `<label class="tf"><span>${esc(c.label)}</span><input class="inp" ${c.type==='num'?'inputmode="decimal"':''} data-s="${si}" data-r="${ri}" data-tk="${c.k}" value="${esc(r[c.k] ?? '')}"></label>`).join('') + `</div>`;
-    if (checks.length) h += `<div class="chips">` + checks.map(c => `<label class="chip ${r[c.k] ? 'on' : ''}"><input type="checkbox" data-s="${si}" data-r="${ri}" data-tk="${c.k}" ${r[c.k] ? 'checked' : ''}>${esc(c.label)}</label>`).join('') + `</div>`;
+    if (checks.length) h += `<div class="chips">` + checks.filter(c => !covered(ri, c)).map(c => `<label class="chip ${r[c.k] ? 'on' : ''}"><input type="checkbox" data-s="${si}" data-r="${ri}" data-tk="${c.k}" ${r[c.k] ? 'checked' : ''}>${esc(c.label)}</label>`).join('') + `</div>`;
     h += `</div>`;
   });
   return h + `<button type="button" class="add" data-act="addtrow" data-s="${si}">+ إضافة ${s.cols[0] && /مهمة|المهمة/.test(s.cols[0].label) ? 'مهمة' : 'صف'}</button>`;
@@ -33593,17 +33643,18 @@ $('#ed').addEventListener('click', async (e) => {
   else if (a === 'additem') s.items.push(''); else if (a === 'delitem') s.items.splice(+t.dataset.i, 1);
   else if (a === 'addrow') s.rows.push({ name:'', target:'', actual:'' }); else if (a === 'delrow') s.rows.splice(+t.dataset.r, 1);
   else if (a === 'mv') { const L = s[t.dataset.k], i = +t.dataset.i, j = i + +t.dataset.d; if (!L || j < 0 || j >= L.length) return;
-    [L[i], L[j]] = [L[j], L[i]]; const y = $('.editor').scrollTop; drawEditor(); $('.editor').scrollTop = y;
+    [L[i], L[j]] = [L[j], L[i]]; if (t.dataset.k === 'rows' && s.kind === 'table') mergesAfter(s, 'swap', i, j); const y = $('.editor').scrollTop; drawEditor(); $('.editor').scrollTop = y;
     const el = $(`#ed [data-act="mv"][data-k="${t.dataset.k}"][data-s="${t.dataset.s}"][data-i="${j}"][data-d="${t.dataset.d}"]`) || $(`#ed [data-act="mv"][data-s="${t.dataset.s}"][data-i="${j}"]`);
     const row = el && el.closest('.trow, .item, .kr, .kpi-r, div'); if (row) { row.classList.remove('moved'); void row.offsetWidth; row.classList.add('moved'); row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     if (el && !el.disabled) el.focus({ preventScroll: true }); changed(); return; }
-  else if (a === 'addtrow') s.rows.push({}); else if (a === 'deltrow') s.rows.splice(+t.dataset.r, 1);
+  else if (a === 'addtrow') s.rows.push({}); else if (a === 'deltrow') { s.rows.splice(+t.dataset.r, 1); mergesAfter(s, 'delrow', +t.dataset.r); }
+  else if (a === 'tblset') { tblDialog(+t.dataset.s); return; }
   else if (a === 'markall') { const k = t.dataset.col, other = checkPairs(s)[k], lbl = (s.cols.find(c => c.k === k) || {}).label || '';
     s.rows.forEach(r => { if (cellVal(r[s.cols[0].k])) { r[k] = true; if (other) r[other] = false; } });
     toast(`تم تعليم «${lbl}» لجميع الصفوف ✓ — أزل العلامة عمّا لا ينطبق`); }
   else if (a === 'clearmarks') s.rows.forEach(r => s.cols.forEach(c => { if (c.type === 'check') r[c.k] = false; }));
   else if (a === 'addcol') s.cols.push({ k:'c' + Date.now(), label:'عمود جديد', type:'text', w:1.2 });
-  else if (a === 'delcol') { if (!await askConfirm('حذف هذا العمود؟')) return; s.cols.splice(+t.dataset.c, 1); }
+  else if (a === 'delcol') { if (!await askConfirm('حذف هذا العمود؟')) return; s.cols.splice(+t.dataset.c, 1); mergesAfter(s, 'delcol', +t.dataset.c); }
   else if (a === 'addsec') { const v = t.dataset.v, id = 'c' + Date.now();
     M.sections.push(v === 'text' ? { id, kind:'text', heading:'قسم جديد', on:true, text:'', custom:true }
       : v === 'list' ? { id, kind:'list', heading:'قسم جديد', on:true, items:[''], custom:true }
@@ -33616,6 +33667,49 @@ $('#ed').addEventListener('click', async (e) => {
   if (a === 'additem' || a === 'addrow' || a === 'addtrow') { const last = $$(`[data-s="${t.dataset.s}"][data-${a==='additem'?'i':'r'}]`).pop(); if (last) last.focus(); }
   changed();
 });
+/* ---------------- table settings: column titles + merged cells ---------------- */
+function tblDialog(si){
+  const s = M.sections[si]; if (!s) return;
+  const st = { labels: s.cols.map(c => c.label), merges: JSON.parse(JSON.stringify(s.merges || [])), a: null, b: null, tab: 'cols' };
+  const el = document.createElement('div'); el.id = 'tbd'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'tbdT');
+  document.body.appendChild(el);
+  const sel = () => { if (!st.a) return null; const b = st.b || st.a; return { r: Math.min(st.a.r, b.r), c: Math.min(st.a.c, b.c), rs: Math.abs(st.a.r - b.r) + 1, cs: Math.abs(st.a.c - b.c) + 1 }; };
+  const hits = (m, x) => !(x.r + x.rs <= m.r || m.r + m.rs <= x.r || x.c + x.cs <= m.c || m.c + m.cs <= x.c);
+  const cellTxt = (r, c) => { const v = r[c.k]; return c.type === 'check' ? (v ? '✓' : '') : String(v ?? ''); };
+  const draw = () => {
+    const x = sel(), map = mergeMap({ merges: st.merges });
+    const grid = `<div class="tbd-gw"><table class="tbd-g"><thead><tr><th>م</th>${s.cols.map((c, ci) => `<th>${esc(st.labels[ci] || '')}</th>`).join('')}</tr></thead><tbody>` +
+      s.rows.map((r, ri) => `<tr><th>${ri + 1}</th>` + s.cols.map((c, ci) => { const k = map[ri + ',' + ci]; if (k && !k.anchor) return '';
+        const inSel = x && ri >= x.r && ri < x.r + x.rs && ci >= x.c && ci < x.c + x.cs;
+        return `<td ${k ? `rowspan="${k.m.rs}" colspan="${k.m.cs}"` : ''} class="${inSel ? 'tbd-sel' : ''} ${k ? 'tbd-mg' : ''}"><button type="button" data-cell="${ri},${ci}" aria-label="الصف ${ri + 1}، ${esc(st.labels[ci] || '')}">${esc(cellTxt(r, c).slice(0, 26)) || '&nbsp;'}</button></td>`; }).join('') + `</tr>`).join('') + `</tbody></table></div>`;
+    const canMerge = x && (x.rs > 1 || x.cs > 1), inside = x && st.merges.some(m => hits(m, x));
+    el.innerHTML = `<div class="tbd-card"><div class="tbd-h"><div><h2 id="tbdT">إعدادات الجدول</h2><p>${esc(s.heading || '')}</p></div><button type="button" class="tbd-x" data-t="close" aria-label="إغلاق">✕</button></div>
+      <div class="tbd-tabs" role="tablist"><button type="button" role="tab" aria-selected="${st.tab === 'cols'}" class="${st.tab === 'cols' ? 'on' : ''}" data-tab="cols">عناوين الأعمدة</button><button type="button" role="tab" aria-selected="${st.tab === 'merge'}" class="${st.tab === 'merge' ? 'on' : ''}" data-tab="merge">دمج الخلايا${st.merges.length ? ` <em>${st.merges.length}</em>` : ''}</button></div>
+      <div class="tbd-b">${st.tab === 'cols'
+        ? `<p class="tbd-hint">عدّل عنوان أي عمود كما تريد أن يظهر في رأس الجدول.</p><div class="tbd-cols">` + s.cols.map((c, ci) => `<label class="tbd-c"><span>${ci + 1}</span><input class="inp" data-lbl="${ci}" value="${esc(st.labels[ci] || '')}" maxlength="60" aria-label="عنوان العمود ${ci + 1}"></label>`).join('') + `</div>`
+        : `<p class="tbd-hint">اضغط على خلية للبداية، ثم على خلية أخرى في نفس الصف <b>(دمج عرضي)</b> أو نفس العمود <b>(دمج طولي)</b> أو بينهما، ثم «دمج». يبقى نص الخلية الأولى فقط.</p>${grid}
+           <div class="tbd-act"><button type="button" class="btn btn-blue btn-sm" data-t="merge" ${canMerge ? '' : 'disabled'}>⊞ دمج الخلايا المحددة</button><button type="button" class="btn btn-ghost btn-sm" data-t="split" ${inside ? '' : 'disabled'}>⊟ إلغاء الدمج</button>${x ? '<button type="button" class="btn btn-ghost btn-sm" data-t="clear">إلغاء التحديد</button>' : ''}</div>`}</div>
+      <div class="tbd-f"><button type="button" class="btn btn-blue" data-t="save">حفظ</button><button type="button" class="btn btn-ghost" data-t="close">إلغاء</button></div></div>`;
+  };
+  const close = () => { el.remove(); document.removeEventListener('keydown', esc_); };
+  const esc_ = (e) => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', esc_);
+  el.addEventListener('input', (e) => { const i = e.target.dataset.lbl; if (i !== undefined) st.labels[+i] = e.target.value; });
+  el.addEventListener('click', (e) => {
+    if (e.target === el) return close();
+    const tb = e.target.closest('[data-tab]'); if (tb) { st.tab = tb.dataset.tab; draw(); return; }
+    const c = e.target.closest('[data-cell]'); if (c) { const [r, cc] = c.dataset.cell.split(',').map(Number);
+      if (!st.a || st.b) { st.a = { r, c: cc }; st.b = null; } else st.b = { r, c: cc }; draw(); const f = el.querySelector(`[data-cell="${r},${cc}"]`); if (f) f.focus(); return; }
+    const t = e.target.closest('[data-t]'); if (!t) return; const a = t.dataset.t, x = sel();
+    if (a === 'close') return close();
+    if (a === 'clear') { st.a = st.b = null; draw(); return; }
+    if (a === 'merge' && x) { st.merges = st.merges.filter(m => !hits(m, x)); st.merges.push(x); st.a = st.b = null; draw(); return; }
+    if (a === 'split' && x) { st.merges = st.merges.filter(m => !hits(m, x)); st.a = st.b = null; draw(); return; }
+    if (a === 'save') { s.cols.forEach((c, ci) => { const v = String(st.labels[ci] || '').trim(); if (v) c.label = v; });
+      s.merges = st.merges; fixMerges(s); close(); const y = $('.editor').scrollTop; drawEditor(); $('.editor').scrollTop = y; changed(); toast('تم حفظ إعدادات الجدول ✓'); }
+  });
+  draw(); setTimeout(() => { const f = el.querySelector('input, [data-tab]'); if (f) f.focus(); }, 50);
+}
 /* ---------------- voice dictation (Arabic) ---------------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, recBtn = null;
