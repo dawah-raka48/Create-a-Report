@@ -503,6 +503,15 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 
   .chips{gap:8px}.chips .chip{flex:1;justify-content:center;padding:8px 12px;font-size:13.5px}
 }
+.mv{display:inline-flex;flex-direction:column;gap:2px;flex:none;align-self:center}
+.mv button{width:30px;height:21px;border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:7px;font-size:10px;line-height:1;cursor:pointer;padding:0;display:grid;place-items:center}
+.mv button:hover:not(:disabled){background:var(--blue);border-color:var(--blue);color:#fff}
+.mv button:disabled{opacity:.3;cursor:default}
+.item .mv,.trow-h .mv{margin-top:2px}
+.moved{animation:movedFlash 1s ease-out}
+@keyframes movedFlash{0%{box-shadow:0 0 0 3px #c9a24a;background:#fbf4df}100%{box-shadow:0 0 0 0 rgba(201,162,74,0)}}
+@media (max-width:760px){.mv{gap:4px}.mv button{width:34px;height:26px;font-size:11px;border-radius:8px}}
+@media (prefers-reduced-motion:reduce){.moved{animation:none}}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -33477,7 +33486,8 @@ function tableEd(s, si){
   s.rows.forEach((r, ri) => {
     h += `<div class="trow"><div class="trow-h"><span class="n">${ri+1}</span>
       <textarea class="inp" data-s="${si}" data-r="${ri}" data-tk="${first.k}" placeholder="${esc(first.label)}">${esc(r[first.k] ?? '')}</textarea>
-      ${s.rows.length > 1 ? `<button type="button" class="x" data-act="deltrow" data-s="${si}" data-r="${ri}">✕</button>` : ''}</div>`;
+${s.rows.length > 1 ? `<span class="mv" role="group" aria-label="ترتيب"><button type="button" data-act="mv" data-k="rows" data-s="${si}" data-i="${ri}" data-d="-1" title="نقل لأعلى" aria-label="نقل لأعلى" ${ri === 0 ? 'disabled' : ''}>▲</button><button type="button" data-act="mv" data-k="rows" data-s="${si}" data-i="${ri}" data-d="1" title="نقل لأسفل" aria-label="نقل لأسفل" ${ri === s.rows.length - 1 ? 'disabled' : ''}>▼</button></span>` : ''}
+      ${s.rows.length > 1 ? `<button type="button" class="x" data-act="deltrow" data-s="${si}" data-r="${ri}" title="حذف الصف" aria-label="حذف الصف">✕</button>` : ''}</div>`;
     const checks = rest.filter(c => c.type === 'check'), fields = rest.filter(c => c.type !== 'check');
     if (fields.length) h += `<div class="tcells">` + fields.map(c => isAutoCol(s, c)
         ? `<label class="tf auto"><span>${esc(c.label)} <em>تلقائي</em></span><input class="inp" readonly tabindex="-1" data-s="${si}" data-r="${ri}" data-auto="${c.k}" value="${esc(r[c.k] ?? '')}"></label>`
@@ -33518,12 +33528,12 @@ function edHTML(){
     if (s.kind === 'note') h += MODE === 'template' ? `<textarea class="inp" data-s="${si}" data-f="text" placeholder="نص التنبيه الذي يُطبع أسفل التقرير">${esc(s.text)}</textarea>`
       : `<div class="muted" style="font-size:13px;line-height:1.8">${esc(s.text)}</div>`;
     if (s.kind === 'table') h += tableEd(s, si);
-    if (s.kind === 'list') { s.items.forEach((it, ii) => h += `<div class="item"><span class="n">${ii+1}</span><textarea class="inp" data-s="${si}" data-i="${ii}" placeholder="اكتب البند…">${esc(it)}</textarea>${s.items.length>1?`<button type="button" class="x" data-act="delitem" data-s="${si}" data-i="${ii}">✕</button>`:''}</div>`);
+    if (s.kind === 'list') { s.items.forEach((it, ii) => h += `<div class="item"><span class="n">${ii+1}</span><textarea class="inp" data-s="${si}" data-i="${ii}" placeholder="اكتب البند…">${esc(it)}</textarea>${s.items.length > 1 ? `<span class="mv" role="group" aria-label="ترتيب"><button type="button" data-act="mv" data-k="items" data-s="${si}" data-i="${ii}" data-d="-1" title="نقل لأعلى" aria-label="نقل لأعلى" ${ii === 0 ? 'disabled' : ''}>▲</button><button type="button" data-act="mv" data-k="items" data-s="${si}" data-i="${ii}" data-d="1" title="نقل لأسفل" aria-label="نقل لأسفل" ${ii === s.items.length - 1 ? 'disabled' : ''}>▼</button></span>` : ''}${s.items.length>1?`<button type="button" class="x" data-act="delitem" data-s="${si}" data-i="${ii}">✕</button>`:''}</div>`);
       h += `<button type="button" class="add" data-act="additem" data-s="${si}">+ إضافة بند</button>`; }
     if (s.kind === 'kpi') { h += `<div class="kpi-r h"><span>المؤشر</span><span>المستهدف</span><span>المتحقق</span><span style="text-align:center">النسبة</span><span></span></div>`;
       s.rows.forEach((r, ri) => { const p = pct(r); h += `<div class="kpi-r"><input class="inp" data-s="${si}" data-r="${ri}" data-k="name" value="${esc(r.name)}" placeholder="اسم المؤشر">
         <input class="inp" data-s="${si}" data-r="${ri}" data-k="target" value="${esc(r.target)}" placeholder="مثال: 20"><input class="inp" data-s="${si}" data-r="${ri}" data-k="actual" value="${esc(r.actual)}" placeholder="مثال: 18">
-        <span class="pct" id="pct-${si}-${ri}" style="color:${p.color}">${p.txt}</span>${s.rows.length>1?`<button type="button" class="x" data-act="delrow" data-s="${si}" data-r="${ri}">✕</button>`:'<span></span>'}</div>`; });
+        <span class="pct" id="pct-${si}-${ri}" style="color:${p.color}">${p.txt}</span>${s.rows.length > 1 ? `<span class="mv" role="group" aria-label="ترتيب"><button type="button" data-act="mv" data-k="rows" data-s="${si}" data-i="${ri}" data-d="-1" title="نقل لأعلى" aria-label="نقل لأعلى" ${ri === 0 ? 'disabled' : ''}>▲</button><button type="button" data-act="mv" data-k="rows" data-s="${si}" data-i="${ri}" data-d="1" title="نقل لأسفل" aria-label="نقل لأسفل" ${ri === s.rows.length - 1 ? 'disabled' : ''}>▼</button></span>` : ''}${s.rows.length>1?`<button type="button" class="x" data-act="delrow" data-s="${si}" data-r="${ri}">✕</button>`:'<span></span>'}</div>`; });
       h += `<button type="button" class="add" data-act="addrow" data-s="${si}">+ إضافة مؤشر</button>`; }
     h += `</div></div>`;
   });
@@ -33582,6 +33592,11 @@ $('#ed').addEventListener('click', async (e) => {
   else if (a === 'wk') { const v = +t.dataset.v, base = (reportWeek(M) || wkInfo(curThu())).thu; Object.assign(M, wkRange(v === 0 ? curThu() : addD(base, 7 * v))); setTimeout(paintWin, 50); }
   else if (a === 'additem') s.items.push(''); else if (a === 'delitem') s.items.splice(+t.dataset.i, 1);
   else if (a === 'addrow') s.rows.push({ name:'', target:'', actual:'' }); else if (a === 'delrow') s.rows.splice(+t.dataset.r, 1);
+  else if (a === 'mv') { const L = s[t.dataset.k], i = +t.dataset.i, j = i + +t.dataset.d; if (!L || j < 0 || j >= L.length) return;
+    [L[i], L[j]] = [L[j], L[i]]; const y = $('.editor').scrollTop; drawEditor(); $('.editor').scrollTop = y;
+    const el = $(`#ed [data-act="mv"][data-k="${t.dataset.k}"][data-s="${t.dataset.s}"][data-i="${j}"][data-d="${t.dataset.d}"]`) || $(`#ed [data-act="mv"][data-s="${t.dataset.s}"][data-i="${j}"]`);
+    const row = el && el.closest('.trow, .item, .kr, .kpi-r, div'); if (row) { row.classList.remove('moved'); void row.offsetWidth; row.classList.add('moved'); row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    if (el && !el.disabled) el.focus({ preventScroll: true }); changed(); return; }
   else if (a === 'addtrow') s.rows.push({}); else if (a === 'deltrow') s.rows.splice(+t.dataset.r, 1);
   else if (a === 'markall') { const k = t.dataset.col, other = checkPairs(s)[k], lbl = (s.cols.find(c => c.k === k) || {}).label || '';
     s.rows.forEach(r => { if (cellVal(r[s.cols[0].k])) { r[k] = true; if (other) r[other] = false; } });
