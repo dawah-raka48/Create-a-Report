@@ -33727,7 +33727,8 @@ function paintWin(){
   if (view === 'editor' && typeof MODE !== 'undefined' && MODE !== 'template') one($('#submit'), $('#winHint'), M); else $('#winHint') && $('#winHint').classList.add('hidden');
   if (view === 'canvas') one($('#cvSubmit'), $('#cvWinHint'), CV);
 }
-setInterval(() => { paintWin(); if (view === 'mine') mineWinCard(); }, 20000);
+function repaintWin(){ try { if (view === 'mine') mineWinCard(); if (view === 'mystats') mineWinCard('#msWin'); } catch (e) {} }
+setInterval(() => { paintWin(); repaintWin(); }, 20000);
 // header height → the floating builder bar sits right under it
 const setHdr = () => { const h = $('.top'); if (h) document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px'); };
 addEventListener('resize', setHdr); setTimeout(setHdr, 300); new ResizeObserver(setHdr).observe($('.top'));
@@ -33773,7 +33774,7 @@ function paintMyStats(box){
     <div class="ms-wk"><div class="ms-wk-h"><b>آخر ثمانية أسابيع</b><span><i class="ok"></i>في الموعد <i class="late"></i>متأخر <i class="no"></i>لم يُرسل</span></div><ol>${weeks.map(cell).join('')}</ol></div>${sent.length ? '' : '<div class="ms-empty">✨ ستمتلئ إحصائياتك تلقائياً بعد إرسال أول تقرير أسبوعي.</div>'}`;
 }
 async function loadMyStats(){
-  try { mineWinCard('#msWin'); } catch (e) {}
+  loadWin().then(() => { if (view === 'mystats') { try { mineWinCard('#msWin'); } catch (e) {} } });
   const nm = String((S.user || {}).name || '').trim(); $('#msSub').textContent = (nm ? `مرحباً ${nm.split(/\s+/)[0]} — ` : '') + 'أداؤك في إعداد التقارير الأسبوعية وإرسالها';
   const box = $('#myStatsPage'), hb = $('#myStatsHist'); box.innerHTML = '<div class="loading">جارٍ التحميل…</div>'; hb.innerHTML = '';
   try { MINE = await rpc('rpt_my_reports', T()); } catch (e) { box.innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
@@ -34332,7 +34333,7 @@ function drawSettings(){
   winTxt(); ['#sDay','#sFrom','#sTo'].forEach(q => $(q).addEventListener('input', winTxt));
 }
 async function saveSettings(data, msg){
-  try { busy(true, 'جارٍ الحفظ…'); ST = await rpc('rpt_admin_save_settings', T({ p_data: data })); busy(false); toast(msg); drawSettings(); await loadWin(); }
+  try { busy(true, 'جارٍ الحفظ…'); ST = await rpc('rpt_admin_save_settings', T({ p_data: data })); busy(false); toast(msg); drawSettings(); await loadWin(); repaintWin(); }
   catch (e) { busy(false); toast(errText(e), true); }
 }
 // on/off switches save straight away (no need to press «حفظ»)
@@ -34910,7 +34911,7 @@ function welcome(user, over, preview){
 function enter(user){
   S.user = user; loadFeatures(); $('#uName').textContent = user.name; $('#uDept').textContent = (user.dept_name || '') + ' · ' + ROLES[user.role];
   $('#uAv').textContent = (user.name.trim()[0] || '؟'); show('app'); view = null;
-  loadWin().then(() => { paintWin(); if (view === 'mine') mineWinCard(); });
+  loadWin().then(() => { paintWin(); repaintWin(); });
   go(user.role === 'manager' ? 'pending' : user.role === 'admin' ? 'dash' : 'mystats');
 }
 function endSession(){ chatClose(); clearInterval(unreadTimer); $('#chatBtn').classList.add('hidden'); setTimeout(loadLoginOptions, 0); document.body.classList.remove('tabs', 'typing'); $('#tabbar').innerHTML = ''; S = { token:null, user:null }; ls.del('rpt_token'); M = null; dirty = false; $('#code').value = ''; show('login'); }
