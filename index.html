@@ -540,6 +540,54 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 .pdates .pd-l{display:inline-flex;align-items:center;gap:6px;font:700 13.5px Taj;color:#6b5a26}.pdates label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#4a5868}
 .pdates .inp{width:auto;padding:6px 8px;min-height:38px}.pd-auto{font-style:normal;font:700 11.5px Taj;color:#1e8a5a;background:#e6f5ee;border-radius:20px;padding:3px 10px}
 @media (max-width:760px){.pdates label{flex:1 1 140px}.pdates .inp{flex:1}}
+/* ---------- executive dashboard ---------- */
+#v-exec .ex-wrap{max-width:1320px}
+.ex-hero{background:radial-gradient(120% 140% at 100% 0%,#1f5687 0%,#0b2541 70%);border-radius:26px;padding:24px 26px;color:#fff;display:flex;flex-direction:column;gap:18px;margin-bottom:22px}
+.ex-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}.ex-hi{font:700 13.5px Taj;color:#e2c57a}
+.ex-top h2{margin:4px 0 6px;font:700 32px/1.3 Messiri}.ex-top p{margin:0;font-size:14px;color:#cdd9e6}
+.ex-wk{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ex-wb{height:44px;padding:0 16px;border-radius:13px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:700 14px Taj;cursor:pointer}
+.ex-wb:hover{background:rgba(255,255,255,.16)}.ex-wl{height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:13px;background:#c9a24a;color:#0b2541;font:800 14px Taj}
+.ex-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ex-k{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.ex-k>span{font-size:13px;color:#cdd9e6}.ex-k b{font:700 32px/1.2 Messiri}.ex-k b small{font-size:17px;color:#cdd9e6}.ex-k>small{font-size:12.5px;color:#cdd9e6}
+.ex-k b.g{color:#7fe0b0}.ex-k b.y{color:#f4cf7a}.ex-k b.r{color:#ffb4a8}
+.ex-pb{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden}.ex-pb>i{display:block;height:100%;border-radius:6px;background:#e2c57a}
+.ex-pb.lt{background:#eef2f7;height:8px}.ex-pb.lt>i{background:#17426b}
+#exBody{transition:opacity .2s}#exBody.ex-loading{opacity:.55}
+.ex-sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.ex-sh h3{margin:0;font:700 22px Messiri;color:var(--blue)}
+.ex-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#4a5868}.ex-leg span{display:inline-flex;align-items:center;gap:6px}.ex-leg i{width:10px;height:10px;border-radius:3px}
+.ex-leg .ok,.ex-bar .ok{background:#1e8a5a}.ex-leg .wait,.ex-bar .wait{background:#d99a2b}.ex-leg .ret,.ex-bar .ret{background:#c8553d}.ex-leg .none,.ex-bar .none{background:#d5dbe3}
+.ex-depts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:22px}
+.ex-d{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}.ex-d.need{border-color:#f0d4cf}
+.ex-dh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ex-dh h3{margin:0;font:700 19px Messiri;color:var(--blue)}.ex-dh p{margin:2px 0 0;font-size:12.5px;color:#5b6b7c}
+.ex-tag{flex:none;font:700 11.5px Taj;color:#6b5a26;background:#fbf4df;border-radius:20px;padding:3px 10px;white-space:nowrap}.ex-tag.r{color:#a33a2c;background:#fdeceb}
+.ex-dn{display:flex;align-items:baseline;gap:8px}.ex-dn b{font:700 30px Messiri;color:var(--blue)}.ex-dn span{font-size:13px;color:#4a5868}
+.ex-bar{display:flex;height:10px;border-radius:8px;overflow:hidden;gap:2px;background:#eef2f7}.ex-bar i{display:block}
+.ex-dl{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;color:#4a5868}
+.ex-db{margin-top:2px;padding:11px;border-radius:13px;background:#f3f6fa;border:0;font:700 13.5px Taj;color:var(--blue);cursor:pointer}.ex-db:hover{background:#e7edf5}
+.ex-low{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}.ex-main{flex:999 1 640px;min-width:0}.ex-side{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.ex-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}.ex-card h3{margin:0 0 12px;font:700 18px Messiri;color:var(--blue)}
+.ex-th{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.ex-th h3{margin:0;font-size:20px}
+.ex-tools{display:flex;gap:8px;flex-wrap:wrap}.ex-tools .inp{width:auto;min-height:40px}
+.ex-s{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;height:40px;background:#f8fafc}.ex-s input{border:0;background:transparent;font:14px Taj;outline:0;width:150px}
+.ex-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.ex-chips button{border:1px solid var(--line);background:#fff;color:#33475c;border-radius:20px;padding:7px 14px;font:700 13px Taj;cursor:pointer}
+.ex-chips button.on{background:var(--blue);border-color:var(--blue);color:#fff}.ex-chips em{font-style:normal;opacity:.8}
+.ex-tw{overflow-x:auto}.ex-t{width:100%;min-width:640px;border-collapse:collapse;font-size:13.5px}.ex-t th{background:#f3f6fa;color:#33475c;text-align:right;padding:10px;font-weight:700}
+.ex-t td{padding:10px;border-bottom:1px solid #eef2f7;vertical-align:middle}.ex-t td small{display:block;font-size:12px;color:#5b6b7c}.ex-t tr.op{cursor:pointer}.ex-t tr.op:hover td{background:#f8fafc}
+.ex-t tr.op:focus-visible{outline:2px solid #1f5687;outline-offset:-2px}.mut{color:#8a94a3}.ex-empty{text-align:center;color:#5b6b7c;padding:22px!important}
+.ex-st{border-radius:20px;padding:3px 10px;font:700 12px Taj;white-space:nowrap}.ex-st.ok{background:#e6f5ee;color:#17714a}.ex-st.wait{background:#fdf1dc;color:#8a5a12}.ex-st.ret{background:#fdeceb;color:#a33a2c}.ex-st.none{background:#eef1f5;color:#4a5868}
+.ex-late{background:#fdeceb;color:#a33a2c;border-radius:20px;padding:2px 8px;font:700 11px Taj}.ex-open{font-weight:700;color:var(--blue);text-decoration:underline}.ex-nt{color:#a8862e;font-weight:800}
+.ex-f{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 12px;margin-bottom:8px}.ex-f.r{background:#fdf4f2}.ex-f.y{background:#fdf8ee}
+.ex-av{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;color:#a33a2c}.ex-f.y .ex-av{color:#8a5a12}
+.ex-f b{font-size:14px}.ex-f small{display:block;font-size:12px;color:#5b6b7c}.ex-more{font-size:12.5px;color:#5b6b7c}.ex-allok{background:#e6f5ee;color:#17714a;border-radius:14px;padding:12px;font-weight:700;text-align:center}
+.ex-r{margin-bottom:12px;font-size:13.5px}.ex-r>div{display:flex;justify-content:space-between}.ex-fn{margin:4px 0 0;font-size:12px;color:#5b6b7c}
+.xn-card .xn-note{background:#fbf7ea;border:1px solid #efe2b8;border-radius:14px;padding:12px 14px;line-height:1.9;font-size:14px}.xn-meta{margin:8px 0;font-size:12px;color:#5b6b7c}
+.xn-wait{background:#f3f6fa;border-radius:12px;padding:12px;font-size:13.5px;color:#4a5868}.xn-tag{margin-inline-start:auto;font:700 11px Taj;color:#6b5a26;background:#fbf4df;border-radius:20px;padding:2px 10px}
+@media (max-width:980px){.ex-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.ex-hero{padding:18px;border-radius:22px}.ex-top h2{font-size:25px}.ex-wk{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.ex-wk .ex-wb{padding:0 10px;white-space:nowrap;font-size:13px}#exNow{grid-column:1/-1;grid-row:2}.ex-wl{justify-content:center;white-space:nowrap;padding:0 8px;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis}.ex-k b{font-size:26px}
+  .ex-t{min-width:0}.ex-t thead{display:none}.ex-t tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 4px;border-bottom:1px solid #eef2f7}.ex-t td{border:0;padding:0}
+  .ex-t td:nth-child(2){grid-column:1;grid-row:2;font-size:12px;color:#5b6b7c}.ex-t td:nth-child(3){grid-column:1;grid-row:3;font-size:12px;color:#5b6b7c}.ex-t td:nth-child(4){grid-column:2;grid-row:1}.ex-t td:nth-child(5){display:none}.ex-t td:nth-child(6){display:none}.ex-t tr.op td:first-child b::after{content:' ›';color:#8a94a3}
+  .ex-s input{width:110px}}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1295,6 +1343,28 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
     <div id="dashBody" class="loading">جارٍ التحميل…</div>
   </div></div>
 
+  <div class="view hidden" id="v-exec"><div class="wrap ex-wrap">
+    <section class="ex-hero">
+      <div class="ex-top"><div><div class="ex-hi" id="exHello">مساء الخير</div><h2>تقارير جميع الأقسام</h2><p id="exSub"></p></div>
+        <div class="ex-wk" role="group" aria-label="اختيار الأسبوع"><button type="button" id="exPrev" class="ex-wb">→ السابق</button><button type="button" id="exNow" class="ex-wb hidden">هذا الأسبوع</button><span class="ex-wl" id="exWeek"></span><button type="button" id="exNext" class="ex-wb">التالي ←</button></div></div>
+      <div class="ex-kpi" id="exKpi"></div>
+    </section>
+    <div id="exBody">
+      <div class="ex-sh"><h3>الأقسام</h3><div class="ex-leg"><span><i class="ok"></i>معتمد</span><span><i class="wait"></i>بانتظار الاعتماد</span><span><i class="ret"></i>أُعيد للتعديل</span><span><i class="none"></i>لم يُرسل</span></div></div>
+      <div class="ex-depts" id="exDepts"></div>
+      <div class="ex-low">
+        <section class="ex-card ex-main" id="exAll" aria-labelledby="exAllT">
+          <div class="ex-th"><h3 id="exAllT">تقارير الأسبوع</h3><div class="ex-tools"><label class="ex-s"><span aria-hidden="true">🔍</span><input id="exQ" type="search" placeholder="ابحث باسم الموظف" aria-label="بحث باسم الموظف"></label><select id="exDept" class="inp" aria-label="القسم"></select></div></div>
+          <div class="ex-chips" id="exChips" role="group" aria-label="تصفية حسب الحالة"></div>
+          <div class="ex-tw"><table class="ex-t"><thead><tr><th>الموظف</th><th>القسم</th><th>وقت الإرسال</th><th>الحالة</th><th>الاعتماد</th><th><span class="sr-only">فتح</span></th></tr></thead><tbody id="exRows"></tbody></table></div>
+        </section>
+        <aside class="ex-side">
+          <section class="ex-card"><h3>يحتاج متابعة</h3><div id="exFollow"></div></section>
+          <section class="ex-card"><h3>نسبة الالتزام بالموعد</h3><div id="exRate"></div><p class="ex-fn">لهذا الأسبوع · من أرسل في الموعد ÷ عدد الموظفين</p></section>
+        </aside>
+      </div>
+    </div>
+  </div></div>
   <div class="view hidden" id="v-mystats"><div class="wrap">
     <section class="rh"><div class="rh-t"><span class="rh-ic">📈</span><div><h2>إحصائياتي</h2><p id="msSub">أداؤك في إعداد التقارير الأسبوعية وإرسالها</p></div></div><button class="btn mh-new" data-go="new"><span>+</span> تقرير جديد</button></section>
     <div id="msWin" class="ms-win"></div>
@@ -1335,7 +1405,7 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
           <input class="inp" id="nJob" placeholder="المسمى الوظيفي">
           <input class="inp" id="nPhone" placeholder="رقم الجوال 05xxxxxxxx" inputmode="tel" dir="ltr">
           <select class="inp" id="nDept"></select>
-          <select class="inp" id="nRole"><option value="employee">موظف</option><option value="manager">مدير قسم</option><option value="admin">مسؤول المنصة</option></select>
+          <select class="inp" id="nRole"><option value="employee">موظف</option><option value="manager">مدير قسم</option><option value="exec">المدير التنفيذي</option><option value="admin">مسؤول المنصة</option></select>
           <button class="btn btn-blue" id="nAdd">+ إضافة وإنشاء كود</button>
         </div>
         <div class="muted" style="font-size:12.5px;color:var(--muted)">يتم إنشاء كود دخول من 6 أرقام تلقائياً ويظهر لك مرة واحدة فقط لتسليمه للموظف.</div>
@@ -32849,8 +32919,9 @@ const LAYOUT = {
 const DATEBOX = { x: 36, y: 120, w: 205, h: 32, label: 66 };
 const TYPES = ['التقرير والخطة الأسبوعية','تقرير إنجاز شهري','تقرير إنجاز ربع سنوي','تقرير إنجاز سنوي','تقرير متابعة برنامج / نشاط','تقرير زيارة ميدانية','تقرير قياس رضا المستفيدين','تقرير خاص'];
 const STATUS = { draft:'مسودة', submitted:'بانتظار الاعتماد', approved:'معتمد', returned:'مُعاد للتعديل' };
-const ROLES = { employee:'موظف', manager:'مدير قسم', admin:'مسؤول المنصة' };
+const ROLES = { employee:'موظف', manager:'مدير قسم', admin:'مسؤول المنصة', exec:'المدير التنفيذي' };
 const ERR = {
+  EXEC_TAKEN:'يوجد مدير تنفيذي نشط بالفعل — أوقف حسابه أولاً أو غيّر نوعه', NOT_APPROVED:'يمكن كتابة الملاحظة بعد اعتماد مدير القسم للتقرير',
   FEATURE_OFF:'هذه الخدمة متوقفة حالياً', BAD_MESSAGE:'الرسالة فارغة أو أطول من المسموح', TOO_FAST:'أرسلت رسائل كثيرة في وقت قصير، انتظر قليلاً ثم حاول مرة أخرى',
   SUBMIT_NOT_OPEN:'لم يُفتح الإرسال للاعتماد بعد، ويُفتح في اليوم والوقت المحددين', BAD_PHONE:'رقم الجوال غير صحيح — اكتبه مثل 05xxxxxxxx', BAD_WINDOW:'يجب أن يكون وقت البداية قبل وقت النهاية',
   BAD_SETTINGS:'توجد قيمة غير صحيحة في الإعدادات', BAD_CHANNEL:'معرّف القناة ليس بالصيغة الصحيحة', PHONE_TAKEN:'رقم الجوال مسجّل لموظف آخر، ويجب أن يكون لكل موظف رقم مختلف', NEED_TEMPLATE:'اختر القالب الذي تريد تجربته', ADMIN_NO_PHONE:'أضف رقم جوالك أولاً في «الموظفون والأقسام»',
@@ -33024,7 +33095,8 @@ function fromServer(x){
   return { id:x.id, user_id:x.user_id, status:x.status, is_late: !!x.is_late, due_date: x.due_date, orient:x.orient || 'portrait', cal:x.cal || 'greg', type:x.type || TYPES[0], title:x.title || '',
     from:x.period_from || '', to:x.period_to || '', sections:(x.sections && x.sections.length) ? x.sections : defaultSections(),
     author:{ name:x.author_name, dept:x.dept_name || '', job:x.author_job || '', dept_id:x.dept_id ?? null }, submitted_at:x.submitted_at, review_note:x.review_note,
-    reviewer_name:x.reviewer_name, reviewed_at:x.reviewed_at, updated_at:x.updated_at, mine: x.user_id === S.user.id };
+    reviewer_name:x.reviewer_name, reviewed_at:x.reviewed_at, updated_at:x.updated_at, mine: x.user_id === S.user.id,
+    exec_note:x.exec_note || '', exec_note_by:x.exec_note_by || '', exec_note_at:x.exec_note_at || null };
 }
 const payload = (R) => ({ type:R.type, title:R.title, orient:R.orient, cal:R.cal, from:R.from, to:R.to, sections:R.sections });
 
@@ -33231,6 +33303,7 @@ let view = null;
 let revMode = 'all';
 const navKey = () => view === 'review' && S.user.role === 'manager' && revMode === 'pending' ? 'pending' : view;
 const NI = {
+  exec:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
   mystats:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"/><path d="M15 8h3v3"/></svg>',
   dash:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>',
   review:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 13h8M8 16h5"/></svg>',
@@ -33243,6 +33316,7 @@ function navItems(){
   const r = S.user.role;
   // department managers review and follow up — they don't write reports
   if (r === 'manager') return [['pending','مطلوب للاعتماد'], ['review','تقارير القسم'], ['dash','الإحصائيات']];
+  if (r === 'exec') return [['exec','لوحة الأقسام'], ['review','كل التقارير']];
   if (r === 'admin') return [['dash','الإحصائيات'], ['review','جميع التقارير'], ['mine','تقاريري'], ['editor','تقرير جديد']];
   return [['mystats','إحصائياتي'], ['mine','تقاريري'], ['editor','تقرير جديد']];
 }
@@ -33295,6 +33369,7 @@ function drawTabs(){
   const CHAT = ['chat','المحادثة',IC.chat], chatOn = r === 'admin' || FEAT.chat !== false;
   const items = isM ? (chatOn ? [['review','تقارير القسم',IC.review], ['dash','الإحصائيات',IC.dash], ['pending','مطلوب للاعتماد',IC.check,'fab'], CHAT, ['more','حسابي',IC.me]]
                               : [['review','تقارير القسم',IC.review], ['pending','مطلوب للاعتماد',IC.check,'fab'], ['dash','الإحصائيات',IC.dash]])
+    : r === 'exec' ? [['exec','الأقسام',IC.dash], ['review','كل التقارير',IC.review], ...(chatOn ? [CHAT] : []), ['more','حسابي',IC.me]]
     : r === 'admin' ? [['dash','الإحصائيات',IC.dash], ['review','جميع التقارير',IC.review], ['editor','تقرير جديد',IC.plus,'fab'], CHAT, ['more','الإدارة',IC.admin]]
     : chatOn ? [['mystats','إحصائياتي',IC.dash], ['mine','تقاريري',IC.mine], ['editor','تقرير جديد',IC.plus,'fab'], CHAT, ['more','حسابي',IC.me]]
              : [['mystats','إحصائياتي',IC.dash], ['mine','تقاريري',IC.mine], ['editor','تقرير جديد',IC.plus,'fab'], ['more','حسابي',IC.me]];
@@ -33331,6 +33406,8 @@ async function go(v, arg){
   if (view === 'editor' && MODE === 'template' && tplDirty && !await askConfirm('توجد تغييرات على النموذج لم تُحفظ. هل تريد الخروج دون حفظ؟')) return;
   if (v === 'pending') { revMode = 'pending'; v = 'review'; } else if (v === 'review' && !(arg && arg.keep)) revMode = 'all';
   if (S.user && S.user.role === 'manager' && ['editor','canvas','mine'].includes(v) && !(arg && typeof arg === 'object' && arg.id)) { v = 'review'; revMode = 'pending'; }
+  if (S.user && S.user.role === 'exec' && ['editor','canvas','mine','mystats','dash','pending','admin','tpls','settings','sugg'].includes(v)) v = 'exec';
+  if (S.user && S.user.role === 'exec' && v === 'review') { revMode = 'all'; if (!S.exSeen) { revSt = ''; S.exSeen = 1; } }
   if (view === 'canvas' && v !== 'canvas') await cvFlush();
   if (v === 'editor' && arg && typeof arg === 'object' && isCanvas(arg)) v = 'canvas';
   if (view === 'editor' && v !== 'editor') { await flushSave(); if (M) M.smartFresh = false; }
@@ -33346,6 +33423,7 @@ async function go(v, arg){
   if (v === 'settings') loadSettings();
   if (v === 'sugg') loadSugg();
   if (v === 'mystats') loadMyStats();
+  if (v === 'exec') loadExec();
   if (v === 'canvas') openCanvas(arg === 'new' ? null : arg);
   if (v === 'read') openRead(arg);
   window.scrollTo(0, 0);
@@ -33980,13 +34058,13 @@ $('#mineList').addEventListener('click', async (e) => {
 
 /* ---------------- review list (managers / admin) ---------------- */
 let depts = [];
-async function loadDepts(){ try { depts = (await rpc('rpt_admin_data', T())).departments || []; } catch(e){ depts = []; } }
+async function loadDepts(){ try { depts = S.user.role === 'exec' ? ((await rpc('rpt_exec_overview', T({ p_thu: isoDay(curThu()) }))).depts || []) : ((await rpc('rpt_admin_data', T())).departments || []); } catch(e){ depts = []; } }
 let REV = [], revSt = 'submitted';
 async function loadReview(){
-  const isAdmin = S.user.role === 'admin';
+  const isAdmin = ['admin','exec'].includes(S.user.role), isExec = S.user.role === 'exec';
   const pend = !isAdmin && revMode === 'pending';
   $('#revTitle').textContent = isAdmin ? 'جميع التقارير' : pend ? 'مطلوب للاعتماد' : 'تقارير القسم'; $('#fDeptWrap').classList.toggle('hidden', !isAdmin);
-  $('#revSub').textContent = isAdmin ? 'كل التقارير المرسلة من الأقسام — افتح أي تقرير لمراجعته أو اعتماده' : pend ? 'التقارير التي تنتظر قرارك — اعتمدها أو أعدها للتعديل' : `كل التقارير المرسلة من ${S.user.dept_name || 'القسم'}`;
+  $('#revSub').textContent = isExec ? 'كل التقارير المرسلة من الأقسام — افتح أي تقرير للاطلاع عليه' : isAdmin ? 'كل التقارير المرسلة من الأقسام — افتح أي تقرير لمراجعته أو اعتماده' : pend ? 'التقارير التي تنتظر قرارك — اعتمدها أو أعدها للتعديل' : `كل التقارير المرسلة من ${S.user.dept_name || 'القسم'}`;
   if (!isAdmin) { if (pend) revSt = 'submitted'; else if ($('#fStatus').dataset.mode !== 'all') revSt = ''; $('#fStatus').dataset.mode = pend ? 'pending' : 'all'; }
   $('#fStatus').value = revSt;
   if (isAdmin && $('#fDept').options.length <= 1) { await loadDepts(); $('#fDept').innerHTML = '<option value="">كل الأقسام</option>' + depts.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join(''); }
@@ -33999,7 +34077,7 @@ async function loadReview(){
   } catch (e) { box.className = 'empty'; box.textContent = errText(e); }
 }
 function paintReview(){
-  const isAdmin = S.user.role === 'admin', pend = !isAdmin && revMode === 'pending', box = $('#revList');
+  const isAdmin = S.user.role === 'admin', pend = !isAdmin && S.user.role !== 'exec' && revMode === 'pending', box = $('#revList');
   const c = (s) => REV.filter(r => r.status === s).length, late = REV.filter(r => r.is_late).length;
   $('#revKpi').innerHTML = [['wait','submitted',c('submitted'),'بانتظار الاعتماد'],['ok','approved',c('approved'),'معتمد'],['ret','returned',c('returned'),'مُعاد للتعديل'],['lt','late',late,'متأخر']]
     .filter(([k]) => !pend || k === 'wait' || k === 'lt')
@@ -34056,14 +34134,101 @@ $('#revList').addEventListener('click', async (e) => {
   const del = e.target.closest('[data-del]');
   if (del) { if (!await askConfirm('حذف هذا التقرير نهائياً؟')) return; await deleteReports([del.dataset.del]); loadReview(); return; }
   const row = e.target.closest('[data-open]'); if (!row) return;
-  try { busy(true, 'جارٍ فتح التقرير…'); const R = fromServer(await rpc('rpt_get_report', T({ p_id: row.dataset.open }))); busy(false); go('read', R); }
+  try { busy(true, 'جارٍ فتح التقرير…'); const R = fromServer(await rpc('rpt_get_report', T({ p_id: row.dataset.open }))); busy(false); execFrom = 'review'; go('read', R); }
   catch (er) { busy(false); toast(errText(er), true); }
 });
 
+/* ---------------- the executive manager ---------------- */
+let execFrom = 'exec';
+function execCard(R){
+  const ex = S.user.role === 'exec', has = !!R.exec_note;
+  if (!ex && !has) return '';
+  const when = R.exec_note_at ? fmtDT(R.exec_note_at) : '';
+  if (!ex) return `<div class="card xn-card"><div class="card-h"><span class="t">ملاحظة المدير التنفيذي</span></div><div class="card-b"><div class="xn-note">${esc(R.exec_note).replace(/\n/g, '<br>')}</div><div class="xn-meta">${esc(R.exec_note_by || 'المدير التنفيذي')}${when ? ' · ' + esc(when) : ''}</div></div></div>`;
+  if (R.status !== 'approved') return `<div class="card xn-card"><div class="card-h"><span class="t">ملاحظة المدير التنفيذي</span></div><div class="card-b"><div class="xn-wait">يمكنك كتابة ملاحظتك بعد أن يعتمد مدير القسم هذا التقرير.</div></div></div>`;
+  return `<div class="card xn-card"><div class="card-h"><span class="t">ملاحظتك على التقرير</span>${has ? '<span class="xn-tag">تظهر للموظف ومدير القسم</span>' : ''}</div><div class="card-b">
+    <div class="fld"><label for="xnText">اختيارية — تظهر للموظف ومدير القسم</label><textarea class="inp" id="xnText" maxlength="2000" style="min-height:96px" placeholder="اكتب ملاحظتك أو توجيهك…">${esc(R.exec_note)}</textarea></div>
+    ${has && when ? `<div class="xn-meta">آخر تحديث: ${esc(when)}</div>` : ''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-blue" id="xnSave">${has ? 'تحديث الملاحظة' : 'حفظ الملاحظة'}</button>${has ? '<button type="button" class="btn btn-ghost" id="xnDel">حذف الملاحظة</button>' : ''}</div></div></div>`;
+}
+function bindExecCard(R){
+  const save = async (txt) => { try { busy(true); const r = await rpc('rpt_exec_note', T({ p_id: R.id, p_note: txt })); busy(false);
+      R.exec_note = r.exec_note || ''; R.exec_note_by = r.exec_note_by || ''; R.exec_note_at = r.exec_note_at || null; EXO.cache = {};
+      toast(txt ? 'تم حفظ ملاحظتك ✓' : 'تم حذف الملاحظة'); openRead(R); } catch (e) { busy(false); toast(errText(e), true); } };
+  const b = $('#xnSave'); if (b) b.onclick = () => { const t = $('#xnText').value.trim(); if (!t) { toast('اكتب الملاحظة أولاً', true); $('#xnText').focus(); return; } save(t); };
+  const d = $('#xnDel'); if (d) d.onclick = async () => { if (await askConfirm('حذف ملاحظتك على هذا التقرير؟')) save(''); };
+}
+
+const EXO = { thu: null, data: null, f: '', dept: '', q: '', cache: {} };
+const EX_ST = (rep) => !rep || rep.status === 'draft' ? 'none' : rep.status === 'approved' ? 'ok' : rep.status === 'returned' ? 'ret' : 'wait';
+const EX_LB = { ok: 'معتمد', wait: 'بانتظار الاعتماد', ret: 'أُعيد للتعديل', none: 'لم يُرسل' };
+async function loadExec(){
+  if (!WIN.now) await loadWin();
+  if (!EXO.thu) EXO.thu = curThu();
+  const key = isoDay(EXO.thu), box = $('#exBody');
+  $('#exWeek').textContent = wkLabel(EXO.thu, true); $('#exNow').classList.toggle('hidden', key === isoDay(curThu()));
+  $('#exSub').textContent = `موعد الإرسال ${DAY_AR[EXO.thu.getDay()]} ${EXO.thu.getDate()} ${MON_G[EXO.thu.getMonth()]} ${EXO.thu.getFullYear()}`;
+  if (EXO.cache[key]) { EXO.data = EXO.cache[key]; paintExec(); }
+  else box.classList.add('ex-loading');
+  try { const d = await rpc('rpt_exec_overview', T({ p_thu: key })); EXO.cache[key] = d; if (isoDay(EXO.thu) === key) { EXO.data = d; paintExec(); } }
+  catch (e) { toast(errText(e), true); } finally { box.classList.remove('ex-loading'); }
+}
+function paintExec(){
+  const D = (EXO.data && EXO.data.depts) || [], all = [];
+  D.forEach(d => d.employees.forEach(e => all.push({ ...e, dept: d, st: EX_ST(e.report), late: !!(e.report && e.report.is_late && e.report.status !== 'draft') })));
+  const cnt = (k) => all.filter(x => x.st === k).length, sent = all.filter(x => x.st !== 'none').length, tot = all.length;
+  const nm = String((S.user || {}).name || '').trim().split(/\s+/)[0];
+  $('#exHello').textContent = (new Date().getHours() < 12 ? 'صباح الخير' : 'مساء الخير') + (nm ? ` يا ${nm}` : '');
+  const lateN = all.filter(x => x.late).length, missD = [...new Set(all.filter(x => x.st === 'none').map(x => x.dept.name))];
+  $('#exKpi').innerHTML = `
+    <div class="ex-k"><span>تقارير مُرسلة</span><b>${sent} <small>من ${tot}</small></b><i class="ex-pb"><i style="width:${tot ? Math.round(sent / tot * 100) : 0}%"></i></i></div>
+    <div class="ex-k"><span>معتمدة</span><b class="g">${cnt('ok')}</b><small>اعتمدها مديرو الأقسام</small></div>
+    <div class="ex-k"><span>بانتظار الاعتماد</span><b class="y">${cnt('wait')}</b><small>${lateN ? `منها ${lateN} ${lateN === 1 ? 'تقرير متأخر' : 'تقارير متأخرة'}` : 'لا يوجد تأخير'}${cnt('ret') ? ` · ${cnt('ret')} أُعيد للتعديل` : ''}</small></div>
+    <div class="ex-k"><span>لم تُرسل</span><b class="r">${cnt('none')}</b><small>${esc(missD.slice(0, 3).join(' · ') || 'الجميع أرسل')}</small></div>`;
+  $('#exDepts').innerHTML = D.map(d => { const E = d.employees.map(e => EX_ST(e.report)), n = E.length, c = (k) => E.filter(x => x === k).length, s = n - c('none');
+      const w = wkInfo(EXO.thu, d.week_start === 4 ? '__thu' : null), a = d.week_start === 4 ? addD(EXO.thu, -7) : w.a, b = d.week_start === 4 ? addD(EXO.thu, -1) : w.b;
+      const need = c('none') > 0 && s === 0;
+      return `<article class="ex-d ${need ? 'need' : ''}"><div class="ex-dh"><div><h3>${esc(d.name)}</h3><p>${d.manager ? 'المدير: ' + esc(d.manager) + ' · ' : ''}${n === 1 ? 'موظف واحد' : n === 2 ? 'موظفان' : n + ' موظفين'}</p></div>
+        ${d.week_start === 4 ? '<span class="ex-tag">الخميس – الأربعاء</span>' : need ? '<span class="ex-tag r">يحتاج متابعة</span>' : ''}</div>
+        <div class="ex-dn"><b>${s}/${n}</b><span>${s === 0 ? 'لم يُرسل بعد' : s === 1 && n === 1 ? 'أرسل' : 'أرسلوا'} · ${esc(shortRange(a, b))}</span></div>
+        <div class="ex-bar">${['ok','wait','ret','none'].map(k => c(k) ? `<i class="${k}" style="flex:${c(k)}"></i>` : '').join('')}</div>
+        <div class="ex-dl"><span>${c('ok')} معتمد</span><span>${c('wait')} بانتظار</span>${c('ret') ? `<span>${c('ret')} أُعيد</span>` : ''}<span>${c('none')} لم يُرسل</span></div>
+        <button type="button" class="ex-db" data-xd="${d.id}">عرض تقارير القسم</button></article>`; }).join('') || '<div class="re"><h3>لا توجد أقسام بها موظفون</h3></div>';
+  // follow-up and on-time
+  const fol = all.filter(x => x.st === 'none' || x.late || x.st === 'ret');
+  $('#exFollow').innerHTML = fol.length ? fol.slice(0, 8).map(x => `<div class="ex-f ${x.st === 'none' ? 'r' : 'y'}"><span class="ex-av">${esc((x.name || '؟').trim()[0])}</span><div><b>${esc(x.name)}</b><small>${esc(x.dept.name)} · ${x.st === 'none' ? 'لم يُرسل' : x.st === 'ret' ? 'أُعيد للتعديل' : 'أُرسل متأخراً'}</small></div></div>`).join('') + (fol.length > 8 ? `<div class="ex-more">و${fol.length - 8} آخرون</div>` : '')
+    : '<div class="ex-allok">الجميع أرسل في الموعد ✓</div>';
+  $('#exRate').innerHTML = D.map(d => { const n = d.employees.length, on = d.employees.filter(e => e.report && e.report.status !== 'draft' && !e.report.is_late).length, p = n ? Math.round(on / n * 100) : 0; return { d, p }; })
+    .sort((a, b) => b.p - a.p).map(({ d, p }) => `<div class="ex-r"><div><span>${esc(d.name)}</span><b>${p}%</b></div><i class="ex-pb lt"><i style="width:${Math.max(p, 2)}%"></i></i></div>`).join('');
+  // table
+  const L = all.filter(x => (!EXO.dept || String(x.dept.id) === EXO.dept) && (!EXO.f || x.st === EXO.f) && (!EXO.q || String(x.name).includes(EXO.q)))
+    .sort((a, b) => ({ wait: 0, ret: 1, ok: 2, none: 3 }[a.st] - { wait: 0, ret: 1, ok: 2, none: 3 }[b.st]) || String(b.report && b.report.submitted_at || '').localeCompare(String(a.report && a.report.submitted_at || '')));
+  const sel = $('#exDept'); if (sel.options.length !== D.length + 1) sel.innerHTML = '<option value="">كل الأقسام</option>' + D.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join(''); sel.value = EXO.dept;
+  const scope = all.filter(x => !EXO.dept || String(x.dept.id) === EXO.dept), sc = (k) => scope.filter(x => x.st === k).length;
+  $('#exChips').innerHTML = [['', 'الكل', scope.length], ['wait', 'بانتظار الاعتماد', sc('wait')], ['ok', 'معتمدة', sc('ok')], ...(sc('ret') ? [['ret', 'أُعيدت', sc('ret')]] : []), ['none', 'لم تُرسل', sc('none')]]
+    .map(([k, l, n]) => `<button type="button" data-xf="${k}" class="${EXO.f === k ? 'on' : ''}" aria-pressed="${EXO.f === k}">${l} <em>${n}</em></button>`).join('');
+  $('#exRows').innerHTML = L.length ? L.map(x => { const r = x.report, open = r && r.status !== 'draft';
+      return `<tr ${open ? `data-xo="${r.id}" tabindex="0"` : ''} class="${open ? 'op' : ''}"><td><b>${esc(x.name)}</b><small>${esc(x.job || '')}</small></td><td>${esc(x.dept.name)}</td>
+        <td>${open && r.submitted_at ? esc(fmtDT(r.submitted_at)) + (r.is_late ? ' <span class="ex-late">متأخر</span>' : '') : '<span class="mut">—</span>'}</td>
+        <td><span class="ex-st ${x.st}">${EX_LB[x.st]}</span>${r && r.has_exec_note ? ' <span class="ex-nt" title="عليه ملاحظتك">✎</span>' : ''}</td>
+        <td>${r && r.status === 'approved' && r.reviewer_name ? esc(r.reviewer_name) + (r.reviewed_at ? ' · ' + esc(fmtDT(r.reviewed_at)) : '') : '<span class="mut">—</span>'}</td>
+        <td>${open ? '<span class="ex-open">عرض</span>' : ''}</td></tr>`; }).join('')
+    : `<tr><td colspan="6" class="ex-empty">لا توجد نتائج مطابقة</td></tr>`;
+}
+$('#exPrev').onclick = () => { EXO.thu = addD(EXO.thu || curThu(), -7); loadExec(); };
+$('#exNext').onclick = () => { EXO.thu = addD(EXO.thu || curThu(), 7); loadExec(); };
+$('#exNow').onclick = () => { EXO.thu = curThu(); loadExec(); };
+$('#exChips').addEventListener('click', (e) => { const b = e.target.closest('[data-xf]'); if (b) { EXO.f = b.dataset.xf; paintExec(); } });
+$('#exDept').addEventListener('change', (e) => { EXO.dept = e.target.value; paintExec(); });
+$('#exQ').addEventListener('input', (e) => { EXO.q = e.target.value.trim(); paintExec(); });
+$('#exDepts').addEventListener('click', (e) => { const b = e.target.closest('[data-xd]'); if (!b) return; EXO.dept = b.dataset.xd; EXO.f = ''; paintExec(); $('#exAll').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+const exOpen = async (id) => { try { busy(true, 'جارٍ فتح التقرير…'); const R = fromServer(await rpc('rpt_get_report', T({ p_id: id }))); busy(false); execFrom = 'exec'; go('read', R); } catch (er) { busy(false); toast(errText(er), true); } };
+$('#exRows').addEventListener('click', (e) => { const t = e.target.closest('[data-xo]'); if (t) exOpen(t.dataset.xo); });
+$('#exRows').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const t = e.target.closest('[data-xo]'); if (t) exOpen(t.dataset.xo); } });
 /* ---------------- read / review one report ---------------- */
 let RR = null, readFrom = 'review';
 async function openRead(R){
-  RR = R; readFrom = R.mine ? 'mine' : 'review';
+  RR = R; readFrom = R.mine ? 'mine' : (S.user.role === 'exec' && execFrom === 'exec') ? 'exec' : 'review';
   $('#readTitle').textContent = (R.title || R.type); $('#readSt').innerHTML = stBadge(R.status) + lateB(R);
   $('#readDel').classList.toggle('hidden', S.user.role !== 'admin');
   $('#readDup').classList.toggle('hidden', !R.mine);
@@ -34073,10 +34238,12 @@ async function openRead(R){
       <span>النوع</span><b>${esc(R.type)}</b><span>الفترة</span><b>${esc(period(R)||'—')}</b><span>تاريخ الإرسال</span><b>${esc(fmtDT(R.submitted_at))}</b>
       ${R.reviewer_name ? `<span>المراجِع</span><b>${esc(R.reviewer_name)}</b><span>تاريخ المراجعة</span><b>${esc(fmtDT(R.reviewed_at))}</b>` : ''}</div>
       ${R.review_note ? `<div class="banner ${R.status}" style="margin:12px 0 0"><b>ملاحظة المراجِع</b><div class="note">${esc(R.review_note)}</div></div>` : ''}</div></div>
+    ${execCard(R)}
     ${canReview ? `<div class="card"><div class="card-h"><span class="t">قرار الاعتماد</span></div><div class="card-b">
       <div class="fld"><label>ملاحظات (مطلوبة عند الإعادة)</label><textarea class="inp" id="revNote" style="min-height:90px" placeholder="اكتب ملاحظاتك للموظف…"></textarea></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-ok" id="doApprove">✓ اعتماد</button><button class="btn btn-bad" id="doReturn">↩ إعادة للتعديل</button></div></div></div>` : ''}`;
   if (canReview) { $('#doApprove').onclick = () => review('approved'); $('#doReturn').onclick = () => review('returned'); }
+  bindExecCard(R);
   $('#readPages').innerHTML = '<div class="loading">جارٍ تجهيز المعاينة…</div>';
   $('#readPages').classList.remove('zoomed'); zoomable($('#readPages'), () => RR);
   await renderInto(R, $('#readPages'), $('#readPages').clientWidth - 10);
@@ -34271,7 +34438,7 @@ async function pollUnread(){
   const more = $('.nav-more > button'); if (more) more.classList.toggle('dot', !!UNREAD.suggest);
   if (CH.open) chatRefresh(true);
 }
-$('#brandHome').addEventListener('click', (e) => { e.preventDefault(); if (!S.user) return; const r = S.user.role; go(r === 'manager' ? 'pending' : r === 'admin' ? 'dash' : 'mystats'); });
+$('#brandHome').addEventListener('click', (e) => { e.preventDefault(); if (!S.user) return; const r = S.user.role; go(r === 'manager' ? 'pending' : r === 'admin' ? 'dash' : r === 'exec' ? 'exec' : 'mystats'); });
 
 /* chat drawer */
 const CH = { open: false, user: null, list: null, timer: null, last: 0 };
@@ -35021,9 +35188,10 @@ function welcome(user, over, preview){
     const hi = h >= 4 && h < 12 ? ['☀️', 'صباح الخير'] : h >= 12 && h < 17 ? ['🌤️', 'طاب يومك'] : ['🌙', 'مساء الخير'];
     const lines = C.lines.length ? C.lines : [''], wish = C.wishes.length ? C.wishes : [''];
     const pick = (a) => a[Math.floor(Math.random() * a.length)];
-    let role = user.role === 'admin' ? C.role_admin : user.role === 'manager' ? C.role_manager : C.role_employee;
+    let role = user.role === 'admin' ? C.role_admin : user.role === 'manager' ? C.role_manager : user.role === 'exec' ? '' : C.role_employee;
     if (!String(role || '').trim()) {
       if (user.role === 'admin') role = 'جميع الأقسام والتقارير بين يديك';
+      else if (user.role === 'exec') role = 'تقارير جميع الأقسام بين يديك';
       else if (user.role === 'manager') role = 'تقارير فريقك بانتظار متابعتك';
       else { try { const w = winState(null); role = w.st === 'open' ? 'باب الإرسال للاعتماد مفتوح الآن — بالتوفيق في تقريرك' : 'أعدّ تقريرك في الوقت المناسب لك، والإرسال يوم {يوم_الإرسال} — مع تمنياتنا بالتوفيق'; } catch (e) { role = 'أعدّ تقريرك في أي وقت خلال الأسبوع'; } }
     }
@@ -35057,7 +35225,7 @@ function enter(user){
   S.user = user; loadFeatures(); $('#uName').textContent = user.name; $('#uDept').textContent = (user.dept_name || '') + ' · ' + ROLES[user.role];
   $('#uAv').textContent = (user.name.trim()[0] || '؟'); show('app'); view = null;
   loadWin().then(() => { paintWin(); repaintWin(); });
-  go(user.role === 'manager' ? 'pending' : user.role === 'admin' ? 'dash' : 'mystats');
+  go(user.role === 'manager' ? 'pending' : user.role === 'admin' ? 'dash' : user.role === 'exec' ? 'exec' : 'mystats');
 }
 function endSession(){ chatClose(); clearInterval(unreadTimer); $('#chatBtn').classList.add('hidden'); setTimeout(loadLoginOptions, 0); document.body.classList.remove('tabs', 'typing'); $('#tabbar').innerHTML = ''; S = { token:null, user:null }; ls.del('rpt_token'); M = null; dirty = false; $('#code').value = ''; show('login'); }
 async function login(){
