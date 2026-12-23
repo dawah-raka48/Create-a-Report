@@ -518,6 +518,7 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 .mg-cell{background:repeating-linear-gradient(-45deg,#f6f7f9 0 8px,#eef1f5 8px 16px)!important;color:var(--muted);font-size:12.5px;display:flex;align-items:center;min-height:42px;flex:1;cursor:default}
 #tbd{position:fixed;inset:0;z-index:9995;display:grid;place-items:center;padding:16px;background:rgba(6,22,43,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 .tbd-card{width:min(760px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:#fff;border-radius:24px;box-shadow:0 40px 90px rgba(0,0,0,.35);overflow:hidden;animation:tbdIn .3s cubic-bezier(.3,1.3,.5,1)}
+#tbd[data-shown] .tbd-card{animation:none}
 @keyframes tbdIn{from{transform:translateY(16px) scale(.97);opacity:0}}
 .tbd-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px 10px}.tbd-h h2{margin:0;font:700 20px Messiri;color:var(--blue)}.tbd-h p{margin:2px 0 0;font-size:13px;color:var(--muted)}
 .tbd-x{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;color:var(--muted)}
@@ -534,6 +535,7 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 .tbd-f{display:flex;gap:8px;padding:12px 20px 16px;border-top:1px solid var(--line)}
 @media (max-width:760px){.tbd-cols{grid-template-columns:1fr}#tbd{padding:0;place-items:end stretch}.tbd-card{border-radius:24px 24px 0 0;max-height:92vh}}
 @media (prefers-reduced-motion:reduce){.tbd-card{animation:none}}
+.tbd-cnt{align-self:center;font:700 12.5px Taj;color:#1f5687;background:#e8f0f9;border-radius:20px;padding:5px 12px}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -33670,10 +33672,18 @@ $('#ed').addEventListener('click', async (e) => {
 /* ---------------- table settings: column titles + merged cells ---------------- */
 function tblDialog(si){
   const s = M.sections[si]; if (!s) return;
-  const st = { labels: s.cols.map(c => c.label), merges: JSON.parse(JSON.stringify(s.merges || [])), a: null, b: null, tab: 'cols' };
+  const st = { labels: s.cols.map(c => c.label), merges: JSON.parse(JSON.stringify(s.merges || [])), box: null, tab: 'cols' };
   const el = document.createElement('div'); el.id = 'tbd'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'tbdT');
   document.body.appendChild(el);
-  const sel = () => { if (!st.a) return null; const b = st.b || st.a; return { r: Math.min(st.a.r, b.r), c: Math.min(st.a.c, b.c), rs: Math.abs(st.a.r - b.r) + 1, cs: Math.abs(st.a.c - b.c) + 1 }; };
+  const sel = () => st.box ? { r: st.box.r1, c: st.box.c1, rs: st.box.r2 - st.box.r1 + 1, cs: st.box.c2 - st.box.c1 + 1 } : null;
+  // every tap adds the cell to the selection; the selection grows to a rectangle and swallows any merged block it touches
+  const addCell = (r, c) => {
+    if (!st.box) st.box = { r1: r, c1: c, r2: r, c2: c };
+    else if (st.box.r1 === r && st.box.r2 === r && st.box.c1 === c && st.box.c2 === c) { st.box = null; return; }
+    else st.box = { r1: Math.min(st.box.r1, r), c1: Math.min(st.box.c1, c), r2: Math.max(st.box.r2, r), c2: Math.max(st.box.c2, c) };
+    let grow = true; while (grow) { grow = false; const x = sel();
+      st.merges.forEach(m => { if (hits(m, x)) { const b = st.box, n = { r1: Math.min(b.r1, m.r), c1: Math.min(b.c1, m.c), r2: Math.max(b.r2, m.r + m.rs - 1), c2: Math.max(b.c2, m.c + m.cs - 1) };
+        if (n.r1 !== b.r1 || n.c1 !== b.c1 || n.r2 !== b.r2 || n.c2 !== b.c2) { st.box = n; grow = true; } } }); } };
   const hits = (m, x) => !(x.r + x.rs <= m.r || m.r + m.rs <= x.r || x.c + x.cs <= m.c || m.c + m.cs <= x.c);
   const cellTxt = (r, c) => { const v = r[c.k]; return c.type === 'check' ? (v ? '✓' : '') : String(v ?? ''); };
   const draw = () => {
@@ -33687,8 +33697,8 @@ function tblDialog(si){
       <div class="tbd-tabs" role="tablist"><button type="button" role="tab" aria-selected="${st.tab === 'cols'}" class="${st.tab === 'cols' ? 'on' : ''}" data-tab="cols">عناوين الأعمدة</button><button type="button" role="tab" aria-selected="${st.tab === 'merge'}" class="${st.tab === 'merge' ? 'on' : ''}" data-tab="merge">دمج الخلايا${st.merges.length ? ` <em>${st.merges.length}</em>` : ''}</button></div>
       <div class="tbd-b">${st.tab === 'cols'
         ? `<p class="tbd-hint">عدّل عنوان أي عمود كما تريد أن يظهر في رأس الجدول.</p><div class="tbd-cols">` + s.cols.map((c, ci) => `<label class="tbd-c"><span>${ci + 1}</span><input class="inp" data-lbl="${ci}" value="${esc(st.labels[ci] || '')}" maxlength="60" aria-label="عنوان العمود ${ci + 1}"></label>`).join('') + `</div>`
-        : `<p class="tbd-hint">اضغط على خلية للبداية، ثم على خلية أخرى في نفس الصف <b>(دمج عرضي)</b> أو نفس العمود <b>(دمج طولي)</b> أو بينهما، ثم «دمج». يبقى نص الخلية الأولى فقط.</p>${grid}
-           <div class="tbd-act"><button type="button" class="btn btn-blue btn-sm" data-t="merge" ${canMerge ? '' : 'disabled'}>⊞ دمج الخلايا المحددة</button><button type="button" class="btn btn-ghost btn-sm" data-t="split" ${inside ? '' : 'disabled'}>⊟ إلغاء الدمج</button>${x ? '<button type="button" class="btn btn-ghost btn-sm" data-t="clear">إلغاء التحديد</button>' : ''}</div>`}</div>
+        : `<p class="tbd-hint">اضغط على الخلايا التي تريد دمجها واحدةً تلو الأخرى، في نفس الصف <b>(دمج عرضي)</b> أو نفس العمود <b>(دمج طولي)</b> أو كتلة منهما، ثم «دمج». يبقى نص الخلية الأولى فقط.</p>${grid}
+           <div class="tbd-act">${x ? `<span class="tbd-cnt" aria-live="polite">المحدد: ${x.rs * x.cs} ${x.rs * x.cs === 1 ? 'خلية' : x.rs * x.cs <= 10 ? 'خلايا' : 'خلية'}</span>` : ''}<button type="button" class="btn btn-blue btn-sm" data-t="merge" ${canMerge ? '' : 'disabled'}>⊞ دمج الخلايا المحددة</button><button type="button" class="btn btn-ghost btn-sm" data-t="split" ${inside ? '' : 'disabled'}>⊟ إلغاء الدمج</button>${x ? '<button type="button" class="btn btn-ghost btn-sm" data-t="clear">إلغاء التحديد</button>' : ''}</div>`}</div>
       <div class="tbd-f"><button type="button" class="btn btn-blue" data-t="save">حفظ</button><button type="button" class="btn btn-ghost" data-t="close">إلغاء</button></div></div>`;
   };
   const close = () => { el.remove(); document.removeEventListener('keydown', esc_); };
@@ -33699,16 +33709,16 @@ function tblDialog(si){
     if (e.target === el) return close();
     const tb = e.target.closest('[data-tab]'); if (tb) { st.tab = tb.dataset.tab; draw(); return; }
     const c = e.target.closest('[data-cell]'); if (c) { const [r, cc] = c.dataset.cell.split(',').map(Number);
-      if (!st.a || st.b) { st.a = { r, c: cc }; st.b = null; } else st.b = { r, c: cc }; draw(); const f = el.querySelector(`[data-cell="${r},${cc}"]`); if (f) f.focus(); return; }
+      addCell(r, cc); draw(); const f = el.querySelector(`[data-cell="${r},${cc}"]`); if (f) f.focus(); return; }
     const t = e.target.closest('[data-t]'); if (!t) return; const a = t.dataset.t, x = sel();
     if (a === 'close') return close();
-    if (a === 'clear') { st.a = st.b = null; draw(); return; }
-    if (a === 'merge' && x) { st.merges = st.merges.filter(m => !hits(m, x)); st.merges.push(x); st.a = st.b = null; draw(); return; }
-    if (a === 'split' && x) { st.merges = st.merges.filter(m => !hits(m, x)); st.a = st.b = null; draw(); return; }
+    if (a === 'clear') { st.box = null; draw(); return; }
+    if (a === 'merge' && x) { st.merges = st.merges.filter(m => !hits(m, x)); st.merges.push(x); st.box = null; draw(); return; }
+    if (a === 'split' && x) { st.merges = st.merges.filter(m => !hits(m, x)); st.box = null; draw(); return; }
     if (a === 'save') { s.cols.forEach((c, ci) => { const v = String(st.labels[ci] || '').trim(); if (v) c.label = v; });
       s.merges = st.merges; fixMerges(s); close(); const y = $('.editor').scrollTop; drawEditor(); $('.editor').scrollTop = y; changed(); toast('تم حفظ إعدادات الجدول ✓'); }
   });
-  draw(); setTimeout(() => { const f = el.querySelector('input, [data-tab]'); if (f) f.focus(); }, 50);
+  draw(); setTimeout(() => { el.dataset.shown = '1'; const f = el.querySelector('input, [data-tab]'); if (f) f.focus(); }, 350);
 }
 /* ---------------- voice dictation (Arabic) ---------------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
