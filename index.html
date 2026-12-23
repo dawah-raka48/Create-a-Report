@@ -536,6 +536,10 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 @media (max-width:760px){.tbd-cols{grid-template-columns:1fr}#tbd{padding:0;place-items:end stretch}.tbd-card{border-radius:24px 24px 0 0;max-height:92vh}}
 @media (prefers-reduced-motion:reduce){.tbd-card{animation:none}}
 .tbd-cnt{align-self:center;font:700 12.5px Taj;color:#1f5687;background:#e8f0f9;border-radius:20px;padding:5px 12px}
+.pdates{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fbf7ea;border:1px dashed #e2cf98;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.pdates .pd-l{display:inline-flex;align-items:center;gap:6px;font:700 13.5px Taj;color:#6b5a26}.pdates label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#4a5868}
+.pdates .inp{width:auto;padding:6px 8px;min-height:38px}.pd-auto{font-style:normal;font:700 11.5px Taj;color:#1e8a5a;background:#e6f5ee;border-radius:20px;padding:3px 10px}
+@media (max-width:760px){.pdates label{flex:1 1 140px}.pdates .inp{flex:1}}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -32931,9 +32935,9 @@ function defaultSections(){ return [
   { id:'notes', kind:'text', heading:'ملاحظات', on:false, text:'' },
 ]; }
 function newReport(){
-  const wr = wkRange(curThu());
+  const wr = wkRange(curThu(), S.user ? S.user.dept_id : null);
   return { id:null, status:'draft', orient:'portrait', cal:'greg', type:TYPES[0], title:'', from:wr.from, to:wr.to, sections:defaultSections(),
-           author:{ name:S.user.name, dept:S.user.dept_name || '', job:S.user.job || '' }, mine:true };
+           author:{ name:S.user.name, dept:S.user.dept_name || '', job:S.user.job || '', dept_id:S.user.dept_id ?? null }, mine:true };
 }
 const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 /* ---------- weeks: every Thursday of a month is one week; the report covers Saturday→Thursday, the plan the next Saturday→Thursday ---------- */
@@ -32950,25 +32954,36 @@ function curThu(){
     return addD(dl, -((dl.getDay() - 4 + 7) % 7));
   } catch (e) { const t = ksaDay(), w = t.getDay(); return w === 5 ? addD(t, -1) : addD(t, (4 - w + 7) % 7); }
 }
-function wkInfo(thu){ return { n: Math.ceil(thu.getDate() / 7), m: thu.getMonth(), y: thu.getFullYear(), thu, sat: addD(thu, -5) }; }
+/* each week is named after its submission Thursday. Most departments report Saturday→Thursday;
+   departments set to start on Thursday (الجاليات) report Thursday→Wednesday, ending the day before. */
+const thuDept = (dep) => { try { return dep != null && (WIN.thu_depts || []).map(Number).includes(+dep); } catch (e) { return false; } };
+const repDept = (R) => R ? (R.dept_id ?? (R.author && R.author.dept_id) ?? (R.mine && S.user ? S.user.dept_id : null)) : (S.user ? S.user.dept_id : null);
+const DAY_AR = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function wkInfo(thu, dep){ const T = thuDept(dep), a = addD(thu, T ? -7 : -5), b = T ? addD(thu, -1) : thu;
+  return { n: Math.ceil(thu.getDate() / 7), m: thu.getMonth(), y: thu.getFullYear(), thu, sat: a, a, b, dep }; }
 function wkLabel(thu, noYear){ const w = wkInfo(thu); return `الأسبوع ${ORD_W[w.n - 1]} من ${MON_G[w.m]}` + (noYear ? '' : ` ${w.y}`); }
-const wkRange = (thu) => ({ from: isoDay(addD(thu, -5)), to: isoDay(thu) });
+const wkRange = (thu, dep) => { const w = wkInfo(thu, dep); return { from: isoDay(w.a), to: isoDay(w.b) }; };
 const shortRange = (a, b) => a.getMonth() === b.getMonth() ? `${a.getDate()} – ${b.getDate()} ${MON_G[b.getMonth()]}` : `${a.getDate()} ${MON_G[a.getMonth()]} – ${b.getDate()} ${MON_G[b.getMonth()]}`;
 function isWeekly(R){ if (!R) return false; if (/أسبوع/.test(R.type || '')) return true; const a = isoToDate(R.from), b = isoToDate(R.to); return !!(a && b && (b - a) / 864e5 <= 7 && (b - a) >= 0); }
-function reportWeek(R){ if (!isWeekly(R)) return null; const thu = thuOf(R.to || R.from); return thu ? wkInfo(thu) : null; }
-const sumWeek = (r) => reportWeek({ type: r.type, from: r.period_from, to: r.period_to });
+function reportWeek(R){ if (!isWeekly(R)) return null; const thu = thuOf(R.to || R.from); return thu ? wkInfo(thu, repDept(R)) : null; }
+const sumWeek = (r) => reportWeek({ type: r.type, from: r.period_from, to: r.period_to, dept_id: r.dept_id });
 const wkBadge = (w, cls) => w ? `<span class="wkb ${cls || ''}" title="${esc(wkLabel(w.thu))}" aria-label="${esc(wkLabel(w.thu))}"><i>${MON_G[w.m]}</i><b>${'١٢٣٤٥'[w.n - 1]}</b></span>` : '';
 function wkPickHTML(R, key){
-  const w = reportWeek(R) || wkInfo(curThu()), nx = wkInfo(addD(w.thu, 7)), cur = isoDay(w.thu) === isoDay(curThu());
+  const dep = repDept(R), w = reportWeek(R) || wkInfo(curThu(), dep), nx = wkInfo(addD(w.thu, 7), dep), cur = isoDay(w.thu) === isoDay(curThu()), pr = planRange(R, nx);
   return `<div class="wkp">${wkBadge(w, 'lg')}<div class="wkp-t"><b>${esc(wkLabel(w.thu))}</b>
-      <span>التقرير: من السبت ${esc(shortRange(w.sat, w.thu))} · الخطة: ${esc(wkLabel(nx.thu, true))} (${esc(shortRange(nx.sat, nx.thu))})</span></div>
+      <span>التقرير: من ${DAY_AR[w.a.getDay()]} ${esc(shortRange(w.a, w.b))} · الخطة: ${esc(wkLabel(nx.thu, true))} (${esc(shortRange(pr.a, pr.b))})${pr.custom ? ' · معدّلة' : ''}</span></div>
     <div class="wkp-b"><button type="button" ${key}="-1" title="الأسبوع السابق">→ السابق</button>${cur ? '' : `<button type="button" ${key}="0" class="now">هذا الأسبوع</button>`}<button type="button" ${key}="1" title="الأسبوع التالي">التالي ←</button></div></div>`;
 }
 // next period of the same length: a week becomes the following week, a month-long range the following range
-function nextPeriod(from, to){
+// the plan's dates: automatic (the next week) unless the employee set them on the plan section
+const isPlanSec = (sec) => !!sec && (sec.id === 'plan' || /المخطط|خطة|القادم/.test(sec.heading || ''));
+function planRange(R, nx){ const ps = (R && R.sections || []).find(x => isPlanSec(x) && x.pfrom && x.pto);
+  if (ps) { const a = isoToDate(ps.pfrom), b = isoToDate(ps.pto); if (a && b) return { a, b, custom: true }; }
+  return { a: nx.a, b: nx.b, custom: false }; }
+function nextPeriod(from, to, dep){
   if (!from && !to) return { from:'', to:'' };
   const f = isoToDate(from || to), t = isoToDate(to || from);
-  if ((t - f) / 864e5 <= 7) return wkRange(addD(thuOf(isoDay(t)), 7));
+  if ((t - f) / 864e5 <= 7) return wkRange(addD(thuOf(isoDay(t)), 7), dep ?? repDept(null));
   const days = Math.round((t - f) / 864e5) + 1;
   const nf = new Date(t); nf.setDate(nf.getDate() + 1);
   const nt = new Date(nf); nt.setDate(nt.getDate() + days - 1);
@@ -32990,7 +33005,7 @@ function smartCarry(prev, t){
     else if (x.kind === 'text') x.text = '';
     else if (x.kind === 'list') { if (x.id === 'plan') x.items = ['', 'ما يستجد من أعمال.']; else if (x.id !== 'goals') x.items = ['']; }
   });
-  const p = nextPeriod(prev.from, prev.to);
+  const p = nextPeriod(prev.from, prev.to, repDept(prev));
   return Object.assign(newReport(), { orient: prev.orient, cal: prev.cal, type: prev.type, title: prev.title, from: p.from, to: p.to, sections: secs,
     smartFrom: { title: prev.title || prev.type, period: period(prev), moved } });
 }
@@ -33008,16 +33023,16 @@ async function duplicateReport(id){
 function fromServer(x){
   return { id:x.id, user_id:x.user_id, status:x.status, is_late: !!x.is_late, due_date: x.due_date, orient:x.orient || 'portrait', cal:x.cal || 'greg', type:x.type || TYPES[0], title:x.title || '',
     from:x.period_from || '', to:x.period_to || '', sections:(x.sections && x.sections.length) ? x.sections : defaultSections(),
-    author:{ name:x.author_name, dept:x.dept_name || '', job:x.author_job || '' }, submitted_at:x.submitted_at, review_note:x.review_note,
+    author:{ name:x.author_name, dept:x.dept_name || '', job:x.author_job || '', dept_id:x.dept_id ?? null }, submitted_at:x.submitted_at, review_note:x.review_note,
     reviewer_name:x.reviewer_name, reviewed_at:x.reviewed_at, updated_at:x.updated_at, mine: x.user_id === S.user.id };
 }
 const payload = (R) => ({ type:R.type, title:R.title, orient:R.orient, cal:R.cal, from:R.from, to:R.to, sections:R.sections });
 
 function exportModel(R){
-  const W = reportWeek(R), NX = W ? wkInfo(addD(W.thu, 7)) : null;
+  const W = reportWeek(R), NX = W ? wkInfo(addD(W.thu, 7), repDept(R)) : null;
   const title = (R.title || '').trim() || R.type;
   const info = [['اسم الموظف', R.author.name], ['القسم', R.author.dept || '—'], ['المسمى الوظيفي', R.author.job || '—'], ['نوع التقرير', R.type], ['الفترة', period(R) || '—'], ['تاريخ الرفع', uploadDate(R)]];
-  const PLAN_RX = /المخطط|خطة|القادم/; const planHd = (sec) => NX && (sec.id === 'plan' || PLAN_RX.test(sec.heading || '')) && !/الأسبوع (الأول|الثاني|الثالث|الرابع|الخامس)/.test(sec.heading || '') ? `${sec.heading} — ${wkLabel(NX.thu)} (${shortRange(NX.sat, NX.thu)})` : sec.heading;
+  const PLAN_RX = /المخطط|خطة|القادم/; const planHd = (sec) => NX && (sec.id === 'plan' || PLAN_RX.test(sec.heading || '')) && !/الأسبوع (الأول|الثاني|الثالث|الرابع|الخامس)/.test(sec.heading || '') ? (() => { const pr = planRange(R, NX), lab = wkLabel(NX.thu); return `${sec.heading} — ${lab} (${shortRange(pr.a, pr.b)})`; })() : sec.heading;
   const sections = R.sections.filter(filled).map(s0 => { const s = Object.assign({}, s0, { heading: planHd(s0) });
     if (s.kind === 'text') return { kind:'text', heading:s.heading, paragraphs: s.text.split(/\n+/).map(x => x.trim()).filter(Boolean) };
     if (s.kind === 'list') return { kind:'list', heading:s.heading, items: s.items.map(x => x.trim()).filter(Boolean) };
@@ -33373,7 +33388,7 @@ let TPLS = [];
 function tplToEditor(t){
   return { isTemplate:true, id:t.id || null, name:t.name, dept_id:t.dept_id ?? null, job:t.job || '', type:t.type || TYPES[0], title:t.title || '',
     orient:t.orient || 'landscape', cal:'greg', from:'', to:'', status:'draft', active: t.active !== false, sort:t.sort || 0,
-    sections: JSON.parse(JSON.stringify(t.sections || [])), author:{ name:'اسم الموظف', dept: t.dept_name || '', job: t.job || '' } };
+    sections: JSON.parse(JSON.stringify(t.sections || [])), author:{ name:'اسم الموظف', dept: t.dept_name || '', job: t.job || '', dept_id: t.dept_id ?? null } };
 }
 const NEW_TABLE = () => ({ id:'t'+Date.now(), kind:'table', heading:'مهام الأسبوع', on:true, custom:true,
   cols:[{k:'task',label:'المهمة',type:'text',w:3},{k:'days',label:'الأيام',type:'text',w:1.2},{k:'done',label:'أنجزت',type:'check',w:.8},{k:'notdone',label:'لم تنجز',type:'check',w:.8},{k:'why',label:'الأسباب',type:'text',w:1.4},{k:'count',label:'العدد',type:'num',w:.9}],
@@ -33576,6 +33591,10 @@ function edHTML(){
   M.sections.forEach((s, si) => {
     h += `<div class="card ${s.on?'':'off'}"><div class="card-h"><label class="sw" title="إظهار/إخفاء القسم"><input type="checkbox" data-act="toggle" data-s="${si}" ${s.on?'checked':''}><span></span></label>
       <input class="hd" data-s="${si}" data-f="heading" value="${esc(s.heading)}">${canDel(s) ? `<button type="button" class="x" data-act="delsec" data-s="${si}" title="حذف القسم">✕</button>` : ''}</div><div class="card-b">`;
+    if (MODE !== 'template' && isPlanSec(s) && reportWeek(M)) { const W = reportWeek(M), pr = planRange(M, wkInfo(addD(W.thu, 7), repDept(M)));
+      h += `<div class="pdates"><span class="pd-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> فترة الخطة</span>
+        <label>من <input type="date" class="inp" data-s="${si}" data-f="pfrom" value="${isoDay(pr.a)}"></label><label>إلى <input type="date" class="inp" data-s="${si}" data-f="pto" value="${isoDay(pr.b)}"></label>
+        ${pr.custom ? `<button type="button" class="btn btn-ghost btn-sm" data-act="planauto" data-s="${si}" title="العودة إلى الأسبوع التالي تلقائياً">↺ تلقائي</button>` : '<em class="pd-auto">تلقائي</em>'}</div>`; }
     if (s.kind === 'text') h += `<textarea class="inp" data-s="${si}" data-f="text" placeholder="اكتب هنا… (كل سطر جديد = فقرة جديدة)">${esc(s.text)}</textarea>`;
     if (s.kind === 'note') h += MODE === 'template' ? `<textarea class="inp" data-s="${si}" data-f="text" placeholder="نص التنبيه الذي يُطبع أسفل التقرير">${esc(s.text)}</textarea>`
       : `<div class="muted" style="font-size:13px;line-height:1.8">${esc(s.text)}</div>`;
@@ -33636,12 +33655,16 @@ $('#ed').addEventListener('input', (e) => {
 $('#ed').addEventListener('change', (e) => { // column type/width changes reshape the row editors; type/period changes show or hide the week picker
   if (['type','from','to'].includes(e.target.dataset.f) && e.target.dataset.s === undefined) { const y = $('.editor').scrollTop; drawEditor(); $('.editor').scrollTop = y; setTimeout(paintWin, 50); return; }
   if (e.target.dataset.ck) { const y = $('.editor').scrollTop; drawEditor(); $('.editor').scrollTop = y; }
+  const f = e.target.dataset.f; if (f === 'pfrom' || f === 'pto') { const s = M.sections[+e.target.dataset.s]; const W = reportWeek(M);
+    if (s && W) { const nx = wkInfo(addD(W.thu, 7), repDept(M)); if (!s.pfrom) s.pfrom = isoDay(nx.a); if (!s.pto) s.pto = isoDay(nx.b);
+      if (s.pfrom > s.pto) { if (f === 'pfrom') s.pto = s.pfrom; else s.pfrom = s.pto; } }
+    const y = $('.editor').scrollTop; drawEditor(); $('.editor').scrollTop = y; changed(); }
 });
 $('#ed').addEventListener('click', async (e) => {
   const t = e.target.closest('[data-act]'); if (!t || locked()) return;
   const a = t.dataset.act, s = t.dataset.s !== undefined ? M.sections[+t.dataset.s] : null;
   if (a === 'orient') M.orient = t.dataset.v; else if (a === 'cal') M.cal = t.dataset.v; else if (a === 'toggle') s.on = t.checked;
-  else if (a === 'wk') { const v = +t.dataset.v, base = (reportWeek(M) || wkInfo(curThu())).thu; Object.assign(M, wkRange(v === 0 ? curThu() : addD(base, 7 * v))); setTimeout(paintWin, 50); }
+  else if (a === 'wk') { const v = +t.dataset.v, base = (reportWeek(M) || wkInfo(curThu(), repDept(M))).thu; Object.assign(M, wkRange(v === 0 ? curThu() : addD(base, 7 * v), repDept(M))); setTimeout(paintWin, 50); }
   else if (a === 'additem') s.items.push(''); else if (a === 'delitem') s.items.splice(+t.dataset.i, 1);
   else if (a === 'addrow') s.rows.push({ name:'', target:'', actual:'' }); else if (a === 'delrow') s.rows.splice(+t.dataset.r, 1);
   else if (a === 'mv') { const L = s[t.dataset.k], i = +t.dataset.i, j = i + +t.dataset.d; if (!L || j < 0 || j >= L.length) return;
@@ -33651,6 +33674,7 @@ $('#ed').addEventListener('click', async (e) => {
     if (el && !el.disabled) el.focus({ preventScroll: true }); changed(); return; }
   else if (a === 'addtrow') s.rows.push({}); else if (a === 'deltrow') { s.rows.splice(+t.dataset.r, 1); mergesAfter(s, 'delrow', +t.dataset.r); }
   else if (a === 'tblset') { tblDialog(+t.dataset.s); return; }
+  else if (a === 'planauto') { delete s.pfrom; delete s.pto; }
   else if (a === 'markall') { const k = t.dataset.col, other = checkPairs(s)[k], lbl = (s.cols.find(c => c.k === k) || {}).label || '';
     s.rows.forEach(r => { if (cellVal(r[s.cols[0].k])) { r[k] = true; if (other) r[other] = false; } });
     toast(`تم تعليم «${lbl}» لجميع الصفوف ✓ — أزل العلامة عمّا لا ينطبق`); }
@@ -33905,7 +33929,7 @@ async function loadMyStats(){
     : r.is_late ? '<span class="hs l">⏰ أُرسل متأخراً</span>' : '<span class="hs o">✓ في الموعد</span>';
   hb.innerHTML = `<div class="ms-h"><h3>🗓️ سجل الأسابيع</h3><span>كل تقاريرك الأسبوعية، ووقت إرسالها واعتمادها</span></div>` + (L.length
     ? `<div class="hl">` + L.map(r => { const w = sumWeek(r);
-        return `<button type="button" class="hr" data-open="${r.id}">${wkBadge(w)}<span class="hr-t"><b>${esc(wkLabel(w.thu))}</b><small>${esc(shortRange(w.sat, w.thu))}</small></span>
+        return `<button type="button" class="hr" data-open="${r.id}">${wkBadge(w)}<span class="hr-t"><b>${esc(wkLabel(w.thu))}</b><small>${esc(shortRange(w.a, w.b))}</small></span>
           <span class="hr-c"><small>الإرسال</small><b>${r.submitted_at ? esc(fmtDT(r.submitted_at)) : '—'}</b></span>
           <span class="hr-c"><small>الاعتماد</small><b>${r.status === 'approved' ? '✅ معتمد' : r.status === 'submitted' ? '⏳ بانتظار الاعتماد' : '—'}</b></span>${st(r)}</button>`; }).join('') + `</div>`
     : `<div class="ms-empty">لا توجد تقارير أسبوعية بعد. <button type="button" class="btn btn-sm" data-go="new">+ ابدأ تقرير هذا الأسبوع</button></div>`);
@@ -34696,7 +34720,7 @@ window.__wk = { period, thuOf, wkLabel, wkRange, addD, curThu, ksaToday: ksaDay,
 function cvWkPaint(){ const b = $('#cvWk'); if (!b || !CV) return; const ro = !!(CV.status && !['draft','returned'].includes(CV.status));
   b.innerHTML = isWeekly(CV) ? wkPickHTML(CV, 'data-cw') : ''; b.classList.toggle('ro', ro); }
 $('#cvWk').addEventListener('click', (e) => { const t = e.target.closest('[data-cw]'); if (!t || $('#cvWk').classList.contains('ro')) return;
-  const v = +t.dataset.cw, base = (reportWeek(CV) || wkInfo(curThu())).thu; Object.assign(CV, wkRange(v === 0 ? curThu() : addD(base, 7 * v)));
+  const v = +t.dataset.cw, base = (reportWeek(CV) || wkInfo(curThu(), repDept(CV))).thu; Object.assign(CV, wkRange(v === 0 ? curThu() : addD(base, 7 * v), repDept(CV)));
   $('#cvFrom').value = CV.from; $('#cvTo').value = CV.to; cvWkPaint(); cvChanged(); cvPaintSheet(); setTimeout(paintWin, 50); });
 function secHTML(x){
   return `<div class="rsec" data-id="${esc(x.id)}"><div class="rsec-tools"><button type="button" data-sa="up" title="تحريك لأعلى">↑</button><button type="button" data-sa="down" title="تحريك لأسفل">↓</button><button type="button" data-sa="del" title="حذف القسم">✕</button></div>
