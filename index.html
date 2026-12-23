@@ -588,6 +588,15 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
   .ex-t{min-width:0}.ex-t thead{display:none}.ex-t tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 4px;border-bottom:1px solid #eef2f7}.ex-t td{border:0;padding:0}
   .ex-t td:nth-child(2){grid-column:1;grid-row:2;font-size:12px;color:#5b6b7c}.ex-t td:nth-child(3){grid-column:1;grid-row:3;font-size:12px;color:#5b6b7c}.ex-t td:nth-child(4){grid-column:2;grid-row:1}.ex-t td:nth-child(5){display:none}.ex-t td:nth-child(6){display:none}.ex-t tr.op td:first-child b::after{content:' ›';color:#8a94a3}
   .ex-s input{width:110px}}
+.rmd{border:1px solid var(--line);border-radius:16px;padding:14px;margin:6px 0 14px;background:#fbfcfe}
+.rmd-h b{display:block;font:700 15px Taj;color:var(--blue)}.rmd-h span{font-size:12.5px;color:var(--muted)}
+.rmd-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}.rmd-r{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rmd-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 12px Taj;margin-bottom:6px}
+.rmd-f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:700}.rmd-f .inp{min-height:40px;width:auto}
+.rmd-p{flex:1;min-width:140px;align-self:center;font:700 12.5px Taj;color:#17714a;background:#e6f5ee;border-radius:20px;padding:5px 12px;text-align:center}.rmd-p.bad{color:#a33a2c;background:#fdeceb}
+.rmd-x{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid #f0d4cf;background:#fdf4f2;color:#a33a2c;cursor:pointer;align-self:center}
+.rmd-a{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:760px){.rmd-f{flex:1 1 130px}.rmd-f .inp{width:100%}}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -34571,7 +34580,7 @@ async function loadFeatSwitches(){ try { FEAT = await rpc('rpt_features', T()); 
     toast(chat ? (on ? 'تم تفعيل المحادثة مع مسؤول المنصة' : 'تم إيقاف المحادثة') : (on ? 'تم تفعيل صندوق المقترحات' : 'تم إيقاف صندوق المقترحات')); }
   catch (er) { e.target.checked = !on; toast(errText(er), true); }
 }));
-async function loadSettings(){
+async function loadSettings(){ RMD = null;
   loadFeatSwitches();
   loadThemePick();
   const box = $('#setBody'); box.className = 'loading'; box.textContent = 'جارٍ التحميل…';
@@ -34626,8 +34635,8 @@ function drawSettings(){
       </div>
       <div class="set-row" style="grid-template-columns:1fr 1fr">
         <div class="fld"><label>كود لغة القوالب</label><input class="inp" id="sLang" dir="ltr" value="${esc(x.wa_lang || 'ar')}"></div>
-        <div class="fld"><label>التذكير قبل نهاية الموعد بـ (دقيقة)</label><input type="number" class="inp" id="sRem" min="10" max="600" step="10" value="${x.wa_remind_min}"></div>
       </div>
+      <div class="rmd" id="rmdBox">${remindHTML(x)}</div>
       <div class="set-sec">قوالب الرسائل (يجب إنشاؤها بالأسماء نفسها في ${x.wa_provider === 'hatif' ? 'هاتف' : 'Meta'})</div>
       <div class="tplbox" style="border-color:#bfe3d0;background:#f4fbf7"><div class="hd"><b>🔐 كود الدخول بواتساب</b><label class="sw" title="تشغيل/إيقاف الدخول بواتساب"><input type="checkbox" id="sOtpOn" ${x.otp_enabled ? 'checked' : ''}><span></span></label><input class="inp" data-tpl="wa_tpl_otp" value="${esc(x.wa_tpl_otp || '')}" style="width:150px"></div>
         <div class="set-note">إذا نسي الموظف كوده يكتب رقم جواله في صفحة الدخول فيصله رمز مؤقت (صالح 10 دقائق) عبر واتساب، ويبقى كوده الأصلي دون تغيير.<br>
@@ -34658,12 +34667,38 @@ $('#setBody').addEventListener('change', async (e) => {
     toast(id === 'sWaOn' ? (on ? '✓ تم تفعيل تنبيهات واتساب، وأصبح الدخول عبر واتساب متاحاً في صفحة الدخول' : 'تم إيقاف تنبيهات واتساب') : (on ? '✓ تم تفعيل الدخول برمز واتساب' : 'تم إيقاف الدخول برمز واتساب'));
   } catch (er) { e.target.checked = !on; toast(errText(er), true); }
 });
+/* WhatsApp reminders: up to three, each on a day relative to the send day, at a set time */
+let RMD = null;
+function remindHTML(x){
+  if (!RMD) RMD = JSON.parse(JSON.stringify(x.wa_remind_times || [{ d: 0, t: '19:00' }]));
+  const wd = +x.win_day, dayOf = (d) => DAY_AR[(wd - d + 7) % 7];
+  const opt = (d) => [0, 1, 2, 3].map(k => `<option value="${k}" ${k === +d ? 'selected' : ''}>${k === 0 ? `يوم الإرسال (${dayOf(0)})` : k === 1 ? `قبله بيوم (${dayOf(1)})` : k === 2 ? `قبله بيومين (${dayOf(2)})` : `قبله بثلاثة أيام (${dayOf(3)})`}</option>`).join('');
+  const t12 = (t) => { const [h, m] = String(t || '').split(':').map(Number); return isNaN(h) ? '' : `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'ص' : 'م'}`; };
+  const late = (r) => +r.d === 0 && r.t >= String(x.win_to || '').slice(0, 5);
+  return `<div class="rmd-h"><div><b>مواعيد تذكير الموظفين</b><span>تصل رسالة التذكير على واتساب لمن لم يرسل تقريره بعد فقط — حتى 3 تذكيرات</span></div></div>
+    <div class="rmd-list">${RMD.map((r, i) => `<div class="rmd-r"><span class="rmd-n">${i + 1}</span>
+      <label class="rmd-f"><span>اليوم</span><select class="inp" data-rd="${i}">${opt(r.d)}</select></label>
+      <label class="rmd-f"><span>الساعة</span><input type="time" class="inp" data-rt="${i}" value="${esc(r.t)}"></label>
+      <span class="rmd-p ${late(r) ? 'bad' : ''}">${late(r) ? 'بعد إغلاق باب الإرسال — لن يُرسل' : `${dayOf(r.d)} ${t12(r.t)}`}</span>
+      ${RMD.length > 1 ? `<button type="button" class="rmd-x" data-rx="${i}" aria-label="حذف التذكير ${i + 1}" title="حذف">✕</button>` : ''}</div>`).join('')}</div>
+    <div class="rmd-a">${RMD.length < 3 ? '<button type="button" class="btn btn-ghost btn-sm" id="rmdAdd">+ إضافة تذكير</button>' : ''}<button type="button" class="btn btn-blue btn-sm" id="rmdSave">حفظ مواعيد التذكير</button></div>
+    <div class="set-note">باب الإرسال: ${esc(DAY_AR[wd] || '')} من ${t12(x.win_from)} إلى ${t12(x.win_to)} بتوقيت السعودية. ${x.wa_enabled ? '' : '<b>تنبيهات واتساب متوقفة حالياً — فعّلها من الأعلى ليصل التذكير.</b>'}</div>`;
+}
+const rmdPaint = () => { const b = $('#rmdBox'); if (b) b.innerHTML = remindHTML(ST); };
+$('#setBody').addEventListener('change', (e) => { const d = e.target.dataset;
+  if (d.rd !== undefined) { RMD[+d.rd].d = +e.target.value; rmdPaint(); }
+  if (d.rt !== undefined) { RMD[+d.rt].t = e.target.value; rmdPaint(); } });
 $('#setBody').addEventListener('click', async (e) => {
   const t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'rmdAdd') { RMD.push({ d: 0, t: '12:00' }); rmdPaint(); return; }
+  if (t.dataset.rx !== undefined) { RMD.splice(+t.dataset.rx, 1); rmdPaint(); return; }
+  if (t.id === 'rmdSave') { if (RMD.some(r => !/^\d{2}:\d{2}$/.test(r.t || ''))) return toast('اختر ساعة لكل تذكير', true);
+    try { busy(true); const r = await rpc('rpt_admin_set_reminders', T({ p_slots: RMD })); busy(false); ST.wa_remind_times = r.wa_remind_times; RMD = null; rmdPaint(); toast('تم حفظ مواعيد التذكير ✓'); }
+    catch (er) { busy(false); toast(errText(er), true); } return; }
   if (t.id === 'sSaveWin') return saveSettings({ win_day: +$('#sDay').value, win_from: $('#sFrom').value, win_to: $('#sTo').value }, 'تم حفظ موعد الإرسال ✓');
   if (t.dataset.p) { $$('#sProv button').forEach(b => b.classList.toggle('on', b === t)); $('#pvHatif').classList.toggle('hidden', t.dataset.p !== 'hatif'); $('#pvMeta').classList.toggle('hidden', t.dataset.p !== 'meta'); return; }
   if (t.id === 'sSaveWa') { const prov = ($('#sProv .on') || {}).dataset ? $('#sProv .on').dataset.p : 'hatif';
-    const d = { wa_enabled: $('#sWaOn').checked, otp_enabled: $('#sOtpOn').checked, wa_provider: prov, wa_lang: $('#sLang').value.trim(), wa_remind_min: +$('#sRem').value || 60 };
+    const d = { wa_enabled: $('#sWaOn').checked, otp_enabled: $('#sOtpOn').checked, wa_provider: prov, wa_lang: $('#sLang').value.trim() };
     $$('[data-tpl]').forEach(i => d[i.dataset.tpl] = i.value.trim());
     if (prov === 'hatif') { d.hatif_client_id = $('#hCid').value.trim(); d.hatif_channel_id = $('#hCh').value.trim(); const sc = $('#hSec').value.trim(); if (sc) d.hatif_client_secret = sc;
       if (d.wa_enabled && (!d.hatif_client_id || !d.hatif_channel_id || (!sc && !ST.hatif_has_secret))) return toast('لتفعيل التنبيهات أدخل معرّف العميل والسر ومعرّف القناة', true); }

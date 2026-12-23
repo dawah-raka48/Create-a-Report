@@ -1,6 +1,6 @@
 /* منصة التقارير — offline shell. Pages are network-first so every new version shows up right away;
    the saved copy is only used when there's no connection. Data calls to Supabase are never cached. */
-const CACHE = 'rpt-shell-v41';
+const CACHE = 'rpt-shell-v42';
 const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
