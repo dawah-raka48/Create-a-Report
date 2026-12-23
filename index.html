@@ -597,6 +597,22 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 .rmd-x{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid #f0d4cf;background:#fdf4f2;color:#a33a2c;cursor:pointer;align-self:center}
 .rmd-a{display:flex;gap:8px;flex-wrap:wrap}
 @media (max-width:760px){.rmd-f{flex:1 1 130px}.rmd-f .inp{width:100%}}
+.pk-go{margin-top:10px;width:100%;height:52px;border-radius:14px;border:1.5px solid #c9a24a;background:#fffaf0;color:#0b2541;font:700 15.5px Taj;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.pk-go:hover{background:#fbf2dc}.pk-go:disabled{opacity:.6}.pk-go svg{color:#a8862e}
+.pkm{position:fixed;inset:0;z-index:9996;display:grid;place-items:center;padding:18px;background:rgba(6,22,43,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}.pkm.in{opacity:1}
+.pkm-card{width:min(440px,100%);background:#fff;border-radius:24px;padding:24px;box-shadow:0 40px 90px rgba(0,0,0,.35);text-align:center;transform:translateY(14px);transition:transform .3s cubic-bezier(.3,1.3,.5,1)}.pkm.in .pkm-card{transform:none}
+.pkm-ic{width:74px;height:74px;margin:0 auto 10px;border-radius:22px;background:linear-gradient(145deg,#17426b,#0b2541);color:#e2c57a;display:grid;place-items:center;box-shadow:0 0 0 6px #fbf4df}.pkm-ic svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pkm-card h2{margin:0;font:700 20px Messiri;color:var(--blue)}.pkm-card p{margin:6px 0 12px;font-size:14px;line-height:1.8;color:#3a4654}
+.pkm-pts{list-style:none;margin:0 0 6px;padding:0;text-align:right;font-size:13px;color:#33475c;display:grid;gap:6px}.pkm-pts li{background:#f3f6fa;border-radius:12px;padding:8px 12px}.pkm-pts li::before{content:'✓ ';color:#1e8a5a;font-weight:800}
+.pkm-err{min-height:18px;font-size:12.5px;color:#c0392b;margin:6px 0}.pkm-act{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pkm-never{margin-top:10px;border:0;background:none;color:var(--muted);font:12.5px Taj;text-decoration:underline;cursor:pointer}
+.pkm-h{display:flex;align-items:center;gap:12px;text-align:right;margin-bottom:14px}.pkm-h .pkm-ic{width:52px;height:52px;margin:0;border-radius:16px;box-shadow:none;flex:none}.pkm-h .pkm-ic svg{width:28px;height:28px}.pkm-h>div{flex:1}.pkm-h p{margin:2px 0 0;font-size:12.5px}
+.pkm-x{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--muted)}
+.pkm-list{display:flex;flex-direction:column;gap:8px;text-align:right;margin-bottom:6px}.pkm-d{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pkm-di{flex:none;width:36px;height:36px;border-radius:11px;background:#f3f6fa;color:var(--blue);display:grid;place-items:center}.pkm-di svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.pkm-d>div{flex:1;min-width:0}.pkm-d b{display:block;font-size:14px}.pkm-d small{font-size:11.5px;color:var(--muted)}.pkm-none{background:#f3f6fa;border-radius:12px;padding:14px;font-size:13.5px;color:#4a5868;text-align:center}
+@media (prefers-reduced-motion:reduce){.pkm,.pkm-card{transition:none}}
+.pka-card{margin-bottom:16px}.pka-n{margin-inline-start:auto;font:700 12px Taj;color:#6b5a26;background:#fbf4df;border-radius:20px;padding:2px 10px}.pka-n:empty{display:none}.pka-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1245,6 +1261,7 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
     <div id="lpCode">
     <input id="code" class="code" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••" aria-label="كود الدخول">
     <button class="btn btn-blue" id="go">دخول</button>
+    <button type="button" class="pk-go hidden" id="pkGo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5c1.4 1 3.6 1 5 0"/></svg><span>الدخول ببصمة الوجه</span></button>
     <button type="button" class="lforgot hidden" id="lForgot">نسيت الكود؟ ادخل برقم جوالك عبر واتساب</button>
     </div>
     <div id="lpWa" class="hidden">
@@ -1388,6 +1405,7 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
   <div class="view hidden" id="v-settings"><div class="wrap">
     <div class="ph"><h2>الإعدادات والتنبيهات</h2></div>
     <div class="card th-card"><div class="card-h"><span class="t">🎨 شكل صفحة الدخول</span><span class="muted" style="font-size:12.5px">يظهر الشكل الذي يختاره المسؤول لجميع الموظفين</span></div><div class="card-b"><div class="th-pick" id="thPick"></div></div></div>
+    <div class="card pka-card"><div class="card-h"><span class="t">🔐 أجهزة الدخول ببصمة الوجه</span><span class="pka-n" id="pkaN"></span></div><div class="card-b"><div class="set-note">الأجهزة التي فعّل منها الموظفون الدخول بالبصمة أو الوجه. أزل أي جهاز مفقود أو لموظف ترك العمل، فلا يُقبل منه الدخول بعدها.</div><div id="pkaList" class="pka-list"></div></div></div>
     <div class="card ft-card"><div class="card-h"><span class="t">🧭 خدمات التواصل</span></div><div class="card-b ft-grid">
       <label class="ft-row"><span class="ft-ic">💬</span><span class="ft-tx"><b>المحادثة مع مسؤول المنصة</b><small>أيقونة في أعلى الصفحة يراسلك منها الموظفون مباشرة، وترد عليهم من نفس المكان</small></span><span class="sw"><input type="checkbox" id="fChat"><span></span></span></label>
       <label class="ft-row"><span class="ft-ic">💡</span><span class="ft-tx"><b>صندوق المقترحات بعد الإرسال</b><small>بعد إرسال التقرير تظهر للموظف نافذة يكتب فيها مقترحاته للتطوير، وتصلك في «مقترحات الموظفين»</small></span><span class="sw"><input type="checkbox" id="fSug"><span></span></span></label>
@@ -32930,6 +32948,7 @@ const TYPES = ['التقرير والخطة الأسبوعية','تقرير إن
 const STATUS = { draft:'مسودة', submitted:'بانتظار الاعتماد', approved:'معتمد', returned:'مُعاد للتعديل' };
 const ROLES = { employee:'موظف', manager:'مدير قسم', admin:'مسؤول المنصة', exec:'المدير التنفيذي' };
 const ERR = {
+  TOO_MANY_DEVICES:'وصلت للحد الأقصى من الأجهزة (10) — احذف جهازاً قديماً أولاً',
   EXEC_TAKEN:'يوجد مدير تنفيذي نشط بالفعل — أوقف حسابه أولاً أو غيّر نوعه', NOT_APPROVED:'يمكن كتابة الملاحظة بعد اعتماد مدير القسم للتقرير',
   FEATURE_OFF:'هذه الخدمة متوقفة حالياً', BAD_MESSAGE:'الرسالة فارغة أو أطول من المسموح', TOO_FAST:'أرسلت رسائل كثيرة في وقت قصير، انتظر قليلاً ثم حاول مرة أخرى',
   SUBMIT_NOT_OPEN:'لم يُفتح الإرسال للاعتماد بعد، ويُفتح في اليوم والوقت المحددين', BAD_PHONE:'رقم الجوال غير صحيح — اكتبه مثل 05xxxxxxxx', BAD_WINDOW:'يجب أن يكون وقت البداية قبل وقت النهاية',
@@ -33356,6 +33375,7 @@ addEventListener('resize', () => { const n = $('#nav'); if (n) { delete n.datase
 /* ---------------- phone: bottom tab bar ---------------- */
 let FEAT = { chat: true, suggest: true }, unreadTimer = null, UNREAD = { chat: 0, suggest: 0 };
 const IC = {
+  face:'<svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5c1.4 1 3.6 1 5 0"/></svg>',
   chat:'<svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg>',
   mine:'<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
   dash:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
@@ -33393,13 +33413,14 @@ function moreSheet(){
   const it = (k, ic, t, sub) => `<button class="it ${view === k ? 'on' : ''}" data-k="${k}">${ic}<span>${t}</span>${sub ? `<small>${sub}</small>` : ''}</button>`;
   m.innerHTML = `<div class="box"><div class="grab"></div><div class="who"><div class="av">${esc((u.name.trim()[0]) || '؟')}</div><div><b>${esc(u.name)}</b><span>${esc((u.dept_name || '') + ' · ' + ROLES[u.role])}</span></div></div>
     ${adm ? it('mine', IC.mine, 'تقاريري') + it('sugg', IC.tpl, 'مقترحات الموظفين') + it('admin', IC.users, 'الموظفون والأقسام') + it('tpls', IC.tpl, 'نماذج التقارير') + it('settings', IC.bell, 'الإعدادات والتنبيهات', 'الموعد · واتساب') : ''}
+    ${PK.ok ? it('pk', IC.face, 'الدخول ببصمة الوجه', ls.get('rpt_pk') ? 'مفعّل على هذا الجهاز' : 'غير مفعّل على هذا الجهاز') : ''}
     ${!$('#appBtn').classList.contains('hidden') ? it('app', IC.app, 'تثبيت التطبيق على الجوال') : ''}
     <button class="it bad" data-k="out">${IC.out}<span>تسجيل الخروج</span></button></div>`;
   document.body.appendChild(m);
   m.addEventListener('click', (e) => { if (e.target === m) return m.remove(); const b = e.target.closest('[data-k]'); if (!b) return; m.remove();
-    const k = b.dataset.k; if (k === 'out') return $('#logout').click(); if (k === 'app') return PWA.install(); go(k); });
+    const k = b.dataset.k; if (k === 'out') return $('#logout').click(); if (k === 'app') return PWA.install(); if (k === 'pk') return pkManage(); go(k); });
 }
-$('.top .chip').addEventListener('click', (e) => { if (e.target.closest('#logout')) return; if (document.body.classList.contains('tabs') && innerWidth <= 760) moreSheet(); });
+$('.top .chip').addEventListener('click', (e) => { if (e.target.closest('#logout')) return; if (document.body.classList.contains('tabs') && innerWidth <= 760) moreSheet(); else if (PK.ok) pkManage(); });
 $('#tabbar').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (!b) return; const k = b.dataset.tab;
   if (k === 'more') return moreSheet(); if (k === 'editor') return startNew(); if (k === 'chat') return CH.open ? chatClose() : chatOpen();
   go(k); });
@@ -34432,6 +34453,104 @@ $('#welBox').addEventListener('click', (e) => {
 });
 $('#wOn').addEventListener('change', () => saveWelCfg($('#wOn').checked ? 'تم تفعيل رسالة الترحيب' : 'تم إيقاف رسالة الترحيب'));
 async function loadThemePick(){ try { const o = await rpc('rpt_login_options', {}); LTHEME = (o && o.theme) || 'classic'; if (o && o.welcome) WCFG = o.welcome; } catch (e) {} drawThemePick(); drawWelCfg(); }
+/* ---------------- Face ID / fingerprint sign-in (passkeys) ----------------
+   The phone or computer checks the face or fingerprint itself; the platform only receives a signed proof. */
+const PK = { ok: false, url: SB_URL + '/functions/v1/passkey' };
+const b64u = { enc: (buf) => { const b = new Uint8Array(buf); let s = ''; for (const c of b) s += String.fromCharCode(c); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
+  dec: (str) => { const s = String(str).replace(/-/g, '+').replace(/_/g, '/'); const b = atob(s + '==='.slice((s.length + 3) % 4)); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; } };
+const pkDevice = () => { const u = navigator.userAgent;
+  const os = /iPhone/.test(u) ? 'آيفون' : /iPad/.test(u) ? 'آيباد' : /Android/.test(u) ? 'أندرويد' : /Windows/.test(u) ? 'كمبيوتر ويندوز' : /Mac/.test(u) ? 'ماك' : 'جهاز';
+  const br = /Edg\//.test(u) ? 'Edge' : /CriOS|Chrome\//.test(u) ? 'Chrome' : /FxiOS|Firefox\//.test(u) ? 'Firefox' : /Safari\//.test(u) ? 'Safari' : '';
+  return br ? `${os} · ${br}` : os; };
+const pkWord = () => /iPhone|iPad|Mac/.test(navigator.userAgent) ? 'Face ID أو البصمة' : /Windows/.test(navigator.userAgent) ? 'Windows Hello' : 'بصمة الإصبع أو الوجه';
+async function pkCall(body){
+  const r = await fetch(PK.url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok || j.error) { const e = new Error(j.error || 'NET'); e.code = j.error || 'NET'; throw e; }
+  return j;
+}
+const pkErr = (e) => e && (e.name === 'NotAllowedError' || e.name === 'AbortError') ? 'أُلغيت العملية أو انتهت مهلتها'
+  : e && e.name === 'InvalidStateError' ? 'هذا الجهاز مفعّل بالفعل لحسابك'
+  : e && e.code === 'UNKNOWN_DEVICE' ? 'هذا الجهاز لم يعد مرتبطاً بحساب — ادخل بالكود ثم فعّل البصمة من جديد'
+  : e && e.code === 'INACTIVE' ? 'الحساب موقوف — تواصل مع مسؤول المنصة'
+  : e && e.code === 'EXPIRED' ? 'انتهت المهلة، حاول مرة أخرى'
+  : e && (e.code === 'NET' || e.name === 'TypeError') ? 'تعذّر الاتصال، تحقق من الإنترنت'
+  : errText(e);
+async function pkRegister(){
+  const o = await pkCall({ action: 'reg_options', token: S.token }), op = o.options;
+  const pub = { ...op, challenge: b64u.dec(op.challenge), user: { ...op.user, id: b64u.dec(op.user.id) },
+    excludeCredentials: (op.excludeCredentials || []).map(c => ({ ...c, id: b64u.dec(c.id) })) };
+  const cred = await navigator.credentials.create({ publicKey: pub });
+  const resp = { id: cred.id, rawId: b64u.enc(cred.rawId), type: cred.type, authenticatorAttachment: cred.authenticatorAttachment || undefined, clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {},
+    response: { clientDataJSON: b64u.enc(cred.response.clientDataJSON), attestationObject: b64u.enc(cred.response.attestationObject), transports: cred.response.getTransports ? cred.response.getTransports() : [] } };
+  await pkCall({ action: 'reg_verify', token: S.token, cid: o.cid, response: resp, device: pkDevice() });
+  ls.set('rpt_pk', '1'); pkLoginBtn();
+}
+async function pkLogin(){
+  const btn = $('#pkGo'); btn.disabled = true; $('#lerr').textContent = '';
+  try {
+    const o = await pkCall({ action: 'auth_options' }), op = o.options;
+    const cred = await navigator.credentials.get({ publicKey: { ...op, challenge: b64u.dec(op.challenge), allowCredentials: (op.allowCredentials || []).map(c => ({ ...c, id: b64u.dec(c.id) })) } });
+    const resp = { id: cred.id, rawId: b64u.enc(cred.rawId), type: cred.type, authenticatorAttachment: cred.authenticatorAttachment || undefined, clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {},
+      response: { clientDataJSON: b64u.enc(cred.response.clientDataJSON), authenticatorData: b64u.enc(cred.response.authenticatorData), signature: b64u.enc(cred.response.signature), userHandle: cred.response.userHandle ? b64u.enc(cred.response.userHandle) : undefined } };
+    const r = await pkCall({ action: 'auth_verify', cid: o.cid, response: resp });
+    ls.set('rpt_pk', '1'); S.token = r.token; ls.set('rpt_token', r.token); enter(r.user); welcome(r.user);
+  } catch (e) { $('#lerr').textContent = pkErr(e); if (e && e.code === 'UNKNOWN_DEVICE') { ls.del('rpt_pk'); pkLoginBtn(); } }
+  btn.disabled = false;
+}
+function pkLoginBtn(){ $('#pkGo').classList.toggle('hidden', !(PK.ok && ls.get('rpt_pk'))); }
+$('#pkGo').onclick = pkLogin;
+(async () => { try { PK.ok = !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) { PK.ok = false; } pkLoginBtn(); })();
+
+function pkDialog(html, onReady){
+  const el = document.createElement('div'); el.className = 'pkm'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'pkT');
+  el.innerHTML = `<div class="pkm-card">${html}</div>`; document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
+  const close = () => { el.classList.remove('in'); setTimeout(() => el.remove(), 250); document.removeEventListener('keydown', k); };
+  const k = (e) => { if (e.key === 'Escape') close(); }; document.addEventListener('keydown', k);
+  el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('[data-pk="close"]')) close(); });
+  onReady && onReady(el, close); return close;
+}
+const PK_FACE = `<div class="pkm-ic" aria-hidden="true">${IC.face}</div>`;
+// after signing in with a code or WhatsApp: offer it once per device and person
+function pkOffer(user){
+  if (!PK.ok || ls.get('rpt_pk') || ls.get('rpt_pk_no_' + user.id)) return;
+  let n = 0; const wait = setInterval(() => { n++; if ($('#wel') && n < 80) return; clearInterval(wait); if (!S.user || S.user.id !== user.id) return;
+    pkDialog(`${PK_FACE}<h2 id="pkT">ادخل أسرع في المرة القادمة</h2><p>فعّل الدخول ببصمة الوجه على هذا الجهاز، وادخل بعدها بنظرة واحدة باستخدام ${esc(pkWord())} بدلاً من الكود.</p>
+      <ul class="pkm-pts"><li>صورة وجهك وبصمتك لا تخرج من جهازك أبداً</li><li>يبقى الدخول بالكود وبواتساب متاحاً كما هو</li></ul><div class="pkm-err" id="pkE" aria-live="polite"></div>
+      <div class="pkm-act"><button type="button" class="btn btn-blue" data-pk="yes">تفعيل الآن</button><button type="button" class="btn btn-ghost" data-pk="later">لاحقاً</button></div>
+      <button type="button" class="pkm-never" data-pk="never">لا تسألني مرة أخرى على هذا الجهاز</button>`, (el, close) => {
+      el.addEventListener('click', async (e) => { const b = e.target.closest('[data-pk]'); if (!b) return; const a = b.dataset.pk;
+        if (a === 'later') close();
+        if (a === 'never') { ls.set('rpt_pk_no_' + user.id, '1'); close(); }
+        if (a === 'yes') { b.disabled = true; try { await pkRegister(); close(); toast('تم تفعيل الدخول ببصمة الوجه على هذا الجهاز ✓'); } catch (er) { $('#pkE', el).textContent = pkErr(er); b.disabled = false; } } });
+    }); }, 500);
+}
+// my devices
+async function pkAdmin(){
+  const box = $('#pkaList'); if (!box) return; let L = [];
+  try { L = await rpc('rpt_admin_passkeys', T()); } catch (e) { box.innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
+  $('#pkaN').textContent = L.length ? `${L.length} ${L.length === 1 ? 'جهاز' : L.length === 2 ? 'جهازان' : L.length <= 10 ? 'أجهزة' : 'جهاز'}` : '';
+  box.innerHTML = L.length ? L.map(k => `<div class="pkm-d"><span class="pkm-di" aria-hidden="true">${IC.face}</span><div><b>${esc(k.name)}</b><small>${esc(k.device || 'جهاز')} · أُضيف ${esc(fmtDT(k.created_at))}${k.last_used ? ' · آخر دخول ' + esc(fmtDT(k.last_used)) : ''}</small></div><button type="button" class="btn btn-ghost btn-sm" data-pkadel="${esc(k.id)}" data-nm="${esc(k.name)}">إزالة</button></div>`).join('')
+    : '<div class="pkm-none">لم يفعّل أي موظف الدخول بالبصمة بعد.</div>';
+}
+document.addEventListener('click', async (e) => { const b = e.target.closest('[data-pkadel]'); if (!b) return;
+  if (!await askConfirm(`إزالة جهاز «${b.dataset.nm}» من الدخول بالبصمة؟`)) return;
+  try { await rpc('rpt_delete_passkey', T({ p_id: b.dataset.pkadel })); toast('تمت إزالة الجهاز'); pkAdmin(); } catch (er) { toast(errText(er), true); } });
+async function pkManage(){
+  pkDialog(`<div class="pkm-h">${PK_FACE}<div><h2 id="pkT">الدخول ببصمة الوجه</h2><p>الأجهزة التي تدخل منها إلى حسابك بالبصمة أو الوجه</p></div><button type="button" class="pkm-x" data-pk="close" aria-label="إغلاق">✕</button></div>
+    <div id="pkList" class="pkm-list"><div class="loading">جارٍ التحميل…</div></div><div class="pkm-err" id="pkE" aria-live="polite"></div>
+    <div class="pkm-act">${ls.get('rpt_pk') ? '' : `<button type="button" class="btn btn-blue" data-pk="add">تفعيل على هذا الجهاز</button>`}</div>`, async (el, close) => {
+    const draw = async () => { let L = []; try { L = await rpc('rpt_my_passkeys', T()); } catch (e) { $('#pkList', el).innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
+      $('#pkList', el).innerHTML = L.length ? L.map(k => `<div class="pkm-d"><span class="pkm-di" aria-hidden="true">${IC.face}</span><div><b>${esc(k.device || 'جهاز')}</b><small>أُضيف ${esc(fmtDT(k.created_at))}${k.last_used ? ' · آخر دخول ' + esc(fmtDT(k.last_used)) : ''}</small></div><button type="button" class="btn btn-ghost btn-sm" data-pkdel="${esc(k.id)}">إزالة</button></div>`).join('')
+        : '<div class="pkm-none">لم تفعّل الدخول بالبصمة على أي جهاز بعد.</div>'; };
+    draw();
+    el.addEventListener('click', async (e) => {
+      const d = e.target.closest('[data-pkdel]'); if (d) { if (!await askConfirm('إزالة هذا الجهاز؟ لن يستطيع الدخول بالبصمة حتى يُفعَّل من جديد.')) return;
+        try { await rpc('rpt_delete_passkey', T({ p_id: d.dataset.pkdel })); toast('تمت إزالة الجهاز'); ls.del('rpt_pk'); pkLoginBtn(); draw(); } catch (er) { toast(errText(er), true); } return; }
+      const b = e.target.closest('[data-pk="add"]'); if (b) { b.disabled = true; try { await pkRegister(); toast('تم تفعيل الدخول ببصمة الوجه على هذا الجهاز ✓'); b.remove(); draw(); } catch (er) { $('#pkE', el).textContent = pkErr(er); b.disabled = false; } }
+    });
+  });
+}
 /* ---------------- features: chat with the platform admin + suggestions ---------------- */
 async function loadFeatures(){
   try { FEAT = await rpc('rpt_features', T()); } catch (e) {}
@@ -34580,7 +34699,7 @@ async function loadFeatSwitches(){ try { FEAT = await rpc('rpt_features', T()); 
     toast(chat ? (on ? 'تم تفعيل المحادثة مع مسؤول المنصة' : 'تم إيقاف المحادثة') : (on ? 'تم تفعيل صندوق المقترحات' : 'تم إيقاف صندوق المقترحات')); }
   catch (er) { e.target.checked = !on; toast(errText(er), true); }
 }));
-async function loadSettings(){ RMD = null;
+async function loadSettings(){ RMD = null; pkAdmin();
   loadFeatSwitches();
   loadThemePick();
   const box = $('#setBody'); box.className = 'loading'; box.textContent = 'جارٍ التحميل…';
@@ -35271,7 +35390,7 @@ async function login(){
     const r = await rpc('rpt_login', { p_code: code });
     if (!r.ok) { $('#lerr').textContent = r.reason === 'locked' ? 'محاولات كثيرة خاطئة، انتظر 10 دقائق ثم حاول مجدداً' : 'الكود غير صحيح، حاول مرة أخرى';
       c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
-    else { S.token = r.token; ls.set('rpt_token', r.token); enter(r.user); welcome(r.user); }
+    else { S.token = r.token; ls.set('rpt_token', r.token); enter(r.user); welcome(r.user); pkOffer(r.user); }
   } catch (e) { $('#lerr').textContent = errText(e); }
   $('#go').disabled = false;
 }
@@ -35319,7 +35438,7 @@ async function waLogin(){
     const r = await rpc('rpt_login_otp', { p_phone: waPhoneVal, p_code: code });
     if (!r.ok) { $('#lerr').textContent = r.reason === 'locked' ? 'محاولات كثيرة خاطئة، انتظر 10 دقائق' : r.reason === 'expired' ? 'انتهت صلاحية الرمز أو أُلغي، اطلب رمزاً جديداً' : 'الرمز غير صحيح، تحقق منه وحاول مرة أخرى';
       c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
-    else { clearInterval(waTimer); S.token = r.token; ls.set('rpt_token', r.token); waReset(); enter(r.user); welcome(r.user); }
+    else { clearInterval(waTimer); S.token = r.token; ls.set('rpt_token', r.token); waReset(); enter(r.user); welcome(r.user); pkOffer(r.user); }
   } catch (e) { $('#lerr').textContent = errText(e); }
   $('#waGo').disabled = false;
 }
