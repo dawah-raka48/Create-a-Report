@@ -614,7 +614,7 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 @media (prefers-reduced-motion:reduce){.pkm,.pkm-card{transition:none}}
 .pka-card{margin-bottom:16px}.pka-n{margin-inline-start:auto;font:700 12px Taj;color:#6b5a26;background:#fbf4df;border-radius:20px;padding:2px 10px}.pka-n:empty{display:none}.pka-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .dupo{display:flex;flex-direction:column;gap:10px;text-align:right}.dupo-b{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;font-family:inherit;text-align:right;transition:.15s}
-.dupo-b:hover{border-color:#c9a24a;background:#fffaf0}.dupo-b.on{border-color:#17426b;box-shadow:0 0 0 3px rgba(23,66,107,.12)}.dupo-b b{display:block;font:700 15px Messiri;color:var(--blue)}.dupo-b span{font-size:12.5px;color:#4a5868;line-height:1.7}
+.dupo-b:hover{border-color:#c9a24a;background:#fffaf0}.dupo-bad b{color:#b3261e!important}.dupo-bad:hover{border-color:#e0a39d!important;background:#fdf1ef!important}.u-del:hover{background:#fdecea!important;border-color:#e0a39d!important}.dupo-b.on{border-color:#17426b;box-shadow:0 0 0 3px rgba(23,66,107,.12)}.dupo-b b{display:block;font:700 15px Messiri;color:var(--blue)}.dupo-b span{font-size:12.5px;color:#4a5868;line-height:1.7}
 .pkm-ic:not(:has(svg)){font-size:26px}
 .trow.calc{background:#fbf7ea;border-color:#e6d6a6}.calc-n{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;color:var(--blue);background:#fff8e3}.calc-n em{font-style:normal;font-size:11px;font-weight:600;color:#9a7a2a;background:#f3e6bf;border-radius:99px;padding:2px 8px}
 .rd-ph{flex-wrap:nowrap!important;align-items:flex-start!important;gap:12px!important;margin-bottom:10px!important}.rd-t{flex:1;min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rd-t h2{margin:0;line-height:1.5}
@@ -32964,7 +32964,7 @@ const STATUS = { draft:'مسودة', submitted:'بانتظار الاعتماد'
 const ROLES = { employee:'موظف', manager:'مدير قسم', admin:'مسؤول المنصة', exec:'المدير التنفيذي' };
 const ERR = {
   TOO_MANY_DEVICES:'وصلت للحد الأقصى من الأجهزة (10) — احذف جهازاً قديماً أولاً',
-  EXEC_TAKEN:'يوجد مدير تنفيذي نشط بالفعل — أوقف حسابه أولاً أو غيّر نوعه', NOT_APPROVED:'يمكن كتابة الملاحظة بعد اعتماد مدير القسم للتقرير',
+  SELF:'لا يمكنك حذف حسابك أنت.', EXEC_TAKEN:'يوجد مدير تنفيذي نشط بالفعل — أوقف حسابه أولاً أو غيّر نوعه', NOT_APPROVED:'يمكن كتابة الملاحظة بعد اعتماد مدير القسم للتقرير',
   FEATURE_OFF:'هذه الخدمة متوقفة حالياً', BAD_MESSAGE:'الرسالة فارغة أو أطول من المسموح', TOO_FAST:'أرسلت رسائل كثيرة في وقت قصير، انتظر قليلاً ثم حاول مرة أخرى',
   SUBMIT_NOT_OPEN:'لم يُفتح الإرسال للاعتماد بعد، ويُفتح في اليوم والوقت المحددين', BAD_PHONE:'رقم الجوال غير صحيح — اكتبه مثل 05xxxxxxxx', BAD_WINDOW:'يجب أن يكون وقت البداية قبل وقت النهاية',
   BAD_SETTINGS:'توجد قيمة غير صحيحة في الإعدادات', BAD_CHANNEL:'معرّف القناة ليس بالصيغة الصحيحة', PHONE_TAKEN:'رقم الجوال مسجّل لموظف آخر، ويجب أن يكون لكل موظف رقم مختلف', NEED_TEMPLATE:'اختر القالب الذي تريد تجربته', ADMIN_NO_PHONE:'أضف رقم جوالك أولاً في «الموظفون والأقسام»',
@@ -34979,7 +34979,7 @@ function drawAdmin(){
   const row = (u) => `<tr data-u="${u.id}" style="${u.active?'':'opacity:.55'}"><td><input class="inp" data-k="name" value="${esc(u.name)}"></td><td><input class="inp" data-k="job" value="${esc(u.job||'')}"></td><td><input class="inp" data-k="phone" value="${esc(u.phone || '')}" placeholder="05xxxxxxxx" inputmode="tel" dir="ltr" style="min-width:120px"></td>
       <td><select class="inp" data-k="dept_id">${deptOpts(u.dept_id)}</select></td><td><select class="inp" data-k="role">${Object.entries(ROLES).map(([k,v]) => `<option value="${k}" ${u.role===k?'selected':''}>${v}</option>`).join('')}</select></td>
       <td>${u.role === 'admin' ? '<span class="st approved" title="حساب مسؤول المنصة لا يمكن إيقافه">دائماً نشط</span>' : `<label class="sw"><input type="checkbox" data-k="active" ${u.active?'checked':''}><span></span></label>`}</td><td class="muted">${u.last_login ? esc(fmtDT(u.last_login)) : 'لم يدخل بعد'}</td>
-      <td style="white-space:nowrap"><button class="btn btn-blue btn-sm" data-save disabled>حفظ</button> <button class="btn btn-ghost btn-sm" data-reset>كود جديد</button></td></tr>`;
+      <td style="white-space:nowrap"><button class="btn btn-blue btn-sm" data-save disabled>حفظ</button> <button class="btn btn-ghost btn-sm" data-reset>كود جديد</button>${u.role === 'admin' || u.id === S.user.id ? '' : ` <button class="btn btn-ghost btn-sm u-del" data-udel title="حذف الموظف" aria-label="حذف ${esc(u.name)}">🗑</button>`}</td></tr>`;
   const shown = groups.filter(g => g.list.length);
   $('#usersBox').innerHTML = shown.length ? shown.map(g => {
       g.list.sort((x, y) => (ROLE_ORDER[x.role] - ROLE_ORDER[y.role]) || x.name.localeCompare(y.name, 'ar'));
@@ -35008,6 +35008,21 @@ $('#usersBox').addEventListener('click', async e => {
   if (e.target.closest('[data-save]')) {
     const data = { name: $('[data-k="name"]', tr).value, job: $('[data-k="job"]', tr).value, phone: toLatin($('[data-k="phone"]', tr).value).trim(), dept_id: $('[data-k="dept_id"]', tr).value, role: $('[data-k="role"]', tr).value, active: $('[data-k="role"]', tr).value === 'admin' || !$('[data-k="active"]', tr) || $('[data-k="active"]', tr).checked };
     try { await rpc('rpt_admin_save_user', T({ p_id: id, p_data: data })); toast('تم حفظ بيانات الموظف ✓'); if (id === S.user.id) { S.user = await rpc('rpt_me', T()); } loadAdmin(); } catch (er) { toast(errText(er), true); }
+  }
+  if (e.target.closest('[data-udel]')) {
+    let n = 0; try { n = (await rpc('rpt_admin_delete_user', T({ p_id: id, p_mode: 'check' }))).reports || 0; } catch (er) { return toast(errText(er), true); }
+    let mode = null;
+    if (!n) { if (await askConfirm(`حذف الموظف ${u.name}؟ — سيُحذف حسابه ولن يتمكن من الدخول.`)) mode = 'keep'; }
+    else mode = await new Promise((res) => { let picked = null;
+      pkDialog(`<div class="pkm-h"><div class="pkm-ic" aria-hidden="true">🗑</div><div><h2 id="pkT">حذف الموظف ${esc(u.name)}</h2><p>لديه ${n} ${n === 1 ? 'تقرير' : n <= 10 ? 'تقارير' : 'تقريراً'} على المنصة — ماذا نفعل بها؟</p></div><button type="button" class="pkm-x" data-pk="close" aria-label="إغلاق">✕</button></div>
+        <div class="dupo"><button type="button" class="dupo-b on" data-dm="keep"><b>حذف الموظف والإبقاء على تقاريره</b><span>يُحذف حسابه ولا يستطيع الدخول، وتبقى تقاريره المرسلة والمعتمدة في السجل والإحصائيات</span></button>
+          <button type="button" class="dupo-b dupo-bad" data-dm="all"><b>حذف الموظف وكل تقاريره</b><span>يُحذف الحساب وجميع تقاريره نهائياً، ولا يمكن استرجاعها</span></button></div>`,
+        (el, cl) => el.addEventListener('click', (ev) => { const b = ev.target.closest('[data-dm]'); if (b) { picked = b.dataset.dm; cl(); } }));
+      const t = setInterval(() => { if (!document.querySelector('.pkm .dupo')) { clearInterval(t); res(picked); } }, 150); });
+    if (mode === 'all' && !await askConfirm(`حذف ${u.name} مع ${n} ${n === 1 ? 'تقرير' : 'تقارير'} نهائياً؟`)) mode = null;
+    if (!mode) return;
+    try { await rpc('rpt_admin_delete_user', T({ p_id: id, p_mode: mode })); toast(mode === 'all' || !n ? 'تم حذف الموظف ✓' : 'تم حذف الموظف مع الإبقاء على تقاريره ✓'); loadAdmin(); } catch (er) { toast(errText(er), true); }
+    return;
   }
   if (e.target.closest('[data-reset]')) {
     if (!await askConfirm(`إنشاء كود جديد لـ ${u.name}؟ الكود القديم سيتوقف فوراً.`)) return;
