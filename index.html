@@ -512,7 +512,7 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 @keyframes movedFlash{0%{box-shadow:0 0 0 3px #c9a24a;background:#fbf4df}100%{box-shadow:0 0 0 0 rgba(201,162,74,0)}}
 @media (max-width:760px){.mv{gap:4px}.mv button{width:34px;height:26px;font-size:11px;border-radius:8px}}
 @media (prefers-reduced-motion:reduce){.moved{animation:none}}
-.b-tr.g{grid-auto-rows:minmax(22px,auto)}.b-tr.g>div{border-bottom:1px solid #e9ddb6;border-left:1px solid #e9ddb6}.b-tr.g{border-bottom:0}.b-tr>div.z{background:var(--soft)}
+.b-tr>div.tms,.b-tr>div.tmc{background:#fbfaf5;position:relative}.b-tr>div.tmc::before{content:'';position:absolute;left:0;right:0;top:-1px;height:2px;background:#fbfaf5}.b-tr.g{grid-auto-rows:minmax(22px,auto)}.b-tr.g>div{border-bottom:1px solid #e9ddb6;border-left:1px solid #e9ddb6}.b-tr.g{border-bottom:0}.b-tr>div.z{background:var(--soft)}
 .tbl-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}.tbl-tools .btn svg{vertical-align:-3px}
 .mg-note{font:700 11.5px Taj;color:#8a6d1f;background:#fbf4df;border-radius:20px;padding:3px 10px}
 .mg-cell{background:repeating-linear-gradient(-45deg,#f6f7f9 0 8px,#eef1f5 8px 16px)!important;color:var(--muted);font-size:12.5px;display:flex;align-items:center;min-height:42px;flex:1;cursor:default}
@@ -33233,6 +33233,16 @@ function blocks(em){
         s.cols.map(c => c.type === 'check' ? `<div class="c">${val(r, c)}</div>` : `<div class="${c.type === 'num' ? 'c' : ''}">${val(r, c)}</div>`).join('') }));
       else for (let i = 0; i < s.rows.length;) {
         let end = i, grow = true; while (grow) { grow = false; ms.forEach(m => { const last = m.r + m.rs - 1; if (m.r >= i && m.r <= end && last > end) { end = last; grow = true; } }); }
+        if (end - i + 1 > 4) {
+          // a tall merge: keep one block per row so the table can continue on the next page; the merged cell runs down without inner lines
+          for (let r = i; r <= end; r++) { const z = r % 2 ? '' : ' z'; let h = `<div class="c${z}" style="grid-column:1"><b>${r + 1}</b></div>`;
+            s.cols.forEach((c, ci) => { const k = MM[r + ',' + ci];
+              if (k && !k.anchor) { if (k.m.r < r && ci === k.m.c) h += `<div class="tmc" style="grid-column:${ci + 2} / span ${k.m.cs}"></div>`; return; }
+              const cs = k ? k.m.cs : 1, tall = k && k.m.rs > 1;
+              h += `<div class="${k || c.type !== 'text' ? 'c' : ''}${tall ? ' tms' : z}" style="grid-column:${ci + 2} / span ${cs}">${val(s.rows[r], c)}</div>`; });
+            B.push({ cls:'b-tr' + (r % 2 ? '' : ' z'), grid, repeatHead: head, html: h }); }
+          i = end + 1; continue;
+        }
         let html = '';
         for (let r = i; r <= end; r++) { const z = r % 2 ? '' : ' z', gr = r - i + 1;
           html += `<div class="c${z}" style="grid-row:${gr};grid-column:1"><b>${r + 1}</b></div>`;
