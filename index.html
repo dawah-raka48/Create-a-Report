@@ -616,6 +616,7 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 .dupo{display:flex;flex-direction:column;gap:10px;text-align:right}.dupo-b{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;font-family:inherit;text-align:right;transition:.15s}
 .dupo-b:hover{border-color:#c9a24a;background:#fffaf0}.dupo-b.on{border-color:#17426b;box-shadow:0 0 0 3px rgba(23,66,107,.12)}.dupo-b b{display:block;font:700 15px Messiri;color:var(--blue)}.dupo-b span{font-size:12.5px;color:#4a5868;line-height:1.7}
 .pkm-ic:not(:has(svg)){font-size:26px}
+.trow.calc{background:#fbf7ea;border-color:#e6d6a6}.calc-n{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;color:var(--blue);background:#fff8e3}.calc-n em{font-style:normal;font-size:11px;font-weight:600;color:#9a7a2a;background:#f3e6bf;border-radius:99px;padding:2px 8px}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1218,7 +1219,7 @@ td.pc.hi{color:#1e8a5a!important;--pcb:#d6efe2}td.pc.mid{color:#9a7419!important
 h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
 .b-tr{display:grid;font-size:11.5px;border:1px solid #e9ddb6;border-top:0}
 .b-tr>div{padding:3px 6px;border-left:1px solid #e9ddb6;display:flex;align-items:center;line-height:1.35;overflow-wrap:anywhere;min-height:22px}
-.b-tr>div:last-child{border-left:0}.b-tr .c{justify-content:center;text-align:center}
+.b-tr>div:last-child{border-left:0}.b-tr .c{justify-content:center;text-align:center}.b-tr.tot{background:#f6edd2;font-weight:700;color:var(--blue)}
 .b-tr.h{background:var(--blue);color:#fff;font-weight:700;border-color:var(--blue);border-radius:8px 8px 0 0;margin-top:4px;font-size:11px}
 .b-tr.h>div{border-left-color:rgba(255,255,255,.25)}.b-tr.z{background:var(--soft)}.b-tr .ck{color:#1e8a5a;font-weight:700;font-size:15px}
 .landscape .b-title{padding:6px 0 0}.landscape .b-title span{font-size:20px;padding-bottom:5px}
@@ -32947,7 +32948,7 @@ const LAYOUT = {
   landscape: { W: 1123, H: 794,  content: { top: 212, height: 494, side: 52 } },
 };
 const DATEBOX = { x: 36, y: 120, w: 205, h: 32, label: 66 };
-const TYPES = ['التقرير والخطة الأسبوعية','تقرير إنجاز شهري','تقرير إنجاز ربع سنوي','تقرير إنجاز سنوي','تقرير متابعة برنامج / نشاط','تقرير زيارة ميدانية','تقرير قياس رضا المستفيدين','تقرير خاص'];
+const TYPES = ['التقرير والخطة الأسبوعية','تقرير إنجاز شهري','التقرير المالي الشهري','تقرير إنجاز ربع سنوي','تقرير إنجاز سنوي','تقرير متابعة برنامج / نشاط','تقرير زيارة ميدانية','تقرير قياس رضا المستفيدين','تقرير خاص'];
 const STATUS = { draft:'مسودة', submitted:'بانتظار الاعتماد', approved:'معتمد', returned:'مُعاد للتعديل' };
 const ROLES = { employee:'موظف', manager:'مدير قسم', admin:'مسؤول المنصة', exec:'المدير التنفيذي' };
 const ERR = {
@@ -33086,6 +33087,7 @@ function nextPeriod(from, to, dep){
   if (!from && !to) return { from:'', to:'' };
   const f = isoToDate(from || to), t = isoToDate(to || from);
   if ((t - f) / 864e5 <= 7) return wkRange(addD(thuOf(isoDay(t)), 7), dep ?? repDept(null));
+  if (f.getDate() === 1 && addD(t, 1).getDate() === 1) { const m0 = new Date(t.getFullYear(), t.getMonth() + 1, 1), m1 = new Date(t.getFullYear(), t.getMonth() + 2, 0); return { from: isoDay(m0), to: isoDay(m1) }; }  // a whole month → the next whole month
   const days = Math.round((t - f) / 864e5) + 1;
   const nf = new Date(t); nf.setDate(nf.getDate() + 1);
   const nt = new Date(nf); nt.setDate(nt.getDate() + days - 1);
@@ -33248,7 +33250,7 @@ function blocks(em){
       const head = { cls:'b-tr h', keep:true, kpiHead:true, grid, html: '<div class="c">م</div>' + s.cols.map(c => `<div class="${c.type === 'text' ? '' : 'c'}">${esc(c.label)}</div>`).join('') };
       B.push(head);
       const ms = s.merges || [], MM = mergeMap(s), val = (r, c) => c.type === 'check' ? (r[c.k] ? '<span class="ck">✓</span>' : '') : esc(r[c.k] ?? '');
-      if (!ms.length) s.rows.forEach((r, i) => B.push({ cls:'b-tr' + (i % 2 ? '' : ' z'), grid, repeatHead: head, html: `<div class="c"><b>${i+1}</b></div>` +
+      if (!ms.length) s.rows.forEach((r, i) => B.push({ cls:'b-tr' + (r.sum ? ' tot' : i % 2 ? '' : ' z'), grid, repeatHead: head, html: `<div class="c"><b>${i+1}</b></div>` +
         s.cols.map(c => c.type === 'check' ? `<div class="c">${val(r, c)}</div>` : `<div class="${c.type === 'num' ? 'c' : ''}">${val(r, c)}</div>`).join('') }));
       else for (let i = 0; i < s.rows.length;) {
         let end = i, grow = true; while (grow) { grow = false; ms.forEach(m => { const last = m.r + m.rs - 1; if (m.r >= i && m.r <= end && last > end) { end = last; grow = true; } }); }
@@ -33494,7 +33496,8 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-go="
 const jobMatch = (job, t) => { job = (job || '').trim(); const tj = (t.job || '').trim(); return !!(job && tj && (job.includes(tj) || tj.includes(job))); };
 function fromTemplate(t){
   return Object.assign(newReport(), { orient: t.orient || 'landscape', type: t.type || TYPES[0], title: t.title || '',
-    sections: JSON.parse(JSON.stringify(t.sections || [])), fromTemplate: t.name });
+    sections: JSON.parse(JSON.stringify(t.sections || [])), fromTemplate: t.name },
+    /شهري/.test(t.type || '') ? (() => { const n = new Date(), a = new Date(n.getFullYear(), n.getMonth() - 1, 1), b = new Date(n.getFullYear(), n.getMonth(), 0); return { from: isoDay(a), to: isoDay(b) }; })() : {});
 }
 async function startNew(){
   let list = [], mine = [];
@@ -33643,7 +33646,46 @@ function tplHead(){
   </div></div>`;
 }
 const DAYCOL = (c) => /^d\d$/.test(c.k);
-const isAutoCol = (s, c) => s.cols.some(DAYCOL) && (/المجموع/.test(c.label) || /عدد المرات/.test(c.label));
+const isAutoCol = (s, c) => !!c.f || (s.cols.some(DAYCOL) && (/المجموع/.test(c.label) || /عدد المرات/.test(c.label)));
+/* automatic totals for money tables:
+   c.f   column formula — 'a-b' (difference) or 'a/b%' (share of b, as a percent)
+   r.sum the row adds up every ordinary row above it in the same table
+   r.src the row takes the total row of another table (by its id)
+   r.kpi the row names the building with the highest income, lowest spending… across the tables */
+const numOf = (v) => { const t = toLatin(String(v ?? '')).replace(/[^\d.\-]/g, ''); const n = parseFloat(t); return isFinite(n) ? n : null; };
+const fmtN = (n) => n == null ? '' : (+n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const calcRow = (r) => r && (r.sum || r.src || r.kpi);
+const cellAuto = (s, r, c) => isAutoCol(s, c) || (r && (r.sum || r.src) && c.type === 'num') || (r && r.kpi && c !== s.cols[0]);
+function applyF(s, r){ s.cols.forEach(c => { if (!c.f) return; const m = c.f.match(/^(\w+)([-\/])(\w+)(%?)$/); if (!m) return;
+  const a = numOf(r[m[1]]), b = numOf(r[m[3]]);
+  r[c.k] = m[2] === '-' ? (a == null && b == null ? '' : fmtN((a || 0) - (b || 0))) : (a == null || !b ? '' : String(Math.round(a * 100 / b))); }); }
+function calcAll(R){
+  const secs = (R && R.sections) || []; if (!secs.some(x => x.kind === 'table' && (x.cols || []).some(c => c.f))) return;
+  const sumRow = (x) => (x.rows || []).find(r => r.sum);
+  const fill = (x) => { if (x.kind !== 'table' || !(x.cols || []).some(c => c.f)) return;
+    let acc = {};
+    x.rows.forEach(r => {
+      if (r.src) { const o = secs.find(y => y.id === r.src); const t = o && sumRow(o) || (o && o.rows.length === 1 ? o.rows[0] : null);
+        x.cols.forEach(c => { if (c.type === 'num' && !c.f) r[c.k] = t ? fmtN(numOf(t[c.k])) : ''; }); }
+      else if (r.sum) x.cols.forEach(c => { if (c.type === 'num' && !c.f) r[c.k] = acc[c.k] == null ? '' : fmtN(acc[c.k]); });
+      applyF(x, r);
+      if (!calcRow(r)) x.cols.forEach(c => { if (c.type === 'num' && !c.f && numOf(r[c.k]) != null && !/[.\-]$/.test(String(r[c.k]))) r[c.k] = fmtN(numOf(r[c.k])); });
+      if (!r.sum) x.cols.forEach(c => { if (c.type === 'num' && !c.f) { const v = numOf(r[c.k]); if (v != null) acc[c.k] = (acc[c.k] || 0) + v; } });
+    }); };
+  secs.filter(x => !(x.rows || []).some(r => r.src)).forEach(fill);
+  secs.filter(x => (x.rows || []).some(r => r.src)).forEach(fill);
+  // the buildings themselves: ordinary rows of the tables that hold formulas
+  const B = []; secs.forEach(x => { if (x.kind !== 'table' || !(x.cols || []).some(c => c.f) || x.rows.some(r => r.src)) return;
+    const pf = (x.cols.find(c => /%$/.test(c.f || '')) || {}).k, nf = (x.cols.find(c => /-/.test(c.f || '')) || {}).k, ks = x.cols.filter(c => c.type === 'num' && !c.f).map(c => c.k);
+    x.rows.forEach(r => { if (calcRow(r)) return; const nm = String(r[x.cols[0].k] || '').trim(); if (!nm) return;
+      B.push({ name: (secs.filter(y => y.kind === 'table' && y.cols.some(c => c.f) && !y.rows.some(q => q.src)).length > 1 && x.rows.filter(q => !calcRow(q)).length > 1 ? x.heading + ' — ' : '') + nm,
+        inc: numOf(r[ks[0]]), exp: numOf(r[ks[1]]), net: numOf(r[nf]), pct: numOf(r[pf]) }); }); });
+  const pick = (k, hi) => { const L = B.filter(b => b[k] != null); if (!L.length) return null; return L.reduce((a, b) => (hi ? b[k] > a[k] : b[k] < a[k]) ? b : a); };
+  const KP = { maxinc: ['inc', 1, ' ريال'], minexp: ['exp', 0, ' ريال'], maxexp: ['exp', 1, ' ريال'], maxpct: ['pct', 1, '%'], maxnet: ['net', 1, ' ريال'], minnet: ['net', 0, ' ريال'] };
+  secs.forEach(x => { if (x.kind !== 'table') return; x.rows.forEach(r => { if (!r.kpi || !KP[r.kpi]) return; const [k, hi, u] = KP[r.kpi], b = pick(k, hi), [, c1, c2] = x.cols;
+    if (c1) r[c1.k] = b ? b.name : ''; if (c2) r[c2.k] = b ? (k === 'pct' ? b[k] + u : fmtN(b[k]) + u) : ''; }); });
+}
+const refreshAuto = () => $$('#ed [data-auto]').forEach(x => { const r = M.sections[+x.dataset.s].rows[+x.dataset.r]; if (r) x.value = r[x.dataset.auto] ?? ''; });
 function autoCalc(s, r){
   const days = s.cols.filter(DAYCOL); if (!days.length) return;
   const vals = days.map(c => parseFloat(toLatin(r[c.k] || '').replace(/[^\d.]/g, ''))).filter(v => isFinite(v));
@@ -33688,12 +33730,12 @@ function tableEd(s, si){
   const mgTxt = (m, ri, c) => m.r < ri ? '↥ مدموجة مع الصف ' + (m.r + 1) : '⇥ مدموجة مع «' + s.cols[m.c].label + '»';
   s.rows.forEach((r, ri) => {
     const fm = covered(ri, first);
-    h += `<div class="trow"><div class="trow-h"><span class="n">${ri+1}</span>
-      ${fm ? `<div class="inp mg-cell">${esc(mgTxt(fm, ri, first))}</div>` : `<textarea class="inp" data-s="${si}" data-r="${ri}" data-tk="${first.k}" placeholder="${esc(first.label)}">${esc(r[first.k] ?? '')}</textarea>`}
+    h += `<div class="trow${calcRow(r) ? ' calc' : ''}"><div class="trow-h"><span class="n">${ri+1}</span>
+      ${fm ? `<div class="inp mg-cell">${esc(mgTxt(fm, ri, first))}</div>` : calcRow(r) ? `<div class="inp calc-n">${esc(r[first.k] ?? '')}<em>${r.kpi ? 'يُحسب تلقائياً' : 'تجميع تلقائي'}</em></div>` : `<textarea class="inp" data-s="${si}" data-r="${ri}" data-tk="${first.k}" placeholder="${esc(first.label)}">${esc(r[first.k] ?? '')}</textarea>`}
 ${s.rows.length > 1 ? `<span class="mv" role="group" aria-label="ترتيب"><button type="button" data-act="mv" data-k="rows" data-s="${si}" data-i="${ri}" data-d="-1" title="نقل لأعلى" aria-label="نقل لأعلى" ${ri === 0 ? 'disabled' : ''}>▲</button><button type="button" data-act="mv" data-k="rows" data-s="${si}" data-i="${ri}" data-d="1" title="نقل لأسفل" aria-label="نقل لأسفل" ${ri === s.rows.length - 1 ? 'disabled' : ''}>▼</button></span>` : ''}
-      ${s.rows.length > 1 ? `<button type="button" class="x" data-act="deltrow" data-s="${si}" data-r="${ri}" title="حذف الصف" aria-label="حذف الصف">✕</button>` : ''}</div>`;
+      ${s.rows.length > 1 && !(calcRow(r) && MODE !== 'template') ? `<button type="button" class="x" data-act="deltrow" data-s="${si}" data-r="${ri}" title="حذف الصف" aria-label="حذف الصف">✕</button>` : ''}</div>`;
     const checks = rest.filter(c => c.type === 'check'), fields = rest.filter(c => c.type !== 'check');
-    if (fields.length) h += `<div class="tcells">` + fields.map(c => covered(ri, c) ? `<label class="tf"><span>${esc(c.label)}</span><div class="inp mg-cell">${esc(mgTxt(covered(ri, c), ri, c))}</div></label>` : isAutoCol(s, c)
+    if (fields.length) h += `<div class="tcells">` + fields.map(c => covered(ri, c) ? `<label class="tf"><span>${esc(c.label)}</span><div class="inp mg-cell">${esc(mgTxt(covered(ri, c), ri, c))}</div></label>` : cellAuto(s, r, c)
         ? `<label class="tf auto"><span>${esc(c.label)} <em>تلقائي</em></span><input class="inp" readonly tabindex="-1" data-s="${si}" data-r="${ri}" data-auto="${c.k}" value="${esc(r[c.k] ?? '')}"></label>`
         : `<label class="tf"><span>${esc(c.label)}</span><input class="inp" ${c.type==='num'?'inputmode="decimal"':''} data-s="${si}" data-r="${ri}" data-tk="${c.k}" value="${esc(r[c.k] ?? '')}"></label>`).join('') + `</div>`;
     if (checks.length) h += `<div class="chips">` + checks.filter(c => !covered(ri, c)).map(c => `<label class="chip ${r[c.k] ? 'on' : ''}"><input type="checkbox" data-s="${si}" data-r="${ri}" data-tk="${c.k}" ${r[c.k] ? 'checked' : ''}>${esc(c.label)}</label>`).join('') + `</div>`;
@@ -33749,7 +33791,7 @@ function edHTML(){
     (MODE === 'template' ? `<button type="button" class="add" data-act="addsec" data-v="table">+ جدول</button><button type="button" class="add" data-act="addsec" data-v="kpi">+ مؤشرات أداء</button><button type="button" class="add" data-act="addsec" data-v="note">+ تنبيه أسفل التقرير</button>` : '') + `</div>`;
   return h;
 }
-function drawEditor(){ stopMic(); $('#ed').innerHTML = edHTML(); drawBanner(); addMics(); fitAll(); }
+function drawEditor(){ stopMic(); try { calcAll(M); } catch (e) {} $('#ed').innerHTML = edHTML(); drawBanner(); addMics(); fitAll(); }
 function changed(){ clearTimeout(renderTimer); renderTimer = setTimeout(renderPreview, 280);
   if (MODE === 'template') { tplDirty = true; setSaved('تغييرات غير محفوظة — اضغط «حفظ النموذج»'); return; }
   if (!locked()) { dirty = true; setSaved('جارٍ الحفظ…'); clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 1200); } }
@@ -33782,7 +33824,8 @@ $('#ed').addEventListener('input', (e) => {
       if (t.type === 'checkbox') { t.closest('.chip').classList.toggle('on', t.checked);
         const other = checkPairs(s)[d.tk];  // نفذ / لم ينفذ can't both be on
         if (t.checked && other && row[other]) { row[other] = false; const o = $(`#ed input[data-s="${d.s}"][data-r="${d.r}"][data-tk="${other}"]`); if (o) { o.checked = false; o.closest('.chip').classList.remove('on'); } } }
-      else if (s.cols.some(DAYCOL)) { autoCalc(s, row); $$(`#ed input[data-s="${d.s}"][data-r="${d.r}"][data-auto]`).forEach(x => x.value = row[x.dataset.auto] ?? ''); } }
+      else if (s.cols.some(DAYCOL)) { autoCalc(s, row); $$(`#ed input[data-s="${d.s}"][data-r="${d.r}"][data-auto]`).forEach(x => x.value = row[x.dataset.auto] ?? ''); }
+      if (s.cols.some(c => c.f) || M.sections.some(x => x.kind === 'table' && x.rows.some(calcRow))) { calcAll(M); refreshAuto(); } }
     else if (d.ck) { s.cols[+d.c][d.ck] = d.ck === 'w' ? +t.value : t.value; }
     else if (d.f) s[d.f] = t.value; else if (d.i !== undefined) s.items[+d.i] = t.value;
     else if (d.r !== undefined) { s.rows[+d.r][d.k] = t.value; const p = pct(s.rows[+d.r]); const el = $(`#pct-${d.s}-${d.r}`); if (el) { el.textContent = p.txt; el.style.color = p.color; } } }
@@ -33809,7 +33852,8 @@ $('#ed').addEventListener('click', async (e) => {
     const el = $(`#ed [data-act="mv"][data-k="${t.dataset.k}"][data-s="${t.dataset.s}"][data-i="${j}"][data-d="${t.dataset.d}"]`) || $(`#ed [data-act="mv"][data-s="${t.dataset.s}"][data-i="${j}"]`);
     const row = el && el.closest('.trow, .item, .kr, .kpi-r, div'); if (row) { row.classList.remove('moved'); void row.offsetWidth; row.classList.add('moved'); row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     if (el && !el.disabled) el.focus({ preventScroll: true }); changed(); return; }
-  else if (a === 'addtrow') s.rows.push({}); else if (a === 'deltrow') { s.rows.splice(+t.dataset.r, 1); mergesAfter(s, 'delrow', +t.dataset.r); }
+  else if (a === 'addtrow') { const k = s.rows.findIndex(r => r.sum); if (k >= 0) s.rows.splice(k, 0, {}); else s.rows.push({}); }
+  else if (a === 'deltrow') { s.rows.splice(+t.dataset.r, 1); mergesAfter(s, 'delrow', +t.dataset.r); calcAll(M); }
   else if (a === 'tblset') { tblDialog(+t.dataset.s); return; }
   else if (a === 'planauto') { delete s.pfrom; delete s.pto; }
   else if (a === 'markall') { const k = t.dataset.col, other = checkPairs(s)[k], lbl = (s.cols.find(c => c.k === k) || {}).label || '';
