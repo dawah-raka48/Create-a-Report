@@ -782,6 +782,10 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 .rr.approved:before{background:#1e8a5a}.rr.submitted:before{background:#d49a1c}.rr.returned:before{background:#c0392b}
 .rr:hover{border-color:#cdd8e5;box-shadow:0 10px 24px rgba(11,37,65,.08);transform:translateY(-1px)}
 .rr.nosel{grid-template-columns:auto minmax(0,1.3fr) minmax(0,1.4fr) auto auto}
+.rr-wk{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;color:#8a6a1e;background:#f7eccb;border-radius:99px;padding:1px 9px;margin:3px 0 2px}
+.rr-more{position:relative}.rr-dots{font-size:18px!important;line-height:1;padding:5px 11px!important}
+.rr-menu{position:fixed;z-index:400;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(16,40,70,.18);padding:5px;min-width:160px}
+.rr-menu button{display:block;width:100%;text-align:right;border:0;background:none;font:600 13.5px inherit;font-family:inherit;color:#b3261e;padding:9px 12px;border-radius:8px;cursor:pointer}.rr-menu button:hover{background:#fdecea}
 .rr-av{width:44px;height:44px;border-radius:14px;background:#eef4fb;color:var(--blue);display:grid;place-items:center;font:800 18px Messiri}
 .rr.submitted .rr-av{background:#fff4dc;color:#9a6a00}.rr.approved .rr-av{background:#e6f5ee;color:#1e8a5a}.rr.returned .rr-av{background:#fbeae8;color:#c0392b}
 .rr-who b,.rr-what b{display:block;font:700 15px Messiri;color:var(--blue);line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -796,7 +800,7 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 .re i{font-style:normal;width:84px;height:84px;border-radius:50%;background:#f6f0de;display:grid;place-items:center;font-size:36px;margin-bottom:6px}
 .re h3{margin:0;font:700 19px Messiri;color:var(--blue)}.re p{margin:0;color:var(--muted);font-size:14px}
 @media (max-width:980px){.rr,.rr.nosel{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px}.rr>input{display:none}
-  .rr-what{grid-column:2/4;grid-row:2}.rr-st{grid-column:3;grid-row:1}.rr-act{grid-column:1/-1}.rr-act .btn{flex:1;justify-content:center}.rf-s{width:100%}.rf-in{width:100%}.rf .fld{flex:1}.rf .inp{min-width:0;width:100%}}
+  .rr-what{grid-column:2/4;grid-row:2}.rr-st{grid-column:3;grid-row:1}.rr-act{grid-column:1/-1}.rr-act .btn{flex:1;justify-content:center}.rr-act .rr-more{flex:0 0 auto}.rr-act .rr-dots{flex:0 0 auto!important;min-width:52px}.rr.selm>input{display:block;position:absolute;inset-inline-end:16px;bottom:22px;width:22px;height:22px}.rr.selm .rr-act{padding-inline-end:44px}.rf-s{width:100%}.rf-in{width:100%}.rf .fld{flex:1 1 40%}#fWeekWrap{flex-basis:100%}.rf .inp{min-width:0;width:100%}}
 @media (max-width:760px){.rh{padding:18px;border-radius:20px}.rh-k{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rh-k button{min-width:0;padding:8px 4px}.rh-k b{font-size:19px}.rh-k span{font-size:11px}
   .rf-chips{flex-wrap:nowrap;overflow-x:auto}.rf-chips button{flex:none}}
 /* ---------- submission-window card ---------- */
@@ -1355,7 +1359,8 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
       <div class="rf-in">
         <label class="rf-s"><span aria-hidden="true">🔍</span><input id="fQ" type="search" placeholder="ابحث باسم الموظف أو العنوان…" aria-label="بحث"></label>
         <div class="fld" id="fDeptWrap"><select class="inp" id="fDept" aria-label="القسم"><option value="">كل الأقسام</option></select></div>
-        <div class="fld"><input type="month" class="inp" id="fMonth" aria-label="شهر الإرسال" title="شهر الإرسال"></div>
+        <div class="fld"><select class="inp" id="fMonth" aria-label="الشهر"><option value="">كل الأشهر</option></select></div>
+        <div class="fld" id="fWeekWrap"><select class="inp" id="fWeek" aria-label="الأسبوع"><option value="">كل الأسابيع</option></select></div>
       </div>
       <div class="hidden" id="fStatusWrap"><select id="fStatus"><option value="submitted">بانتظار الاعتماد</option><option value="">الكل</option><option value="approved">معتمد</option><option value="returned">مُعاد للتعديل</option></select></div>
     </div>
@@ -33468,6 +33473,7 @@ async function go(v, arg){
   if (v === 'pending') { revMode = 'pending'; v = 'review'; } else if (v === 'review' && !(arg && arg.keep)) revMode = 'all';
   if (S.user && S.user.role === 'manager' && ['editor','canvas','mine'].includes(v) && !(arg && typeof arg === 'object' && arg.id)) { v = 'review'; revMode = 'pending'; }
   if (S.user && S.user.role === 'exec' && ['editor','canvas','mine','mystats','dash','pending','admin','tpls','settings','sugg'].includes(v)) v = 'exec';
+  if (S.user && S.user.role === 'admin' && v === 'review' && !(arg && arg.keep)) { revSt = ''; revSel = false; }
   if (S.user && S.user.role === 'exec' && v === 'review') { revMode = 'all'; if (!S.exSeen) { revSt = ''; S.exSeen = 1; } }
   if (view === 'canvas' && v !== 'canvas') await cvFlush();
   if (v === 'editor' && arg && typeof arg === 'object' && isCanvas(arg)) v = 'canvas';
@@ -34163,7 +34169,7 @@ $('#mineList').addEventListener('click', async (e) => {
 /* ---------------- review list (managers / admin) ---------------- */
 let depts = [];
 async function loadDepts(){ try { depts = S.user.role === 'exec' ? ((await rpc('rpt_exec_overview', T({ p_thu: isoDay(curThu()) }))).depts || []) : ((await rpc('rpt_admin_data', T())).departments || []); } catch(e){ depts = []; } }
-let REV = [], revSt = 'submitted';
+let REV = [], revSt = 'submitted', revSel = false;
 async function loadReview(){
   const isAdmin = ['admin','exec'].includes(S.user.role), isExec = S.user.role === 'exec';
   const pend = !isAdmin && revMode === 'pending';
@@ -34172,6 +34178,8 @@ async function loadReview(){
   if (!isAdmin) { if (pend) revSt = 'submitted'; else if ($('#fStatus').dataset.mode !== 'all') revSt = ''; $('#fStatus').dataset.mode = pend ? 'pending' : 'all'; }
   $('#fStatus').value = revSt;
   if (isAdmin && $('#fDept').options.length <= 1) { await loadDepts(); $('#fDept').innerHTML = '<option value="">كل الأقسام</option>' + depts.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join(''); }
+  if ($('#fMonth').options.length <= 1) { const MN = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'], n = new Date();
+    for (let i = 0; i < 18; i++) { const d = new Date(n.getFullYear(), n.getMonth() - i, 1); $('#fMonth').insertAdjacentHTML('beforeend', `<option value="${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}">${MN[d.getMonth()]} ${d.getFullYear()}</option>`); } }
   const box = $('#revList'); box.className = 'loading'; box.textContent = 'جارٍ التحميل…';
   const m = $('#fMonth').value; let from = null, to = null;
   if (m) { const [y, mo] = m.split('-').map(Number); from = `${m}-01`; const end = new Date(y, mo, 0).getDate(); to = `${m}-${String(end).padStart(2,'0')}`; }
@@ -34190,7 +34198,13 @@ function paintReview(){
     .map(([k, l, n]) => `<button type="button" data-rs="${k}" class="${revSt === k ? 'on' : ''}">${l}<em>${n}</em></button>`).join('');
   $('#revChips').classList.toggle('hidden', pend);
   const q = ($('#fQ').value || '').trim();
+  { const ws = new Map(); REV.forEach(r => { const W = sumWeek(r); if (W) ws.set(isoDay(W.thu), W); });
+    const sel = $('#fWeek'), cur = sel.value, ks = [...ws.keys()].sort().reverse();
+    sel.innerHTML = '<option value="">كل الأسابيع</option>' + ks.map(k => `<option value="${k}">${esc(wkLabel(ws.get(k).thu))}</option>`).join('');
+    sel.value = ks.includes(cur) ? cur : ''; }
+  const fw = $('#fWeek').value;
   const list = REV.filter(r => !revSt || (revSt === 'late' ? r.is_late : r.status === revSt))
+    .filter(r => { if (!fw) return true; const W = sumWeek(r); return W && isoDay(W.thu) === fw; })
     .filter(r => !q || [r.author_name, r.title, r.type, r.dept_name].some(x => String(x || '').includes(q)))
     .sort((a, b) => String(b.period_to || '').localeCompare(String(a.period_to || '')) || String(b.submitted_at || '').localeCompare(String(a.submitted_at || '')));
   box.className = '';
@@ -34200,16 +34214,18 @@ function paintReview(){
   const per = (r) => { const a = isoToDate(r.period_from), z = isoToDate(r.period_to); if (!a || !z) return ''; return a.getMonth() === z.getMonth() ? `${a.getDate()} – ${z.getDate()} ${MON[z.getMonth()]}` : `${a.getDate()} ${MON[a.getMonth()]} – ${z.getDate()} ${MON[z.getMonth()]}`; };
   const wk = (iso) => { if (!iso) return 'بدون تاريخ'; const d = new Date(iso), t = new Date(), days = Math.floor((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
     return days <= 0 ? 'اليوم' : days === 1 ? 'أمس' : days < 7 ? 'هذا الأسبوع' : `${MON[d.getMonth()]} ${d.getFullYear()}`; };
-  let g = '', html = adm ? `<div class="rl-bulk"><label><input type="checkbox" id="selAll"> تحديد الكل</label><span class="muted">تم تحديد <b id="selN">0</b></span><button class="btn btn-bad btn-sm" id="bulkDel" disabled>🗑 حذف المحدد</button></div>` : '';
+  const sm = adm && revSel;
+  let g = '', html = !adm ? '' : sm ? `<div class="rl-bulk on"><label><input type="checkbox" id="selAll"> تحديد الكل</label><span class="muted">تم تحديد <b id="selN">0</b></span><button class="btn btn-bad btn-sm" id="bulkDel" disabled>🗑 حذف المحدد</button><button class="btn btn-ghost btn-sm" id="selOff">إلغاء</button></div>`
+    : `<div class="rl-bulk"><span class="muted">${list.length} ${list.length === 1 ? 'تقرير' : list.length <= 10 ? 'تقارير' : 'تقريراً'}</span><button class="btn btn-ghost btn-sm" id="selOn" style="margin-inline-start:auto">☑ تحديد متعدد</button></div>`;
   for (const r of list) {
     const W = sumWeek(r), k = W ? wkLabel(W.thu) : wk(r.submitted_at); if (k !== g) { g = k; html += `<div class="rl-g">${W ? wkBadge(W, 'xs') : ''}${esc(k)}</div>`; }
     const nm = String(r.author_name || '').trim();
-    html += `<article class="rr ${esc(r.status)} ${adm ? '' : 'nosel'}" data-open="${r.id}" tabindex="0">${adm ? `<input type="checkbox" class="sel" value="${r.id}" aria-label="تحديد">` : ''}
+    html += `<article class="rr ${esc(r.status)} ${sm ? 'selm' : 'nosel'}" data-open="${r.id}" tabindex="0">${sm ? `<input type="checkbox" class="sel" value="${r.id}" aria-label="تحديد">` : ''}
       <span class="rr-av">${esc(nm ? nm[0] : '؟')}</span>
       <div class="rr-who"><b>${esc(nm || '—')}</b><span>${esc(r.dept_name || '—')}</span></div>
-      <div class="rr-what"><b>${esc(r.title || r.type)}</b><span>${esc([per(r), r.type && r.type !== r.title ? r.type : ''].filter(Boolean).join(' · '))}</span></div>
+      <div class="rr-what"><b>${esc(r.title || r.type)}</b>${W ? `<em class="rr-wk">${esc(wkLabel(W.thu))}</em>` : ''}<span>${esc([per(r), r.type && r.type !== r.title ? r.type : ''].filter(Boolean).join(' · '))}</span></div>
       <div class="rr-st"><div>${stBadge(r.status)}${lateB(r)}</div><small>${esc(fmtDT(r.submitted_at))}</small></div>
-      <div class="rr-act"><button type="button" class="btn btn-sm rr-go">${r.status === 'submitted' ? 'مراجعة' : 'فتح'}</button>${adm ? `<button type="button" class="btn btn-ghost btn-sm" data-del="${r.id}" title="حذف التقرير">حذف</button>` : ''}</div></article>`;
+      <div class="rr-act"><button type="button" class="btn btn-sm rr-go">${r.status === 'submitted' ? 'مراجعة' : 'عرض'}</button>${adm && !sm ? `<div class="rr-more"><button type="button" class="btn btn-ghost btn-sm rr-dots" data-more="${r.id}" aria-label="خيارات أخرى" aria-haspopup="menu">⋯</button></div>` : ''}</div></article>`;
   }
   box.innerHTML = `<div class="rl">${html}</div>`;
 }
@@ -34219,6 +34235,9 @@ $('#revKpi').addEventListener('click', (e) => { const b = e.target.closest('[dat
 $('#fQ').addEventListener('input', () => paintReview());
 $('#fStatus').addEventListener('change', () => { revSt = $('#fStatus').value; paintReview(); });
 ['#fDept','#fMonth'].forEach(s => $(s).addEventListener('change', loadReview));
+$('#fWeek').addEventListener('change', () => paintReview());
+document.addEventListener('click', (e) => { if (!e.target.closest('.rr-more, #rrMenu')) { const m = $('#rrMenu'); if (m) m.hidden = true; } });
+addEventListener('scroll', () => { const m = $('#rrMenu'); if (m) m.hidden = true; }, { passive: true });
 $('#revList').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.rr')) e.target.click(); });
 const selected = () => $$('#revList .sel:checked').map(x => x.value);
 function updSel(){ const n = selected().length; const sn = $('#selN'); if (sn) sn.textContent = n; const b = $('#bulkDel'); if (b) b.disabled = !n; }
@@ -34233,8 +34252,18 @@ $('#revList').addEventListener('change', (e) => {
 });
 $('#revList').addEventListener('click', async (e) => {
   if (e.target.closest('.sel, .bulk label, .rl-bulk label, #selAll')) { e.stopPropagation(); return; }
+  if (e.target.closest('#selOn, #selOff')) { revSel = !!e.target.closest('#selOn'); paintReview(); return; }
+  const mo = e.target.closest('[data-more]');
+  if (mo) { e.stopPropagation(); let mn = $('#rrMenu');
+    if (!mn) { document.body.insertAdjacentHTML('beforeend', '<div class="rr-menu" id="rrMenu" role="menu" hidden><button type="button" role="menuitem" data-mdel>🗑 حذف التقرير</button></div>'); mn = $('#rrMenu');
+      mn.addEventListener('click', async (ev) => { if (!ev.target.closest('[data-mdel]')) return; mn.hidden = true;
+        if (!await askConfirm('حذف هذا التقرير نهائياً؟')) return; await deleteReports([mn.dataset.id]); loadReview(); }); }
+    if (!mn.hidden && mn.dataset.id === mo.dataset.more) { mn.hidden = true; return; }
+    mn.dataset.id = mo.dataset.more; mn.hidden = false;
+    const b = mo.getBoundingClientRect(), mh = mn.offsetHeight, up = b.bottom + mh + 90 > innerHeight;
+    Object.assign(mn.style, { left: Math.max(8, b.left) + 'px', top: (up ? b.top - mh - 6 : b.bottom + 6) + 'px' }); return; }
   if (e.target.closest('#bulkDel')) { const ids = selected(); if (!ids.length) return;
-    if (!await askConfirm(`حذف ${ids.length} ${ids.length === 1 ? 'تقرير' : 'تقارير'} نهائياً؟`)) return; await deleteReports(ids); loadReview(); return; }
+    if (!await askConfirm(`حذف ${ids.length} ${ids.length === 1 ? 'تقرير' : 'تقارير'} نهائياً؟`)) return; await deleteReports(ids); revSel = false; loadReview(); return; }
   const del = e.target.closest('[data-del]');
   if (del) { if (!await askConfirm('حذف هذا التقرير نهائياً؟')) return; await deleteReports([del.dataset.del]); loadReview(); return; }
   const row = e.target.closest('[data-open]'); if (!row) return;
