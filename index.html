@@ -33094,7 +33094,7 @@ function nextPeriod(from, to, dep){
   return { from: from ? isoDay(nf) : '', to: to ? isoDay(nt) : '' };
 }
 // what is kept when a new week starts from the previous report: names of tasks/programs and the fixed schedule
-const KEEP_COL = /^(المهمة|المهام|البرنامج|البرامج|الأعمال|المعلم|الأيام|اليوم|التوقيت|المستهدف|قناة التنفيذ|المستوى|صباحاً|مساءً|بعد المغرب)/;
+const KEEP_COL = /^(حساب|الوقف|العمارة|البند|المهمة|المهام|البرنامج|البرامج|الأعمال|المعلم|الأيام|اليوم|التوقيت|المستهدف|قناة التنفيذ|المستوى|صباحاً|مساءً|بعد المغرب)/;
 function smartCarry(prev, t){
   const secs = JSON.parse(JSON.stringify(prev.sections || []));
   const plan = secs.find(x => x.kind === 'list' && x.id === 'plan');
@@ -33510,7 +33510,7 @@ async function startNew(){
     <button class="tpl-card free" data-i="free"><b>✏️ تقرير حر — اكتب على الورقة مباشرة</b><span>تكتب العنوان، وتختار جدولاً أو نقاطاً أو فقرة أو «متابعة أرقام»، ثم تكتب داخل الورقة بأدوات تنسيق كاملة</span><em>جديد</em></button>` +
     (last ? `<button class="tpl-card smart" data-i="last"><b>↻ ابدأ من آخر تقرير لك</b><span>«${esc(last.title || last.type)}»${last.period_from ? ' · ' + esc(fmtDate(isoToDate(last.period_from), 'greg')) + ' – ' + esc(fmtDate(isoToDate(last.period_to), 'greg')) : ''} — المهام محفوظة، وأصبحت الأعمال المخطط لها أعمالَ هذا الأسبوع</span><em>الأسهل</em></button>
       ` : '') + `<div class="pick-sep">أو ابدأ من نموذج</div>` +
-    list.map((t, i) => `<button class="tpl-card" data-i="${i}"><b>${esc(t.name)}</b><span>${esc(t.dept_name || 'عام')}${t.job ? ' · ' + esc(t.job) : ''} · ${t.orient === 'portrait' ? 'طولي' : 'عرضي'}</span>${jobMatch(S.user.job, t) ? '<em>مقترح لك</em>' : ''}</button>`).join('') +
+    list.map((t, i) => `<button class="tpl-card" data-i="${i}"><b>${esc(t.name)}</b><span>${esc(t.job_only ? 'خاص بوظيفة ' + (t.job || '') : (t.dept_name || 'عام'))}${t.job && !t.job_only ? ' · ' + esc(t.job) : ''} · ${t.orient === 'portrait' ? 'طولي' : 'عرضي'}</span>${jobMatch(S.user.job, t) ? '<em>مقترح لك</em>' : ''}</button>`).join('') +
     `<button class="tpl-card blank" data-i="blank"><b>تقرير عام</b><span>بدون نموذج — أقسام عامة تختارها بنفسك</span></button></div>
     <button class="btn btn-ghost" data-close style="margin-top:12px">إلغاء</button></div>`;
   document.body.appendChild(m);
@@ -33527,7 +33527,7 @@ async function startNew(){
 let TPLS = [];
 function tplToEditor(t){
   return { isTemplate:true, id:t.id || null, name:t.name, dept_id:t.dept_id ?? null, job:t.job || '', type:t.type || TYPES[0], title:t.title || '',
-    orient:t.orient || 'landscape', cal:'greg', from:'', to:'', status:'draft', active: t.active !== false, sort:t.sort || 0,
+    orient:t.orient || 'landscape', cal:'greg', from:'', to:'', status:'draft', active: t.active !== false, sort:t.sort || 0, job_only: !!t.job_only,
     sections: JSON.parse(JSON.stringify(t.sections || [])), author:{ name:'اسم الموظف', dept: t.dept_name || '', job: t.job || '', dept_id: t.dept_id ?? null } };
 }
 const NEW_TABLE = () => ({ id:'t'+Date.now(), kind:'table', heading:'مهام الأسبوع', on:true, custom:true,
@@ -33559,7 +33559,7 @@ function paintTpls(){
   if (!TPLS.length) { box.innerHTML = `<div class="re"><i>🧩</i><h3>لا توجد نماذج بعد</h3><p>أنشئ أول نموذج، أو أرسل تقرير PDF من أي قسم لنحوّله إلى نموذج جاهز.</p></div>`; return; }
   const q = ($('#tplQ').value || '').trim();
   const list = TPLS.map((t, i) => [t, i]).filter(([t]) => (tplF === '' || String(t.dept_id || 0) === tplF) && (!q || [t.name, t.job, t.dept_name].some(x => String(x || '').includes(q))));
-  const groups = []; list.forEach(([t, i]) => { const g = t.dept_name || 'عام لكل الأقسام'; let G = groups.find(x => x[0] === g); if (!G) groups.push(G = [g, []]); G[1].push([t, i]); });
+  const groups = []; list.forEach(([t, i]) => { const g = t.job_only ? '🔒 خاص بوظيفة ' + (t.job || '') : t.dept_name || 'عام لكل الأقسام'; let G = groups.find(x => x[0] === g); if (!G) groups.push(G = [g, []]); G[1].push([t, i]); });
   const row = ([t, i]) => { const secs = t.sections || [], tbl = secs.find(x => x.kind === 'table'), tasks = secs.filter(x => x.kind === 'table').reduce((n, x) => n + (x.rows || []).length, 0), land = t.orient !== 'portrait';
     return `<article class="tr ${t.active ? 'on' : 'off'}">
       <span class="tr-ic ${land ? 'land' : 'port'}" aria-hidden="true"><i></i></span>
@@ -33590,7 +33590,7 @@ $('#tplNew').onclick = () => newTpl(+tplF || null);
 async function saveTemplate(){
   if (!(M.name || '').trim()) { toast('اكتب اسم النموذج', true); return; }
   try { busy(true, 'جارٍ حفظ النموذج…');
-    const r = await rpc('rpt_admin_save_template', T({ p_id: M.id, p_data: { name:M.name, dept_id:M.dept_id, job:M.job, type:M.type, title:M.title, orient:M.orient, sections:M.sections, active:M.active, sort:M.sort } }));
+    const r = await rpc('rpt_admin_save_template', T({ p_id: M.id, p_data: { name:M.name, dept_id:M.dept_id, job:M.job, job_only: !!M.job_only, type:M.type, title:M.title, orient:M.orient, sections:M.sections, active:M.active, sort:M.sort } }));
     M.id = r.id; tplDirty = false; busy(false); setSaved('تم حفظ النموذج ✓'); toast('تم حفظ النموذج ✓ — يظهر الآن للموظفين' + (M.active ? '' : ' بعد تفعيله'));
   } catch (e) { busy(false); toast(errText(e), true); }
 }
@@ -33637,6 +33637,7 @@ function tplHead(){
     <div class="fld"><label>اسم النموذج</label><input class="inp" data-f="name" value="${esc(M.name)}"></div>
     <div class="row2"><div class="fld"><label>القسم</label><select class="inp" data-f="dept_id"><option value="">عام لكل الأقسام</option>${depts.map(d => `<option value="${d.id}" ${String(d.id) === String(M.dept_id ?? '') ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></div>
       <div class="fld"><label>الوظيفة المقترحة (اختياري)</label><input class="inp" data-f="job" value="${esc(M.job)}" placeholder="مثال: مصمم"></div></div>
+      <label class="chip jo ${M.job_only ? 'on' : ''}" style="margin-top:8px"><input type="checkbox" data-f="job_only" ${M.job_only ? 'checked' : ''}>🔒 يظهر لأصحاب هذه الوظيفة فقط (في أي قسم)</label>
     <div class="fld"><label style="display:flex;align-items:center;gap:10px;cursor:pointer"><span class="sw"><input type="checkbox" data-f="active" ${M.active ? 'checked' : ''}><span></span></span>النموذج مفعّل ويظهر للموظفين</label></div>
     <div class="fld"><label>اتجاه التقرير</label><div class="orient">
       <div class="opt ${M.orient==='portrait'?'on':''}" data-act="orient" data-v="portrait">${ICON_P}<span>طولي</span></div>
@@ -33653,7 +33654,7 @@ const isAutoCol = (s, c) => !!c.f || (s.cols.some(DAYCOL) && (/المجموع/.t
    r.src the row takes the total row of another table (by its id)
    r.kpi the row names the building with the highest income, lowest spending… across the tables */
 const numOf = (v) => { const t = toLatin(String(v ?? '')).replace(/[^\d.\-]/g, ''); const n = parseFloat(t); return isFinite(n) ? n : null; };
-const fmtN = (n) => n == null ? '' : (+n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const fmtN = (n) => n == null ? '' : (+n).toLocaleString('en-US', Number.isInteger(Math.round(n * 100) / 100) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const calcRow = (r) => r && (r.sum || r.src || r.kpi);
 const cellAuto = (s, r, c) => isAutoCol(s, c) || (r && (r.sum || r.src) && c.type === 'num') || (r && r.kpi && c !== s.cols[0]);
 function applyF(s, r){ s.cols.forEach(c => { if (!c.f) return; const m = c.f.match(/^(\w+)([-\/])(\w+)(%?)$/); if (!m) return;
