@@ -617,6 +617,9 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 .dupo-b:hover{border-color:#c9a24a;background:#fffaf0}.dupo-b.on{border-color:#17426b;box-shadow:0 0 0 3px rgba(23,66,107,.12)}.dupo-b b{display:block;font:700 15px Messiri;color:var(--blue)}.dupo-b span{font-size:12.5px;color:#4a5868;line-height:1.7}
 .pkm-ic:not(:has(svg)){font-size:26px}
 .trow.calc{background:#fbf7ea;border-color:#e6d6a6}.calc-n{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;color:var(--blue);background:#fff8e3}.calc-n em{font-style:normal;font-size:11px;font-weight:600;color:#9a7a2a;background:#f3e6bf;border-radius:99px;padding:2px 8px}
+.rd-ph{flex-wrap:nowrap!important;align-items:flex-start!important;gap:12px!important;margin-bottom:10px!important}.rd-t{flex:1;min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rd-t h2{margin:0;line-height:1.5}
+.rd-bar{display:flex;width:fit-content;max-width:100%;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 10px;margin:0 0 16px;box-shadow:0 4px 14px rgba(16,40,70,.05)}
+@media (max-width:760px){.rd-t h2{font-size:21px}.rd-bar{gap:6px;width:auto}.rd-bar>.btn{flex:1 1 0;justify-content:center;min-width:0;padding:9px 6px!important}.rd-bar .rr-more{flex:0 0 auto}#readDup{flex-basis:100%;order:-1}}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1368,8 +1371,11 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
   </div></div>
 
   <div class="view hidden" id="v-read"><div class="wrap">
-    <div class="ph"><button class="btn btn-ghost btn-sm" id="readBack">→ رجوع</button><h2 id="readTitle"></h2><span id="readSt"></span>
-      <button class="btn btn-ghost btn-sm" id="readPdf">⬇ PDF</button><button class="btn btn-gold btn-sm" id="readWord">⬇ Word</button><button class="btn btn-blue btn-sm hidden" id="readDup">⧉ إنشاء نسخة</button><button class="btn btn-bad btn-sm hidden" id="readDel">🗑 حذف</button></div>
+    <div class="ph rd-ph"><button class="btn btn-ghost btn-sm" id="readBack">→ رجوع</button><div class="rd-t"><h2 id="readTitle"></h2><span id="readSt"></span></div></div>
+    <div class="rd-bar" role="toolbar" aria-label="خيارات التقرير">
+      <button class="btn btn-ghost btn-sm" id="readPdf">⬇ PDF</button><button class="btn btn-gold btn-sm" id="readWord">⬇ Word</button><button class="btn btn-blue btn-sm hidden" id="readDup">⧉ إنشاء نسخة</button>
+      <div class="rr-more hidden" id="readMoreW"><button type="button" class="btn btn-ghost btn-sm rr-dots" id="readMore" aria-label="خيارات أخرى" aria-haspopup="menu">⋯</button>
+        <div class="rr-menu" id="readMenu" role="menu" hidden><button type="button" role="menuitem" id="readDel">🗑 حذف التقرير</button></div></div></div>
     <div class="read"><div id="readPages" style="display:flex;flex-direction:column;align-items:center;gap:18px"></div><aside class="side" id="readSide"></aside></div>
   </div></div>
 
@@ -34363,7 +34369,7 @@ let RR = null, readFrom = 'review';
 async function openRead(R){
   RR = R; readFrom = R.mine ? 'mine' : (S.user.role === 'exec' && execFrom === 'exec') ? 'exec' : 'review';
   $('#readTitle').textContent = (R.title || R.type); $('#readSt').innerHTML = stBadge(R.status) + lateB(R);
-  $('#readDel').classList.toggle('hidden', S.user.role !== 'admin');
+  $('#readMoreW').classList.toggle('hidden', S.user.role !== 'admin'); $('#readMenu').hidden = true;
   $('#readDup').classList.toggle('hidden', !R.mine);
   const canReview = ['manager','admin'].includes(S.user.role) && R.status === 'submitted' && !R.mine;
   $('#readSide').innerHTML = `<div class="card"><div class="card-h"><span class="t">بيانات التقرير</span></div><div class="card-b"><div class="kv">
@@ -34392,7 +34398,12 @@ async function review(decision){
 $('#readBack').onclick = () => go(readFrom === 'review' && revMode === 'pending' ? 'pending' : readFrom);
 $('#readPdf').onclick = () => exportPDF(RR);
 $('#readDup').onclick = () => duplicateReport(RR.id);
-$('#readDel').onclick = async () => { if (!await askConfirm('حذف هذا التقرير نهائياً؟')) return; await deleteReports([RR.id]); go(readFrom === 'review' && revMode === 'pending' ? 'pending' : readFrom); };
+$('#readMore').onclick = (e) => { e.stopPropagation(); const mn = $('#readMenu'); mn.hidden = !mn.hidden; if (mn.hidden) return;
+  const b = $('#readMore').getBoundingClientRect(), mh = mn.offsetHeight, up = b.bottom + mh + 90 > innerHeight;
+  Object.assign(mn.style, { left: Math.max(8, b.left) + 'px', top: (up ? b.top - mh - 6 : b.bottom + 6) + 'px' }); };
+document.addEventListener('click', (e) => { if (!e.target.closest('#readMoreW')) $('#readMenu').hidden = true; });
+addEventListener('scroll', () => { $('#readMenu').hidden = true; }, { passive: true });
+$('#readDel').onclick = async () => { $('#readMenu').hidden = true; if (!await askConfirm('حذف هذا التقرير نهائياً؟')) return; await deleteReports([RR.id]); go(readFrom === 'review' && revMode === 'pending' ? 'pending' : readFrom); };
 $('#readWord').onclick = () => exportWord(RR);
 
 /* ---------------- dashboard ---------------- */
