@@ -33132,6 +33132,16 @@ function fullCopy(prev){
   return Object.assign(newReport(), { orient: prev.orient, cal: prev.cal, type: prev.type, title: prev.title, from: p.from, to: p.to, sections: secs });
 }
 async function duplicateReport(id, mode){
+  let src0 = null;
+  if (!mode) { try { busy(true, 'جارٍ التجهيز…'); src0 = fromServer(await rpc('rpt_get_report', T({ p_id: id }))); busy(false); } catch (e) { busy(false); return toast(errText(e), true); } }
+  // a report with a plan list and a "done" table rolls over: next week's "done" is this week's plan
+  const rolls = src0 && src0.sections.some(x => x.kind === 'list' && x.id === 'plan' && x.items.some(i => i.trim() && !/ما يستجد/.test(i))) && src0.sections.some(x => x.kind === 'table' && x.id === 'done');
+  if (!mode && rolls) mode = await new Promise((res) => { let picked = null;
+    const close = pkDialog(`<div class="pkm-h"><div class="pkm-ic" aria-hidden="true">⧉</div><div><h2 id="pkT">تقرير الأسبوع التالي</h2><p>اختر طريقة إنشاء التقرير الجديد</p></div><button type="button" class="pkm-x" data-pk="close" aria-label="إغلاق">✕</button></div>
+      <div class="dupo"><button type="button" class="dupo-b on" data-dm="smart"><b>نقل الخطة إلى الأعمال المنفذة</b><span>الأعمال المخطط لها تصبح «الأعمال التي تمت خلال الفترة» لتعلّم أمام كل عمل: نفذ أو لم ينفذ، وتُفرَّغ الخطة لتكتب خطة الأسبوع الجديد</span></button>
+        <button type="button" class="dupo-b" data-dm="full"><b>نسخة كاملة كما هي</b><span>كل البيانات والعلامات والخطة كما كتبتها دون أي نقل</span></button></div>`,
+      (el, cl) => { el.addEventListener('click', (e) => { const b = e.target.closest('[data-dm]'); if (b) { picked = b.dataset.dm; cl(); } }); });
+    const t = setInterval(() => { if (!document.querySelector('.pkm .dupo')) { clearInterval(t); res(picked); } }, 150); });
   if (!mode) mode = await new Promise((res) => {
     let picked = null;
     const close = pkDialog(`<div class="pkm-h"><div class="pkm-ic" aria-hidden="true">⧉</div><div><h2 id="pkT">إنشاء نسخة من التقرير</h2><p>للأسبوع التالي — اختر ما يُنقل إلى النسخة الجديدة</p></div><button type="button" class="pkm-x" data-pk="close" aria-label="إغلاق">✕</button></div>
@@ -33143,12 +33153,12 @@ async function duplicateReport(id, mode){
   if (!mode) return;
   try {
     busy(true, mode === 'full' ? 'جارٍ إنشاء النسخة…' : 'جارٍ تجهيز تقرير الأسبوع الجديد…');
-    const src = fromServer(await rpc('rpt_get_report', T({ p_id: id })));
+    const src = src0 || fromServer(await rpc('rpt_get_report', T({ p_id: id })));
     const copy = mode === 'full' ? fullCopy(src) : smartCarry(src); if (mode !== 'full') copy.smartFresh = true;
     busy(false);
     await go('editor', copy);
     dirty = true; await saveNow();
-    toast(mode === 'full' ? 'تم إنشاء نسخة كاملة بكل البيانات ✓ — عدّل ما تحتاج ثم أرسل' : 'تم تجهيز تقرير الأسبوع الجديد ✓');
+    toast(mode === 'full' ? 'تم إنشاء نسخة كاملة بكل البيانات ✓ — عدّل ما تحتاج ثم أرسل' : copy.smartFrom && copy.smartFrom.moved ? `تم نقل ${copy.smartFrom.moved} من أعمال الخطة إلى الأعمال المنفذة ✓ — علّم نفذ أو لم ينفذ` : 'تم تجهيز تقرير الأسبوع الجديد ✓');
   } catch (e) { busy(false); toast(errText(e), true); }
 }
 function fromServer(x){
