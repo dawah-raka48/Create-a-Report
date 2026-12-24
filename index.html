@@ -32966,7 +32966,7 @@ const ERR = {
   TOO_MANY_DEVICES:'وصلت للحد الأقصى من الأجهزة (10) — احذف جهازاً قديماً أولاً',
   SELF:'لا يمكنك حذف حسابك أنت.', EXEC_TAKEN:'يوجد مدير تنفيذي نشط بالفعل — أوقف حسابه أولاً أو غيّر نوعه', NOT_APPROVED:'يمكن كتابة الملاحظة بعد اعتماد مدير القسم للتقرير',
   FEATURE_OFF:'هذه الخدمة متوقفة حالياً', BAD_MESSAGE:'الرسالة فارغة أو أطول من المسموح', TOO_FAST:'أرسلت رسائل كثيرة في وقت قصير، انتظر قليلاً ثم حاول مرة أخرى',
-  SUBMIT_NOT_OPEN:'لم يُفتح الإرسال للاعتماد بعد، ويُفتح في اليوم والوقت المحددين', BAD_PHONE:'رقم الجوال غير صحيح — اكتبه مثل 05xxxxxxxx', BAD_WINDOW:'يجب أن يكون وقت البداية قبل وقت النهاية',
+  DUP_PENDING:'لديك تقرير من النوع نفسه لهذا الأسبوع بانتظار الاعتماد', DUP_APPROVED:'لديك تقرير معتمد من النوع نفسه لهذا الأسبوع', SUBMIT_NOT_OPEN:'لم يُفتح الإرسال للاعتماد بعد، ويُفتح في اليوم والوقت المحددين', BAD_PHONE:'رقم الجوال غير صحيح — اكتبه مثل 05xxxxxxxx', BAD_WINDOW:'يجب أن يكون وقت البداية قبل وقت النهاية',
   BAD_SETTINGS:'توجد قيمة غير صحيحة في الإعدادات', BAD_CHANNEL:'معرّف القناة ليس بالصيغة الصحيحة', PHONE_TAKEN:'رقم الجوال مسجّل لموظف آخر، ويجب أن يكون لكل موظف رقم مختلف', NEED_TEMPLATE:'اختر القالب الذي تريد تجربته', ADMIN_NO_PHONE:'أضف رقم جوالك أولاً في «الموظفون والأقسام»',
   AUTH_REQUIRED:'انتهت الجلسة، سجّل الدخول مرة أخرى', REPORT_LOCKED:'التقرير مُرسل ولا يمكن تعديله', FORBIDDEN:'ليست لديك صلاحية لهذا الإجراء',
   NOT_FOUND:'التقرير غير موجود أو ليس لديك صلاحية لعرضه', NOTE_REQUIRED:'اكتب ملاحظة توضح سبب الإعادة', NOT_PENDING:'تمت مراجعة هذا التقرير بالفعل',
@@ -33995,7 +33995,7 @@ $('#submit').onclick = async () => {
     const r = await rpc('rpt_submit_report', T({ p_id: M.id }));
     M.status = r.status; M.submitted_at = r.submitted_at; M.review_note = null;
     busy(false); toast('تم إرسال التقرير للإدارة ✓'); const sid = M.id; go('mine'); askSuggest(sid);
-  } catch (e) { busy(false); toast(errText(e), true); }
+  } catch (e) { busy(false); if (!await dupDialog(e)) toast(errText(e), true); }
 };
 
 
@@ -34039,6 +34039,12 @@ function winLeft(ms){
   if (h >= 1) return `${h} ساعة${mi ? ` و${mi} دقيقة` : ''}`;
   return `${mi} دقيقة`;
 }
+// a second report of the same kind for the same week is refused by the server; explain it kindly
+async function dupDialog(e){ const m = String(e && e.message || e), ap = /DUP_APPROVED/.test(m); if (!ap && !/DUP_PENDING/.test(m)) return false;
+  await askConfirm(ap ? 'يوجد لديك تقرير معتمد من النوع نفسه لهذا الأسبوع، ولا يمكن إرسال تقرير آخر للاعتماد. يبقى هذا التقرير مسودة لديك، ويمكنك حذفه أو استخدامه للأسبوع القادم.'
+    : 'يوجد لديك تقرير لهذا الأسبوع بانتظار اعتماد مدير القسم، ولا يمكن إرسال تقرير ثانٍ للأسبوع نفسه. انتظر الاعتماد، أو إذا أعاده المدير للتعديل فعدّل عليه وأعد إرساله.',
+    { danger: false, title: ap ? 'التقرير معتمد مسبقاً' : 'يوجد تقرير بانتظار الاعتماد', ok: 'حسناً', cancel: 'عرض تقاريري', icon: ap ? '✅' : '⏳' }).then(ok => { if (!ok) go('mine'); });
+  return true; }
 function winDialog(w){
   return new Promise((done) => {
     const old = document.getElementById('wnd'); if (old) old.remove();
@@ -35402,7 +35408,7 @@ function cvBind(){
     { const ws = winState(CV); if (ws.st === 'early') { await winDialog(ws); return; }
       if (ws.st === 'late') { if (!await winDialog(ws)) return; } else if (!await askConfirm('إرسال التقرير للإدارة؟')) return; }
     busy(true, 'جارٍ الإرسال…'); try { cvDirty = true; await cvFlush(); const r = await rpc('rpt_submit_report', T({ p_id: CV.id })); CV.status = r.status; CV.submitted_at = r.submitted_at; busy(false); toast('تم إرسال التقرير للإدارة ✓'); const sid = CV.id; go('mine'); askSuggest(sid); }
-    catch (e) { busy(false); toast(errText(e), true); }
+    catch (e) { busy(false); if (!await dupDialog(e)) toast(errText(e), true); }
   };
 }
 
