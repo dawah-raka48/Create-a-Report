@@ -1237,7 +1237,7 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
 .bulk label{display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}
 .bulk .btn{margin-inline-start:auto}
 .tbl input[type=checkbox],.bulk input{width:17px;height:17px;accent-color:var(--blue)}
-.b-sign img.stamp{display:block;width:220px;height:110px;margin:2px auto 0}
+.b-sign img.stamp{display:block;width:220px;height:110px;margin:2px auto 0}.b-sign.cpt{margin-top:8px!important}.b-sign.cpt img.stamp{width:150px!important;height:75px!important}.b-sign.cpt .l{font-size:13px}.b-sign.cpt .nm{margin:2px 0 8px}.b-sign.cpt2{margin-top:4px!important}.b-sign.cpt2 img.stamp{width:118px!important;height:59px!important}.b-sign.cpt2 .l{font-size:12px}
 .read{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
 .read .side{position:sticky;top:90px}
 .kv{display:grid;grid-template-columns:110px 1fr;gap:7px 10px;font-size:13.5px}
@@ -33303,7 +33303,7 @@ function blocks(em){
         : `<div><div class="l">اعتماد مدير القسم</div><div class="nm"></div><div class="s">التوقيع: ....................................</div></div>`) });
   return B;
 }
-function mk(b){ const d = document.createElement('div'); d.className = b.cls; if (b.para) d.textContent = b.text; else d.innerHTML = b.html; if (b.grid) d.style.gridTemplateColumns = b.grid; if (b.keep) d.dataset.keep = '1'; if (b.kpiHead) d.dataset.kh = '1'; return d; }
+function mk(b){ const d = document.createElement('div'); d._b = b; d.className = b.cls; if (b.para) d.textContent = b.text; else d.innerHTML = b.html; if (b.grid) d.style.gridTemplateColumns = b.grid; if (b.keep) d.dataset.keep = '1'; if (b.kpiHead) d.dataset.kh = '1'; return d; }
 function paginate(container, B, orient, bgUrl){
   container.innerHTML = '';
   const newPage = () => { const p = document.createElement('div'); p.className = 'page ' + orient; p.style.backgroundImage = `url(${bgUrl})`;
@@ -33315,6 +33315,19 @@ function paginate(container, B, orient, bgUrl){
       while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); el.textContent = words.slice(0, mid).join(' '); if (over()) hi = mid - 1; else lo = mid; }
       if (lo >= 6) { el.textContent = words.slice(0, lo).join(' '); q.unshift({ ...b, text: words.slice(lo).join(' ') }); c = newPage(); continue; }
       el.textContent = b.text; }
+    // the signatures never sit alone on a page: first try them smaller, then take the last lines of the page along with them
+    if (b.cls === 'b-sign') {
+      el.classList.add('cpt'); if (!over()) continue;
+      el.classList.add('cpt2'); if (!over()) continue;
+      el.remove(); el.classList.remove('cpt', 'cpt2');
+      const kids = [...c.children], take = []; let k = kids.length - 1;
+      while (k > 0 && take.length < 2) { take.unshift(kids[k]); k--; }
+      while (k > 0 && kids[k].dataset.keep === '1') { take.unshift(kids[k]); k--; }
+      if (take.length) { take.forEach(x => x.remove()); c = newPage();
+        const rh = take[0]._b && take[0]._b.repeatHead; if (rh && !take.some(x => x._b === rh || x.dataset.kh)) c.appendChild(mk(rh));
+        take.forEach(x => c.appendChild(x)); c.appendChild(el); continue; }
+      c = newPage(); c.appendChild(el); continue;
+    }
     el.remove();
     if (!c.children.length) { c.appendChild(el); c = newPage(); continue; }
     const carry = []; while (c.lastElementChild && c.lastElementChild.dataset.keep === '1' && c.children.length > 1) { carry.unshift(c.lastElementChild); c.lastElementChild.remove(); }
