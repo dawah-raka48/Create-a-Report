@@ -620,6 +620,12 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 .rd-ph{flex-wrap:nowrap!important;align-items:flex-start!important;gap:12px!important;margin-bottom:10px!important}.rd-t{flex:1;min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rd-t h2{margin:0;line-height:1.5}
 .rd-bar{display:flex;width:fit-content;max-width:100%;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 10px;margin:0 0 16px;box-shadow:0 4px 14px rgba(16,40,70,.05)}
 @media (max-width:760px){.rd-t h2{font-size:21px}.rd-bar{gap:6px;width:auto}.rd-bar>.btn{flex:1 1 0;justify-content:center;min-width:0;padding:9px 6px!important}.rd-bar .rr-more{flex:0 0 auto}#readDup{flex-basis:100%;order:-1}}
+/* login: phone country */
+.wacc{display:flex;gap:6px;margin:2px 0 10px;padding:4px;border-radius:14px;background:rgba(127,140,160,.16)}
+.wacc button{flex:1;border:0;background:none;padding:8px 6px;min-height:42px;border-radius:10px;font:700 14.5px inherit;font-family:inherit;color:inherit;opacity:.78;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.wacc button.on{background:#fff;color:#17426b;opacity:1;box-shadow:0 2px 8px rgba(16,40,70,.16)}.wacc b{font-weight:800}
+.waph{display:flex;direction:ltr;gap:8px;align-items:stretch}.waph .code{flex:1;min-width:0}
+#waCC{display:flex;align-items:center;padding:0 14px;border-radius:12px;background:rgba(127,140,160,.16);font-weight:800;font-size:17px;white-space:nowrap}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1278,7 +1284,8 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
     <div id="lpWa" class="hidden">
       <div id="waStep1">
         <div class="lhint">أدخل رقم جوالك المسجّل في المنصة، وسيصلك رمز الدخول عبر واتساب.</div>
-        <input id="waPhone" class="code ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" aria-label="رقم الجوال">
+        <div class="wacc" role="radiogroup" aria-label="دولة رقم الجوال"><button type="button" role="radio" aria-checked="true" class="on" data-cc="966">السعودية <b dir="ltr">+966</b></button><button type="button" role="radio" aria-checked="false" data-cc="20">مصر <b dir="ltr">+20</b></button></div>
+        <div class="waph"><span id="waCC" aria-hidden="true">+966</span><input id="waPhone" class="code ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" aria-label="رقم الجوال"></div>
         <button class="btn btn-blue" id="waSend">📩 أرسل الكود على واتساب</button>
       </div>
       <div id="waStep2" class="hidden">
@@ -35571,9 +35578,22 @@ function waCountdown(sec){
   const tick = () => { if (sec <= 0) { clearInterval(waTimer); b.disabled = false; b.textContent = 'إعادة الإرسال'; return; } b.textContent = `إعادة الإرسال بعد ${sec} ث`; sec--; };
   tick(); waTimer = setInterval(tick, 1000);
 }
+// the country picked above the field decides the code; a number typed with + or 00 is taken as it is
+let waCC = (() => { try { return localStorage.getItem('rpt_wa_cc') || '966'; } catch (e) { return '966'; } })(), waRaw = '';
+const WA_CC = { '966': { ph: '05xxxxxxxx', ex: '05xxxxxxxx', len: 9 }, '20': { ph: '01xxxxxxxxx', ex: '01xxxxxxxxx', len: 10 } };
+function waSetCC(cc){ waCC = WA_CC[cc] ? cc : '966'; try { localStorage.setItem('rpt_wa_cc', waCC); } catch (e) {}
+  $$('.wacc button').forEach(b => { const on = b.dataset.cc === waCC; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  $('#waCC').textContent = '+' + waCC; $('#waPhone').placeholder = WA_CC[waCC].ph; }
+function waIntl(v){ const raw = toLatin(v).trim(), d = raw.replace(/\D/g, '');
+  if (!d) return '';
+  if (/^\s*(\+|00)/.test(raw)) return '+' + d.replace(/^00/, '');
+  if (d.startsWith(waCC) && d.length >= waCC.length + WA_CC[waCC].len) return '+' + d;
+  return '+' + waCC + d.replace(/^0+/, ''); }
+document.querySelectorAll('.wacc button').forEach(b => b.addEventListener('click', () => { waSetCC(b.dataset.cc); $('#waPhone').focus(); }));
+waSetCC(waCC);
 async function waRequest(){
-  const ph = toLatin($('#waPhone').value).trim(); const btn = $('#waSend');
-  if (ph.replace(/\D/g, '').length < 9) { $('#lerr').textContent = 'أدخل رقم الجوال بصيغة صحيحة، مثل 05xxxxxxxx'; return; }
+  const btn = $('#waSend'); waRaw = $('#waPhone').value; const ph = waIntl(waRaw), d = ph.replace(/\D/g, '');
+  if (d.length < 11 || d.length > 15) { $('#lerr').textContent = `أدخل رقم الجوال بصيغة صحيحة، مثل ${WA_CC[waCC].ex}`; return; }
   btn.disabled = true; $('#waResend').disabled = true; $('#lerr').textContent = '';
   try {
     const r = await rpc('rpt_request_otp', { p_phone: ph });
@@ -35603,7 +35623,7 @@ async function waLogin(){
 function waReset(){ clearInterval(waTimer); $('#waStep2').classList.add('hidden'); $('#waStep1').classList.remove('hidden'); $('#waCode').value = ''; loginTab('code'); }
 $('#ltabs').addEventListener('click', (e) => { const b = e.target.closest('[data-lt]'); if (b) loginTab(b.dataset.lt); });
 $('#lForgot').onclick = () => loginTab('wa');
-$('#waSend').onclick = waRequest; $('#waResend').onclick = () => { $('#waPhone').value = waPhoneVal; waRequest(); };
+$('#waSend').onclick = waRequest; $('#waResend').onclick = () => { $('#waPhone').value = waRaw; waRequest(); };
 $('#waBack').onclick = () => { clearInterval(waTimer); $('#waStep2').classList.add('hidden'); $('#waStep1').classList.remove('hidden'); $('#lerr').textContent = ''; $('#waPhone').focus(); };
 $('#waGo').onclick = waLogin;
 $('#waPhone').addEventListener('keydown', e => { if (e.key === 'Enter') waRequest(); });
