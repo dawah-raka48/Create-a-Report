@@ -621,11 +621,20 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 .rd-bar{display:flex;width:fit-content;max-width:100%;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 10px;margin:0 0 16px;box-shadow:0 4px 14px rgba(16,40,70,.05)}
 @media (max-width:760px){.rd-t h2{font-size:21px}.rd-bar{gap:6px;width:auto}.rd-bar>.btn{flex:1 1 0;justify-content:center;min-width:0;padding:9px 6px!important}.rd-bar .rr-more{flex:0 0 auto}#readDup{flex-basis:100%;order:-1}}
 /* login: phone country */
-.wacc{display:flex;gap:6px;margin:2px 0 10px;padding:4px;border-radius:14px;background:rgba(127,140,160,.16)}
-.wacc button{flex:1;border:0;background:none;padding:8px 6px;min-height:42px;border-radius:10px;font:700 14.5px inherit;font-family:inherit;color:inherit;opacity:.78;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
-.wacc button.on{background:#fff;color:#17426b;opacity:1;box-shadow:0 2px 8px rgba(16,40,70,.16)}.wacc b{font-weight:800}
-.waph{display:flex;direction:ltr;gap:8px;align-items:stretch}.waph .code{flex:1;min-width:0}
-#waCC{display:flex;align-items:center;padding:0 14px;border-radius:12px;background:rgba(127,140,160,.16);font-weight:800;font-size:17px;white-space:nowrap}
+.wafld{position:relative;direction:ltr}
+.wafld .code{width:100%;padding-left:124px!important;text-align:left;letter-spacing:2px}
+.wachip{position:absolute;left:7px;top:7px;bottom:7px;display:flex;align-items:center;gap:7px;padding:0 10px 0 9px;border:0;border-radius:10px;background:rgba(127,140,160,.14);color:inherit;font:inherit;font-weight:800;font-size:16px;cursor:pointer;z-index:2}
+.wachip:hover{background:rgba(127,140,160,.22)}.wachip:focus-visible{outline:2px solid #C9A24A;outline-offset:1px}
+.wflag{width:24px;height:16px;flex:none;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.wcar{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:transform .2s}
+.wachip[aria-expanded="true"] .wcar{transform:rotate(180deg)}
+.wamenu{position:absolute;left:0;top:calc(100% + 6px);min-width:210px;background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(10,30,60,.22);padding:6px;z-index:20;direction:rtl;animation:wamIn .16s ease-out}
+.wamenu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:11px 12px;border-radius:10px;font:inherit;font-size:15px;color:#17325a;cursor:pointer;text-align:right}
+.wamenu button:hover,.wamenu button.on{background:#F3ECDC}.wamenu button b{margin-inline-start:auto;direction:ltr;color:#8A7550;font-weight:700}
+.wamenu button.on::after{content:'✓';color:#1E8A5A;font-weight:800;margin-inline-start:6px}
+@keyframes wamIn{from{opacity:0;transform:translateY(-4px)}}
+.wadet{min-height:20px;margin:6px 2px 4px;font-size:13px;font-weight:700;color:#1E7A50;display:flex;align-items:center;gap:6px;opacity:0;transition:opacity .2s}
+.wadet.on{opacity:1}#login.dark .wadet{color:#9FE1CB}
 .rdo-box>summary{cursor:pointer;list-style:none}.rdo-box>summary::-webkit-details-marker{display:none}
 .rdo-box>summary .t{color:#b42318}.rdo-box:not([open])>summary{border-bottom:0}
 .rdo-hint{margin:0 0 10px;font-size:13px;line-height:1.7;color:#667085}
@@ -1293,8 +1302,15 @@ h3.grp{font:700 17px Messiri;color:var(--blue);margin:18px 0 8px}
     <div id="lpWa" class="hidden">
       <div id="waStep1">
         <div class="lhint">أدخل رقم جوالك المسجّل في المنصة، وسيصلك رمز الدخول عبر واتساب.</div>
-        <div class="wacc" role="radiogroup" aria-label="دولة رقم الجوال"><button type="button" role="radio" aria-checked="true" class="on" data-cc="966">السعودية <b dir="ltr">+966</b></button><button type="button" role="radio" aria-checked="false" data-cc="20">مصر <b dir="ltr">+20</b></button></div>
-        <div class="waph"><span id="waCC" aria-hidden="true">+966</span><input id="waPhone" class="code ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" aria-label="رقم الجوال"></div>
+        <div class="wafld" id="waFld">
+          <button type="button" class="wachip" id="waChip" aria-haspopup="listbox" aria-expanded="false" aria-label="دولة رقم الجوال: السعودية"><span id="waFlag"><svg class="wflag" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" rx="2.5" fill="#006C35"/><rect x="5" y="9.4" width="12" height="1.5" rx=".75" fill="#fff"/></svg></span><b id="waCC">+966</b><svg class="wcar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <input id="waPhone" class="code ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" aria-label="رقم الجوال" aria-describedby="waDet">
+          <div class="wamenu" id="waMenu" role="listbox" aria-label="اختر الدولة" hidden>
+            <button type="button" role="option" data-cc="966"><svg class="wflag" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" rx="2.5" fill="#006C35"/><rect x="5" y="9.4" width="12" height="1.5" rx=".75" fill="#fff"/></svg><span>السعودية</span><b>+966</b></button>
+            <button type="button" role="option" data-cc="20"><svg class="wflag" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" rx="2.5" fill="#fff"/><path d="M2.5 0h17A2.5 2.5 0 0 1 22 2.5V5H0V2.5A2.5 2.5 0 0 1 2.5 0z" fill="#CE1126"/><path d="M0 10h22v2.5a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 0 12.5z" fill="#111"/><circle cx="11" cy="7.5" r="1.7" fill="#C09300"/></svg><span>مصر</span><b>+20</b></button>
+          </div>
+        </div>
+        <div class="wadet" id="waDet" aria-live="polite"></div>
         <button class="btn btn-blue" id="waSend">📩 أرسل الكود على واتساب</button>
       </div>
       <div id="waStep2" class="hidden">
@@ -35604,15 +35620,27 @@ function waCountdown(sec){
 // the country picked above the field decides the code; a number typed with + or 00 is taken as it is
 let waCC = (() => { try { return localStorage.getItem('rpt_wa_cc') || '966'; } catch (e) { return '966'; } })(), waRaw = '';
 const WA_CC = { '966': { ph: '05xxxxxxxx', ex: '05xxxxxxxx', len: 9 }, '20': { ph: '01xxxxxxxxx', ex: '01xxxxxxxxx', len: 10 } };
-function waSetCC(cc){ waCC = WA_CC[cc] ? cc : '966'; try { localStorage.setItem('rpt_wa_cc', waCC); } catch (e) {}
-  $$('.wacc button').forEach(b => { const on = b.dataset.cc === waCC; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
-  $('#waCC').textContent = '+' + waCC; $('#waPhone').placeholder = WA_CC[waCC].ph; }
-function waIntl(v){ const raw = toLatin(v).trim(), d = raw.replace(/\D/g, '');
-  if (!d) return '';
-  if (/^\s*(\+|00)/.test(raw)) return '+' + d.replace(/^00/, '');
-  if (d.startsWith(waCC) && d.length >= waCC.length + WA_CC[waCC].len) return '+' + d;
-  return '+' + waCC + d.replace(/^0+/, ''); }
-document.querySelectorAll('.wacc button').forEach(b => b.addEventListener('click', () => { waSetCC(b.dataset.cc); $('#waPhone').focus(); }));
+const WA_FLAG = { '966': `<svg class="wflag" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" rx="2.5" fill="#006C35"/><rect x="5" y="9.4" width="12" height="1.5" rx=".75" fill="#fff"/></svg>`, '20': `<svg class="wflag" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" rx="2.5" fill="#fff"/><path d="M2.5 0h17A2.5 2.5 0 0 1 22 2.5V5H0V2.5A2.5 2.5 0 0 1 2.5 0z" fill="#CE1126"/><path d="M0 10h22v2.5a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 0 12.5z" fill="#111"/><circle cx="11" cy="7.5" r="1.7" fill="#C09300"/></svg>` }, WA_NAME = { '966': 'السعودية', '20': 'مصر' };
+let waManual = false;
+function waSetCC(cc, auto){ waCC = WA_CC[cc] ? cc : '966'; try { localStorage.setItem('rpt_wa_cc', waCC); } catch (e) {}
+  $('#waFlag').innerHTML = WA_FLAG[waCC]; $('#waCC').textContent = '+' + waCC; $('#waPhone').placeholder = WA_CC[waCC].ph;
+  $('#waChip').setAttribute('aria-label', 'دولة رقم الجوال: ' + WA_NAME[waCC]);
+  $$('#waMenu button').forEach(b => { const on = b.dataset.cc === waCC; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  const det = $('#waDet'); if (auto) { det.textContent = '✓ تم التعرّف على رقم ' + (waCC === '20' ? 'مصري' : 'سعودي'); det.classList.add('on'); } }
+function waDetect(v){ const raw = toLatin(v).trim(), d = raw.replace(/\D/g, '');
+  if (/^\s*(\+|00)/.test(raw)) { const r = d.replace(/^00/, ''); return r.startsWith('966') ? '966' : r.startsWith('20') ? '20' : null; }
+  if (/^9665/.test(d)) return '966'; if (/^201[0125]/.test(d) && d.length >= 12) return '20';
+  if (/^05/.test(d) || /^5\d/.test(d)) return '966'; if (/^01[0125]/.test(d) || /^1[0125]\d/.test(d)) return '20';
+  return null; }
+const waMenuShow = (on) => { $('#waMenu').hidden = !on; $('#waChip').setAttribute('aria-expanded', on); if (on) ($('#waMenu button.on') || $('#waMenu button')).focus(); };
+$('#waChip').addEventListener('click', (e) => { e.stopPropagation(); waMenuShow($('#waMenu').hidden); });
+$$('#waMenu button').forEach(b => b.addEventListener('click', (e) => { e.stopPropagation(); waManual = true; waSetCC(b.dataset.cc); $('#waDet').classList.remove('on'); waMenuShow(false); $('#waPhone').focus(); }));
+$('#waMenu').addEventListener('keydown', (e) => { const bs = $$('#waMenu button'), i = bs.indexOf(document.activeElement);
+  if (e.key === 'Escape') { waMenuShow(false); $('#waChip').focus(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); bs[(i + (e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length].focus(); } });
+document.addEventListener('click', (e) => { if (!e.target.closest('#waFld')) waMenuShow(false); });
+$('#waPhone').addEventListener('input', (e) => { const v = e.target.value, n = toLatin(v).replace(/\D/g, '').length;
+  if (!n) { waManual = false; $('#waDet').classList.remove('on'); return; }
+  if (waManual) return; const cc = waDetect(v); if (cc && n >= 3) waSetCC(cc, true); else $('#waDet').classList.remove('on'); });
 waSetCC(waCC);
 async function waRequest(){
   const btn = $('#waSend'); waRaw = $('#waPhone').value; const ph = waIntl(waRaw), d = ph.replace(/\D/g, '');
