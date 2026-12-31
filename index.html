@@ -626,6 +626,9 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 .wacc button.on{background:#fff;color:#17426b;opacity:1;box-shadow:0 2px 8px rgba(16,40,70,.16)}.wacc b{font-weight:800}
 .waph{display:flex;direction:ltr;gap:8px;align-items:stretch}.waph .code{flex:1;min-width:0}
 #waCC{display:flex;align-items:center;padding:0 14px;border-radius:12px;background:rgba(127,140,160,.16);font-weight:800;font-size:17px;white-space:nowrap}
+.rdo-box>summary{cursor:pointer;list-style:none}.rdo-box>summary::-webkit-details-marker{display:none}
+.rdo-box>summary .t{color:#b42318}.rdo-box:not([open])>summary{border-bottom:0}
+.rdo-hint{margin:0 0 10px;font-size:13px;line-height:1.7;color:#667085}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -32976,7 +32979,7 @@ const ERR = {
   DUP_PENDING:'لديك تقرير من النوع نفسه لهذا الأسبوع بانتظار الاعتماد', DUP_APPROVED:'لديك تقرير معتمد من النوع نفسه لهذا الأسبوع', SUBMIT_NOT_OPEN:'لم يُفتح الإرسال للاعتماد بعد، ويُفتح في اليوم والوقت المحددين', BAD_PHONE:'رقم الجوال غير صحيح — اكتبه مثل 05xxxxxxxx', BAD_WINDOW:'يجب أن يكون وقت البداية قبل وقت النهاية',
   BAD_SETTINGS:'توجد قيمة غير صحيحة في الإعدادات', BAD_CHANNEL:'معرّف القناة ليس بالصيغة الصحيحة', PHONE_TAKEN:'رقم الجوال مسجّل لموظف آخر، ويجب أن يكون لكل موظف رقم مختلف', NEED_TEMPLATE:'اختر القالب الذي تريد تجربته', ADMIN_NO_PHONE:'أضف رقم جوالك أولاً في «الموظفون والأقسام»',
   AUTH_REQUIRED:'انتهت الجلسة، سجّل الدخول مرة أخرى', REPORT_LOCKED:'التقرير مُرسل ولا يمكن تعديله', FORBIDDEN:'ليست لديك صلاحية لهذا الإجراء',
-  NOT_FOUND:'التقرير غير موجود أو ليس لديك صلاحية لعرضه', NOTE_REQUIRED:'اكتب ملاحظة توضح سبب الإعادة', NOT_PENDING:'تمت مراجعة هذا التقرير بالفعل',
+  NOT_FOUND:'التقرير غير موجود أو ليس لديك صلاحية لعرضه', NOTE_REQUIRED:'اكتب ملاحظة توضح سبب الإعادة', NOT_PENDING:'تمت مراجعة هذا التقرير بالفعل', NOT_APPROVED:'هذا التقرير غير معتمد حالياً',
   DEPT_HAS_USERS:'لا يمكن حذف قسم به موظفون', LAST_ADMIN:'لا يمكن إزالة صلاحية آخر مسؤول للمنصة', MANAGER_NEEDS_DEPT:'مدير القسم يجب أن يُربط بقسم',
   NAME_REQUIRED:'الاسم مطلوب', BAD_ROLE:'صلاحية غير صحيحة', DELETE_FORBIDDEN:'ليست لديك صلاحية لحذف هذا التقرير',
 };
@@ -34408,20 +34411,34 @@ async function openRead(R){
   $('#readMoreW').classList.toggle('hidden', S.user.role !== 'admin'); $('#readMenu').hidden = true;
   $('#readDup').classList.toggle('hidden', !R.mine);
   const canReview = ['manager','admin'].includes(S.user.role) && R.status === 'submitted' && !R.mine;
+  const canReopen = S.user.role === 'admin' && R.status === 'approved';
   $('#readSide').innerHTML = `<div class="card"><div class="card-h"><span class="t">بيانات التقرير</span></div><div class="card-b"><div class="kv">
       <span>الموظف</span><b>${esc(R.author.name)}</b><span>القسم</span><b>${esc(R.author.dept||'—')}</b><span>المسمى</span><b>${esc(R.author.job||'—')}</b>
       <span>النوع</span><b>${esc(R.type)}</b><span>الفترة</span><b>${esc(period(R)||'—')}</b><span>تاريخ الإرسال</span><b>${esc(fmtDT(R.submitted_at))}</b>
       ${R.reviewer_name ? `<span>المراجِع</span><b>${esc(R.reviewer_name)}</b><span>تاريخ المراجعة</span><b>${esc(fmtDT(R.reviewed_at))}</b>` : ''}</div>
       ${R.review_note ? `<div class="banner ${R.status}" style="margin:12px 0 0"><b>ملاحظة المراجِع</b><div class="note">${esc(R.review_note)}</div></div>` : ''}</div></div>
     ${execCard(R)}
+    ${canReopen ? `<details class="card rdo-box"><summary class="card-h"><span class="t">↩ إعادة التقرير إلى الموظف</span></summary><div class="card-b">
+      <p class="rdo-hint">يُلغى اعتماد التقرير ويعود إلى الموظف للتعديل ثم إعادة الإرسال. هذا الإجراء متاح لمسؤول المنصة فقط.</p>
+      <div class="fld"><label for="rdoNote">سبب الإعادة (مطلوب)</label><textarea class="inp" id="rdoNote" style="min-height:80px" placeholder="اكتب سبب الإعادة للموظف…"></textarea></div>
+      <button class="btn btn-bad" id="doReopen" style="width:100%">↩ إعادة إلى الموظف</button></div></details>` : ''}
     ${canReview ? `<div class="card"><div class="card-h"><span class="t">قرار الاعتماد</span></div><div class="card-b">
       <div class="fld"><label>ملاحظات (مطلوبة عند الإعادة)</label><textarea class="inp" id="revNote" style="min-height:90px" placeholder="اكتب ملاحظاتك للموظف…"></textarea></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-ok" id="doApprove">✓ اعتماد</button><button class="btn btn-bad" id="doReturn">↩ إعادة للتعديل</button></div></div></div>` : ''}`;
   if (canReview) { $('#doApprove').onclick = () => review('approved'); $('#doReturn').onclick = () => review('returned'); }
+  if (canReopen) $('#doReopen').onclick = reopenReport;
   bindExecCard(R);
   $('#readPages').innerHTML = '<div class="loading">جارٍ تجهيز المعاينة…</div>';
   $('#readPages').classList.remove('zoomed'); zoomable($('#readPages'), () => RR);
   await renderInto(R, $('#readPages'), $('#readPages').clientWidth - 10);
+}
+async function reopenReport(){
+  const note = $('#rdoNote').value.trim();
+  if (!note) { toast(ERR.NOTE_REQUIRED, true); $('#rdoNote').focus(); return; }
+  if (!await askConfirm('إعادة هذا التقرير المعتمد إلى الموظف؟ سيُلغى الاعتماد ويستطيع الموظف تعديله وإرساله من جديد.', { danger:false, icon:'↩️', title:'إعادة التقرير بعد الاعتماد', ok:'نعم، أعِده' })) return;
+  try { busy(true); await rpc('rpt_admin_reopen', T({ p_id: RR.id, p_note: note })); busy(false);
+    toast('تمت إعادة التقرير إلى الموظف'); go(readFrom === 'review' && revMode === 'pending' ? 'pending' : readFrom); }
+  catch (e) { busy(false); toast(errText(e), true); }
 }
 async function review(decision){
   const note = $('#revNote').value.trim();
