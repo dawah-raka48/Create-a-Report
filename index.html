@@ -35622,6 +35622,11 @@ let waCC = (() => { try { return localStorage.getItem('rpt_wa_cc') || '966'; } c
 const WA_CC = { '966': { ph: '05xxxxxxxx', ex: '05xxxxxxxx', len: 9 }, '20': { ph: '01xxxxxxxxx', ex: '01xxxxxxxxx', len: 10 } };
 const WA_FLAG = { '966': `<svg class="wflag" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" rx="2.5" fill="#006C35"/><rect x="5" y="9.4" width="12" height="1.5" rx=".75" fill="#fff"/></svg>`, '20': `<svg class="wflag" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" rx="2.5" fill="#fff"/><path d="M2.5 0h17A2.5 2.5 0 0 1 22 2.5V5H0V2.5A2.5 2.5 0 0 1 2.5 0z" fill="#CE1126"/><path d="M0 10h22v2.5a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 0 12.5z" fill="#111"/><circle cx="11" cy="7.5" r="1.7" fill="#C09300"/></svg>` }, WA_NAME = { '966': 'السعودية', '20': 'مصر' };
 let waManual = false;
+function waIntl(v){ const raw = toLatin(v).trim(), d = raw.replace(/\D/g, '');
+  if (!d) return '';
+  if (/^\s*(\+|00)/.test(raw)) return '+' + d.replace(/^00/, '');
+  if (d.startsWith(waCC) && d.length >= waCC.length + WA_CC[waCC].len) return '+' + d;
+  return '+' + waCC + d.replace(/^0+/, ''); }
 function waSetCC(cc, auto){ waCC = WA_CC[cc] ? cc : '966'; try { localStorage.setItem('rpt_wa_cc', waCC); } catch (e) {}
   $('#waFlag').innerHTML = WA_FLAG[waCC]; $('#waCC').textContent = '+' + waCC; $('#waPhone').placeholder = WA_CC[waCC].ph;
   $('#waChip').setAttribute('aria-label', 'دولة رقم الجوال: ' + WA_NAME[waCC]);
