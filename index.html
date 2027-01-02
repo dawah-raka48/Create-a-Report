@@ -643,6 +643,8 @@ a.brand{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;tra
 #bootSplash .bs-sp{width:30px;height:30px;border-radius:50%;border:3px solid #d7dfeb;border-top-color:#1b3a63;animation:bsr .8s linear infinite}
 #bootSplash .bs-t{font-size:14px;color:#55657d}
 @keyframes bsr{to{transform:rotate(360deg)}}
+.plock{margin:-4px 2px 10px;font-size:12.5px;color:#7A520A;background:#FBF1DA;border-radius:8px;padding:6px 10px}
+.inp:disabled{opacity:.75;cursor:not-allowed}
 /* ---------- login themes ---------- */
 #login{position:relative;overflow:hidden}
 #lbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -33093,6 +33095,11 @@ const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); retu
 const ksaDay = () => { const d = new Date(Date.now() + 3 * 3600e3); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
 function thuOf(iso){ const d = isoToDate(iso); if (!d) return null; return d.getDay() === 5 ? addD(d, -1) : addD(d, (4 - d.getDay() + 7) % 7); }
 // the week to report on now: the one whose submission window is the next one that has not closed yet
+/* employees and managers cannot edit the report period: a weekly draft always takes its department's current week */
+function lockPeriod(R){ if (!R || R.isTemplate || !S.user || S.user.role === 'admin') return false;
+  const weekly = /أسبوع/.test(R.type || '') || !R.from || !R.to || (isoToDate(R.to) - isoToDate(R.from)) / 864e5 <= 7;
+  if (R.status === 'draft' && weekly) { const wr = wkRange(curThu(), repDept(R)); R.from = wr.from; R.to = wr.to; }
+  return true; }
 function curThu(){
   try {
     let d = dueFor(null); if (Date.now() > atKsa(d, WIN.to).getTime()) d = new Date(d.getTime() + 7 * 864e5);
@@ -33830,7 +33837,7 @@ function edHTML(){
     <div class="fld"><label>نوع التقرير</label><select class="inp" data-f="type">${TYPES.concat(TYPES.includes(M.type)?[]:[M.type]).map(t => `<option ${t===M.type?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
     <div class="fld"><label>عنوان التقرير</label><input class="inp" data-f="title" value="${esc(M.title)}" placeholder="${esc(M.type)}"></div>
     ${MODE !== 'template' && isWeekly(M) ? `<div class="fld"><label>أسبوع التقرير</label>${wkPickHTML(M, 'data-act="wk" data-v')}</div>` : ''}
-    <div class="row2"><div class="fld"><label>الفترة من</label><input type="date" class="inp" data-f="from" value="${esc(M.from)}"></div><div class="fld"><label>إلى</label><input type="date" class="inp" data-f="to" value="${esc(M.to)}"></div></div>
+    ${(() => { const L = lockPeriod(M); return `<div class="row2"><div class="fld"><label>الفترة من</label><input type="date" class="inp" data-f="from" value="${esc(M.from)}" ${L ? 'disabled' : ''}></div><div class="fld"><label>إلى</label><input type="date" class="inp" data-f="to" value="${esc(M.to)}" ${L ? 'disabled' : ''}></div></div>${L ? '<p class="plock">🔒 تُحدَّد فترة التقرير تلقائيًا وفق أسبوع القسم، ولا يمكن تعديلها.</p>' : ''}`; })()}
   </div></div>`;
   const canDel = (sec) => sec.custom || MODE === 'template';
   M.sections.forEach((s, si) => {
@@ -35259,10 +35266,10 @@ function cvDraw(){
   $('#shAdd').classList.toggle('hidden', ro); $('#tb').classList.toggle('off', ro);
   $('#cvSubmit').classList.toggle('hidden', ro);
   $('#cvSubmit').textContent = CV.status === 'returned' ? 'إعادة الإرسال ➤' : 'إرسال للإدارة ➤';
-  $('#cvFrom').value = CV.from || ''; $('#cvTo').value = CV.to || ''; cvWkPaint();
+  const cvL = lockPeriod(CV); $('#cvFrom').value = CV.from || ''; $('#cvTo').value = CV.to || ''; cvWkPaint();
   $$('#cvOrient button').forEach(b => b.classList.toggle('on', b.dataset.o === CV.orient));
   $$('#cvCal button').forEach(b => b.classList.toggle('on', b.dataset.c === CV.cal));
-  ['#cvFrom','#cvTo'].forEach(s => $(s).disabled = ro); $$('#cvOrient button, #cvCal button').forEach(b => b.disabled = ro);
+  ['#cvFrom','#cvTo'].forEach(s => $(s).disabled = ro || cvL); $$('#cvOrient button, #cvCal button').forEach(b => b.disabled = ro);
   const bn = $('#cvBanner');
   bn.innerHTML = CV.status === 'submitted' ? `<div class="banner submitted"><b>تم إرسال التقرير ✓</b> — بانتظار اعتماد الإدارة.</div>`
     : CV.status === 'approved' ? `<div class="banner approved"><b>تم اعتماد التقرير ✓</b> — ${esc(CV.reviewer_name || '')}</div>`
