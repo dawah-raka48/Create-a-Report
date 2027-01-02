@@ -33194,7 +33194,7 @@ async function duplicateReport(id, mode){
   } catch (e) { busy(false); toast(errText(e), true); }
 }
 function fromServer(x){
-  return { id:x.id, user_id:x.user_id, status:x.status, is_late: !!x.is_late, due_date: x.due_date, orient:x.orient || 'portrait', cal:x.cal || 'greg', type:x.type || TYPES[0], title:x.title || '',
+  return { id:x.id, user_id:x.user_id, status:x.status, is_late: !!x.is_late, due_date: x.due_date, orient:x.orient || 'portrait', cal:'greg', type:x.type || TYPES[0], title:x.title || '',
     from:x.period_from || '', to:x.period_to || '', sections:(x.sections && x.sections.length) ? x.sections : defaultSections(),
     author:{ name:x.author_name, dept:x.dept_name || '', job:x.author_job || '', dept_id:x.dept_id ?? null }, submitted_at:x.submitted_at, review_note:x.review_note,
     reviewer_name:x.reviewer_name, reviewed_at:x.reviewed_at, updated_at:x.updated_at, mine: x.user_id === S.user.id,
@@ -33827,8 +33827,6 @@ function edHTML(){
     <div class="fld"><label>اتجاه التقرير</label><div class="orient">
       <div class="opt ${M.orient==='portrait'?'on':''}" data-act="orient" data-v="portrait">${ICON_P}<span>طولي</span></div>
       <div class="opt ${M.orient==='landscape'?'on':''}" data-act="orient" data-v="landscape">${ICON_L}<span>عرضي</span></div></div></div>
-    <div class="fld"><label>التقويم المستخدم في التواريخ</label><div class="seg">
-      <button type="button" data-act="cal" data-v="greg" class="${M.cal==='greg'?'on':''}">ميلادي</button><button type="button" data-act="cal" data-v="hijri" class="${M.cal==='hijri'?'on':''}">هجري</button></div></div>
     <div class="fld"><label>نوع التقرير</label><select class="inp" data-f="type">${TYPES.concat(TYPES.includes(M.type)?[]:[M.type]).map(t => `<option ${t===M.type?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
     <div class="fld"><label>عنوان التقرير</label><input class="inp" data-f="title" value="${esc(M.title)}" placeholder="${esc(M.type)}"></div>
     ${MODE !== 'template' && isWeekly(M) ? `<div class="fld"><label>أسبوع التقرير</label>${wkPickHTML(M, 'data-act="wk" data-v')}</div>` : ''}
